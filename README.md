@@ -73,8 +73,7 @@ Theorem 5.12 is `THEOREM_5_12`), and a comment in the files refers to every item
     `THEOREM_5_12` depend on.
 
 `doc/definitions.pdf` and `doc/statements.pdf` print every definition and every statement of the blueprint next to
-its HOL Light text, with the file and line where the text is. They write `ml/` for the directory `src/`; the line
-numbers are those of the files in `src/`.
+its HOL Light text, with the file in `src/` and the line where the text is.
 
 ## Building
 
