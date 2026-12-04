@@ -1,0 +1,49 @@
+\section*{What this is}
+
+Alexander's horned sphere is a subset $\Sigma$ of $\R^3$ that is homeomorphic
+to the 2-sphere, while no homeomorphism of $\R^3$ onto itself takes it to the
+round sphere. This document lists every definition and every statement that a
+formalization of this in HOL Light will contain, with proofs that are detailed
+enough to formalize from. It is not a formalization: nothing in it has been
+checked by a prover.
+
+The construction is not given by coordinates. Section~\ref{sec:systems} defines
+a \emph{system}: an iterative construction given by its properties. There are
+circles, there are the pieces of surface that connect the circles of one stage
+to those of the next, and there are the \emph{gaps}, the regions between two
+circles that face each other, in which the next stage happens. Of the pieces
+only their existence is asked. The closure of the union of the pieces is a
+sphere (Theorem~\ref{thm:A}). Section~\ref{sec:hooked} says what it means for a
+system to be \emph{hooked}, again by the existence of something: two walls in
+every gap. For a hooked system a certain loop cannot be contracted in the
+complement of the sphere (Theorem~\ref{thm:loop}), so the unbounded component
+of the complement is not simply connected (Theorem~\ref{thm:B}) and the sphere
+is wild (Theorem~\ref{thm:C}). Section~\ref{sec:templates} shows that one
+self-similar \emph{template} generates a hooked system. Only
+Section~\ref{sec:example} uses coordinates: it writes down one template, which
+gives the final Theorem~\ref{thm:main}. Section~\ref{sec:library} says what is
+used from the library, and gives the dependencies between the items.
+
+\paragraph{The proofs.} The proof of Theorem~\ref{thm:A} is the expected one.
+The proof of Theorem~\ref{thm:loop} is not the classical one, which computes
+the fundamental group of the complement with the theorem of Seifert and van
+Kampen. It uses instead: pasting of continuous maps, compactness, a continuous
+logarithm on a disk, and that the identity of the circle is not null-homotopic.
+This arrangement was made for this blueprint and is not taken from the
+literature, so its proof is given in full.
+
+\paragraph{The example is explicit.} The prover is classical, but the example
+has to be a construction. So every definition of Sections \ref{sec:templates}
+and~\ref{sec:example} is an explicit term over the notions of the library: no
+choice operator, and nothing that is specified from an existence theorem.
+Choice and excluded middle occur in proofs only. The theorems about arbitrary
+systems do use them, and the items whose proofs use \cc{} or \ch{} in an
+essential way carry these words in their headings, as a record of what a
+constructive version would have to do differently.
+
+\paragraph{How the items are written.} Every item has a number, which is also
+its label. A proof starts with the items that it uses; the conventions of
+Section~\ref{sec:standard} are used everywhere and are not listed. The table in
+Section~\ref{sec:library} repeats the dependencies. Sections \ref{sec:standard}
+to~\ref{sec:templates} are short. Section~\ref{sec:example} is long, but each
+of its steps is a comparison of coordinates.

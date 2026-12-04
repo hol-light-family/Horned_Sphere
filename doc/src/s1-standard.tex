@@ -1,0 +1,377 @@
+\section{Conventions and the standard pieces}\label{sec:standard}
+
+\subsection{Conventions}
+
+\begin{definition}[Spaces and maps]\label{conv}
+\begin{enumerate}[label=(\alph*)]
+\item $\R^n$ has the euclidean norm $\abs{\cdot}$, and $\CC$ is $\R^2$. For
+$z=(z_1,z_2)\in\R^2$ we write $\norm{z}=\max(\abs{z_1},\abs{z_2})$. For a
+subset $X$ of $\R^n$ we write $\intr X$, $\cl X$ and $\fr X=\cl X\setminus\intr
+X$ for its interior, closure and frontier in $\R^n$, and $\diam X$ for its
+diameter.
+\item A \emph{homeomorphism} of $X$ onto $Y$ is a continuous bijection $X\to Y$
+with a continuous inverse; $X\cong Y$ means that there is one.
+\item $\e(t)=\exp(2\pi i t)$ for $t\in\R$. $\T=\{z\in\CC:\abs{z}=1\}$ is the
+circle and $B^2=\{z\in\CC:\abs{z}\le 1\}$ the disk.
+$S^2=\{x\in\R^3:\abs{x}=1\}$.
+\item A \emph{loop} in $X$ is a continuous map $u\colon\T\to X$. It is
+\emph{null-homotopic in $X$} if it extends to a continuous map $B^2\to X$. Two
+maps $u,u'\colon\T\to X$ are \emph{homotopic in $X$} if there is a continuous
+$h\colon[0,1]\times\T\to X$ with $h(0,\cdot)=u$ and $h(1,\cdot)=u'$. $X$ is
+\emph{simply connected} if it is path connected and every loop in $X$ is
+null-homotopic in $X$.
+\item For a compact $K\subset\R^3$, the complement $\R^3\setminus K$ has
+exactly one unbounded connected component, \emph{the unbounded component}.
+\item $\W$ is the set of finite words over $\{0,1\}$, with $\eps$ the empty
+word and $\abs{w}$ the length of $w$; $\Wp=\W\setminus\{\eps\}$. For $w\in\W$
+and $i\in\{0,1\}$, $wi$ is $w$ followed by $i$. A word $v$ \emph{extends} $w$
+if $w$ is a prefix of $v$, and \emph{properly} if also $v\ne w$. Two words are
+\emph{incomparable} if neither extends the other; then there is a unique $w$
+such that one of them extends $w0$ and the other $w1$. A \emph{branch} is an
+infinite sequence $\beta=\beta_1\beta_2\ldots$ over $\{0,1\}$, and $\beta|n$ is
+the word $\beta_1\ldots\beta_n$.
+\item $I=[-1,1]$, $Q=I\times I=\{z\in\R^2:\norm{z}\le 1\}$ is the square,
+$Q^\circ=\intr Q$, and $J=\fr Q=\{z:\norm{z}=1\}$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[From the library]\label{lib}
+\begin{enumerate}[label=(\alph*)]
+\item A continuous injective map from a compact set to $\R^n$ is a
+homeomorphism onto its image.
+\item (Pasting.) If $X$ is the union of finitely many sets that are closed in
+$X$, and $f$ is continuous on each of them, then $f$ is continuous on $X$.
+\item (Logarithm.) If $X$ is $B^2$ or an interval of $\R$, every continuous
+$H\colon X\to\T$ is $\e\circ\psi$ for a continuous $\psi\colon X\to\R$.
+\item If $F_1\supset F_2\supset\cdots$ are compact and $Z$ is compact with
+$Z\cap\bigcap_n F_n=\emptyset$, then $Z\cap F_n=\emptyset$ for some $n$. In
+particular the intersection of a decreasing sequence of nonempty compact sets
+is not empty.
+\item If $u$ and $u'$ are homotopic in $X$ and $u$ is null-homotopic in $X$,
+then so is $u'$.
+\item The frontier of a compact convex subset of $\R^3$ with nonempty interior
+is homeomorphic to $S^2$.
+\item Convex sets, and $\R^3\setminus\{0\}$, are simply connected; a set that
+is homeomorphic to a simply connected set is simply connected.
+\item A continuous injective function on an interval of $\R$ is strictly
+monotone.
+\item (Quotient.) If $p$ is a continuous map of a compact set $X$ onto $Y$,
+then a map $g$ on $Y$ is continuous as soon as $g\circ p$ is continuous on $X$.
+\item (Intermediate values.) A continuous real function on an interval takes
+every value between two of its values.
+\item A continuous function on a connected set with values in $\Z$ or in $\Z^2$
+is constant. Intervals and $\T$ are connected.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Maps of the circle}
+
+\begin{definition}[The class $\cR$]\label{def:R}
+$\cR$ is the set of maps $r\colon\T\to\T$ for which there is a continuous
+$\tilde r\colon[0,1]\to[0,1]$ with $\tilde r(0)=0$, $\tilde r(1)=1$ and
+$r(\e(t))=\e(\tilde r(t))$ for all $t\in[0,1]$. Such an $\tilde r$ is unique:
+two of them differ by a continuous function with integer values that is $0$ at
+$0$ (Lemma~\ref{lib}(k)).
+\end{definition}
+
+\begin{lemma}\label{lem:R}
+\begin{enumerate}[label=(\alph*)]
+\item The identity of\/ $\T$ is in $\cR$, with $\tilde r(t)=t$.
+\item If $r,s\in\cR$ then $r\circ s\in\cR$, with $\widetilde{r\circ s}=\tilde
+r\circ\tilde s$.
+\item Every $r\in\cR$ is continuous, $r(1)=1$, and $r$ is homotopic in $\T$ to
+the identity.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:R}, \ref{lib}(i)}
+(a) and (b) are immediate. For (c), $\e$ maps $[0,1]$ onto $\T$, so $r$ is
+continuous by Lemma~\ref{lib}(i), because $r\circ\e=\e\circ\tilde r$ is. In the
+same way, with the map $(s,t)\mapsto(s,\e(t))$ of $[0,1]\times[0,1]$ onto
+$[0,1]\times\T$, $h(s,\e(t))=\e((1-s)\tilde r(t)+st)$ is well defined (for
+$t=0$ and $t=1$ the two values are $\e(0)$ and $\e(1)$) and continuous on
+$[0,1]\times\T$, with $h(0,\cdot)=r$ and $h(1,\cdot)$ the identity.
+\end{pf}
+
+\begin{lemma}[Loops of the circle that do not contract]\label{lem:degree}
+Let $u\colon\T\to\T$ and let $f\colon[0,1]\to\R$ be continuous with
+$u(\e(t))=\e(f(t))$ for all $t\in[0,1]$ and $f(1)\ne f(0)$. Then $u$ is not
+null-homotopic in $\T$. In particular the identity of\/ $\T$ is not.
+\end{lemma}
+\begin{pf}{\ref{lib}(c), \ref{lib}(k)}
+Let $U\colon B^2\to\T$ be continuous with $U=u$ on $\T$, and $U=\e\circ\psi$
+with $\psi$ continuous. Then $\psi(\e(t))-f(t)$ is a continuous function of
+$t\in[0,1]$ with values in $\Z$, so it is constant, and
+$f(1)-f(0)=\psi(\e(1))-\psi(\e(0))=0$.
+\end{pf}
+
+\subsection{The commutator loop}
+
+\begin{definition}\label{def:c}
+$\T\vee\T=\{(a,b)\in\T\times\T: a=1\text{ or }b=1\}$. The \emph{commutator
+loop} $c=(c_0,c_1)\colon\T\to\T\times\T$ and the path $\hat
+c\colon[0,1]\to\R^2$ are given, for $t\in[0,1]$, by
+\[
+\begin{array}{llll}
+c(\e(t))=(\e(4t),1), & \hat c(t)=(4t,0) & \text{for } 0\le t\le\frac14,\\[2pt]
+c(\e(t))=(1,\e(4t)), & \hat c(t)=(1,4t-1) & \text{for } \frac14\le
+t\le\frac12,\\[2pt]
+c(\e(t))=(\e(-4t),1), & \hat c(t)=(3-4t,1) & \text{for } \frac12\le
+t\le\frac34,\\[2pt]
+c(\e(t))=(1,\e(-4t)), & \hat c(t)=(0,4-4t) & \text{for } \frac34\le t\le 1.
+\end{array}
+\]
+For $r\in\cR$ we put $c^r=(r\times r)\circ c$, that is
+$c^r(z)=(r(c_0(z)),r(c_1(z)))$, and $\hat c^{\,r}(t)=(\tilde r(\hat
+c_1(t)),\tilde r(\hat c_2(t)))$, where $\hat c=(\hat c_1,\hat c_2)$. The
+\emph{grid} is $\Lambda=\{(s,t)\in\R^2: s\in\Z\text{ or }t\in\Z\}$, and the
+\emph{collapse} $\kappa\colon\Lambda\to\T$ is $\kappa(s,t)=\e(s)$ if $t=0$ and
+$0\le s\le 1$, and $\kappa(s,t)=1$ otherwise.
+\end{definition}
+
+So $c$ goes once around the first circle, once around the second, back around
+the first and back around the second, and $\hat c$ goes around the unit square.
+
+\begin{lemma}\label{lem:c}
+Let $r\in\cR$.
+\begin{enumerate}[label=(\alph*)]
+\item $c$ is well defined and continuous, with values in $\T\vee\T$, and
+$c(1)=(1,1)$. The same holds for $c^r$, and $c^{\mathrm{id}}=c$.
+\item $\hat c^{\,r}$ is continuous with values in $\Lambda\cap[0,1]^2$, $\hat
+c^{\,r}(0)=\hat c^{\,r}(1)=(0,0)$, and $c^r(\e(t))=(\e(\hat
+c^{\,r}_1(t)),\e(\hat c^{\,r}_2(t)))$ for $t\in[0,1]$.
+\item $\kappa$ is continuous, and $\kappa(s,t)=1$ if $(s,t)\in\Z^2$.
+\item $\kappa(\hat c^{\,r}(t))=\e(\tilde r(\min(4t,1)))$ for $t\in[0,1]$. So
+$\kappa\circ\hat c^{\,r}=r'\circ\e$ on $[0,1]$ for an $r'\in\cR$, with $\tilde
+r'(t)=\tilde r(\min(4t,1))$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:R}, \ref{lem:R}, \ref{def:c}, \ref{lib}(b), \ref{lib}(i)}
+(a), (b): at $t=\frac14,\frac12,\frac34$ the two formulas agree, so $c\circ\e$
+and $\hat c$ are continuous on $[0,1]$ by Lemma~\ref{lib}(b); at $t=0$ and
+$t=1$ they give $(1,1)$ and $(0,0)$, so $c$ is well defined, and continuous by
+Lemma~\ref{lib}(i); in each of the four formulas one coordinate of $\hat c$ is
+$0$ or $1$, and $\tilde r(0)=0$, $\tilde r(1)=1$. The last claim of (b) is
+$r\circ\e=\e\circ\tilde r$ on $[0,1]$, applied to both coordinates. (c): the
+segment $E=[0,1]\times\{0\}$ is closed in $\Lambda$, and so is
+$\Lambda\setminus((0,1)\times\{0\})$, because a point of $\Lambda$ close to
+$(s,0)$ with $0<s<1$ has a first coordinate that is not an integer, so its
+second coordinate is the integer $0$. On the first set $\kappa$ is $\e(s)$, on
+the second it is $1$, and on their intersection $\{(0,0),(1,0)\}$ these agree.
+(d): for $t\le\frac14$ the point $\hat c^{\,r}(t)=(\tilde r(4t),0)$ is in $E$.
+For $t\ge\frac14$ the point $\hat c^{\,r}(t)$ is $(1,\tilde r(4t-1))$, or has
+second coordinate $1$, or is $(0,\tilde r(4-4t))$; if it is in $E$ it is
+$(1,0)$ or $(0,0)$, so $\kappa$ is $1=\e(\tilde r(1))$ in all cases.
+\end{pf}
+
+\begin{lemma}[Peeling]\label{lem:peel}
+Let $r\in\cR$, let $H_0,H_1\colon B^2\to\T$ be continuous such that at every
+point of $B^2$ at least one of them is $1$, and let $g\colon\T\to\T$ be
+continuous with $(H_0(z),H_1(z))=c^r(g(z))$ for all $z\in\T$. Then there are a
+continuous $H\colon B^2\to\T$ and an $r'\in\cR$ with
+\begin{enumerate}[label=(\alph*)]
+\item $H(z)=r'(g(z))$ for all $z\in\T$, and
+\item $H(x)=1$ for every $x\in B^2$ with $H_0(x)=H_1(x)=1$.
+\end{enumerate}
+The map $r'$ depends only on $r$.
+\end{lemma}
+\begin{pf}{\ref{lem:c}, \ref{lib}(c), \ref{lib}(i), \ref{lib}(k)}
+Let $H_j=\e\circ\psi_j$ with $\psi_j\colon B^2\to\R$ continuous, and
+$\psi=(\psi_0,\psi_1)$. As one of $H_0(x),H_1(x)$ is $1$, one of
+$\psi_0(x),\psi_1(x)$ is an integer: $\psi$ maps $B^2$ into $\Lambda$. Since
+$\hat c^{\,r}(0)=\hat c^{\,r}(1)$ there is a continuous $\check
+c\colon\T\to\Lambda$ with $\check c(\e(t))=\hat c^{\,r}(t)$
+(Lemma~\ref{lib}(i)), and by Lemma~\ref{lem:c}(b) both coordinates of
+$\psi(z)-\check c(g(z))$ are integers for $z\in\T$. This difference is
+continuous on the connected set $\T$, so it is a constant $k\in\Z^2$
+(Lemma~\ref{lib}(k)); replacing $\psi$ by $\psi-k$ we get $\psi=\check c\circ
+g$ on $\T$, and still $H_j=\e\circ\psi_j$. Put $H=\kappa\circ\psi$, and let
+$r'$ be as in Lemma~\ref{lem:c}(d). Then $H$ is continuous, on $\T$ it is
+$\kappa\circ\check c\circ g=r'\circ g$, and if $H_0(x)=H_1(x)=1$ then
+$\psi(x)\in\Z^2$ and $H(x)=1$ by Lemma~\ref{lem:c}(c).
+\end{pf}
+
+\subsection{The standard pants}
+
+\begin{definition}\label{def:pants}
+$\varphi_0,\varphi_1\colon\R^2\to\R^2$ are
+$\varphi_0(z)=\frac1{10}z-(\frac45,0)$ and
+$\varphi_1(z)=\frac1{10}z+(\frac45,0)$. The \emph{standard pants} is
+$\Pi=Q\setminus(\varphi_0(Q^\circ)\cup\varphi_1(Q^\circ))$. Its \emph{waist} is
+$J$ and its \emph{cuffs} are $J_0=\varphi_0(J)$ and $J_1=\varphi_1(J)$.
+\end{definition}
+
+So $\Pi$ is a square with two square holes. The numbers $\frac1{10}$ and
+$\frac45$ are those that fit Section~\ref{sec:example}; nothing before that
+section depends on them, except through Lemma~\ref{lem:pants}.
+
+\begin{lemma}\label{lem:pants}
+For $i\in\{0,1\}$:
+\begin{enumerate}[label=(\alph*)]
+\item $\varphi_i(Q)\subset\{z:\norm{z}\le\frac9{10}\}\subset Q^\circ$, and
+$\varphi_0(Q)\cap\varphi_1(Q)=\emptyset$.
+\item $Q=\Pi\cup\varphi_0(Q)\cup\varphi_1(Q)$ and $\Pi\cap\varphi_i(Q)=J_i$.
+\item $\Pi$ is compact, it contains $J$, $J_0$ and $J_1$, and these three are
+pairwise disjoint.
+\item The reflection $(x,y)\mapsto(x,-y)$ maps each of\/ $\Pi$, $J$, $J_0$,
+$J_1$ onto itself.
+\item $\{z:\frac{19}{20}\le\norm{z}\le 1\}\subset\Pi$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:pants}}
+$\varphi_0(Q)=[-\frac9{10},-\frac7{10}]\times[-\frac1{10},\frac1{10}]$ and
+$\varphi_1(Q)=[\frac7{10},\frac9{10}]\times[-\frac1{10},\frac1{10}]$; the rest
+is a comparison of coordinates.
+\end{pf}
+
+\begin{definition}\label{def:nu}
+$\nu\colon J\to\T$ is $\nu(q)=q/\abs{q}$. It is a homeomorphism, with inverse
+$w\mapsto w/\norm{w}$. We write $E(t)=\nu^{-1}(\e(t))$ for $t\in\R$.
+\end{definition}
+
+\begin{lemma}[Homeomorphisms of $J$]\label{lem:circlehomeo}
+Let $u$ be a homeomorphism of $J$ onto itself. Then there are
+$\sigma\in\{1,-1\}$ and a continuous, strictly monotone $\tilde u\colon\R\to\R$
+with $\tilde u(t+1)=\tilde u(t)+\sigma$ and $u(E(t))=E(\tilde u(t))$ for all
+$t\in\R$. It is increasing if $\sigma=1$ and decreasing if $\sigma=-1$.
+\end{lemma}
+\begin{pf}{\ref{def:nu}, \ref{lib}(c), \ref{lib}(h), \ref{lib}(j),
+\ref{lib}(k)}
+By Lemma~\ref{lib}(c) there is a continuous $\tilde u$ with $\e(\tilde
+u(t))=\nu(u(E(t)))$, that is $u(E(t))=E(\tilde u(t))$. The function $\tilde
+u(t+1)-\tilde u(t)$ is continuous with values in $\Z$, so it is a constant
+$\sigma$. If $\tilde u(s)=\tilde u(t)$ then $u(E(s))=u(E(t))$, so $E(s)=E(t)$
+and $s-t$ is an integer $k$, with $k\sigma=0$. Suppose $\sigma=0$. Then $\tilde
+u(0)=\tilde u(1)\ne\tilde u(\frac12)$; a value strictly between $\tilde u(0)$
+and $\tilde u(\frac12)$ is taken at some $t_1\in(0,\frac12)$ and at some
+$t_2\in(\frac12,1)$, while $t_2-t_1$ is not an integer. So $\sigma\ne 0$,
+$\tilde u$ is injective, and it is strictly monotone by Lemma~\ref{lib}(h). If
+$\abs\sigma\ge 2$, then $\tilde u(0)+\sigma/\abs\sigma$ is a value $\tilde
+u(t)$ with $0<t<1$, and $u(E(t))=u(E(0))$, which contradicts the injectivity of
+$u$. So $\sigma=\pm1$, and since $\tilde u(1)=\tilde u(0)+\sigma$, the function
+$\tilde u$ increases exactly if $\sigma=1$.
+\end{pf}
+
+\begin{lemma}[Extension over the pants]\label{lem:extension}
+Let $u$ be a homeomorphism of $J$ onto itself. Then there is a homeomorphism
+$U$ of\/ $\Pi$ onto itself with $U=u$ on $J$, $U(J_0)=J_0$ and $U(J_1)=J_1$.
+\end{lemma}
+\begin{pf}{\ref{lem:pants}, \ref{lem:circlehomeo}, \ref{lib}(a), \ref{lib}(b),
+\ref{lib}(i)}
+Take $\sigma$ and $\tilde u$ from Lemma~\ref{lem:circlehomeo}. For
+$\lambda\in[0,1]$ the function $t\mapsto(1-\lambda)\sigma t+\lambda\tilde u(t)$
+is continuous and strictly monotone, because $t\mapsto\sigma t$ and $\tilde u$
+are both increasing or both decreasing, and it increases by $\sigma$ when $t$
+increases by $1$; so $m_\lambda(E(t))=E((1-\lambda)\sigma t+\lambda\tilde
+u(t))$ defines a bijection $m_\lambda$ of $J$. The map $(\lambda,q)\mapsto
+m_\lambda(q)$ is continuous on $[0,1]\times J$ by Lemma~\ref{lib}(i), applied
+to the map $(\lambda,t)\mapsto(\lambda,E(t))$ of $[0,1]\times[0,1]$ onto
+$[0,1]\times J$. Define $U$ on $\Pi$ by
+\[
+U(z)=\rho\,m_{20\rho-19}(z/\rho)\quad\text{if }\rho=\norm{z}\ge\tfrac{19}{20},
+\qquad U(x,y)=(x,\sigma y)\quad\text{if }\norm{(x,y)}\le\tfrac{19}{20}.
+\]
+For $\norm{z}=\frac{19}{20}$ the two agree, since $m_0(E(t))=E(\sigma t)$ and
+$E(-t)$ is the reflection of $E(t)$. So $U$ is continuous by
+Lemma~\ref{lib}(b). It maps each of the sets $\{z:\norm{z}=\rho\}$ with
+$\rho\ge\frac{19}{20}$ bijectively onto itself, and
+$\{z\in\Pi:\norm{z}\le\frac{19}{20}\}$ bijectively onto itself by
+Lemma~\ref{lem:pants}(d), so it is a bijection of\/ $\Pi$ and a homeomorphism
+by Lemma~\ref{lib}(a). On $J$ it is $m_1=u$, and it maps $J_0$ and $J_1$ onto
+themselves by Lemma~\ref{lem:pants}(a) and~(d).
+\end{pf}
+
+\subsection{The standard sphere}
+
+\begin{definition}\label{def:model}
+The \emph{standard sphere} is $M=\fr(Q\times I)\subset\R^3$, the surface of a
+box. Its side is $A^*=J\times I$, the \emph{standard sphere with two holes}.
+Let $\iota_0(z)=(z,-1)$ and $\iota_1(z)=(z,1)$ for $z\in Q$. For $w=w_1\ldots
+w_k\in\W$ let $\varphi_w=\varphi_{w_1}\circ\cdots\circ\varphi_{w_k}$, with
+$\varphi_\eps$ the identity. For $v=iw\in\Wp$, with first letter $i$, put
+\[
+p_v=\iota_i\circ\varphi_w\colon Q\to M,\qquad Q_v=p_v(Q),\qquad
+\Pi_v=p_v(\Pi),\qquad \Gamma_v=p_v(J).
+\]
+For $n\ge 1$ let $M_n=A^*\cup\bigcup\{\Pi_v: 1\le\abs v<n\}$, and let
+$K=\bigcap_{n\ge1}\bigcup\{Q_v:\abs v=n\}$.
+\end{definition}
+
+\begin{lemma}[The pieces of the standard sphere]\label{lem:model}
+Let $v\in\Wp$ and $i,j\in\{0,1\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $M=A^*\cup Q_0\cup Q_1$, $A^*\cap Q_i=\Gamma_i$ and $Q_0\cap
+Q_1=\emptyset$.
+\item $p_v$ is a homeomorphism of $Q$ onto $Q_v$, and
+$p_{vj}=p_v\circ\varphi_j$. So $\Pi_v$ contains $\Gamma_v$, $\Gamma_{v0}$ and
+$\Gamma_{v1}$, which are pairwise disjoint.
+\item $Q_v=\Pi_v\cup Q_{v0}\cup Q_{v1}$, $\Pi_v\cap Q_{vj}=\Gamma_{vj}$ and
+$Q_{v0}\cap Q_{v1}=\emptyset$.
+\item $Q_{vj}\subset p_v(Q^\circ)$, and $p_v(Q^\circ)$ is open in $M$ and does
+not meet $\Gamma_v$.
+\item $\diam Q_v\le 3\cdot 10^{1-\abs v}$.
+\item If $u$ extends $v$ then $Q_u\subset Q_v$. If $u,u'\in\Wp$ are
+incomparable then $Q_u\cap Q_{u'}=\emptyset$.
+\item $M=M_n\cup\bigcup\{Q_u:\abs u=n\}$ for $n\ge1$.
+\item $A^*\cap\Pi_i=\Gamma_i$ and $\Pi_v\cap\Pi_{vj}=\Gamma_{vj}$. Every other
+two different sets among $A^*$ and the $\Pi_u$, $u\in\Wp$, are disjoint.
+\item $M\cong S^2$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:model}, \ref{lem:pants}, \ref{lib}(f)}
+(a) is the description of the surface of a box, with $Q_i=Q\times\{\mp1\}$ and
+$\Gamma_i=J\times\{\mp1\}$. (b) holds because $\iota_i$ and the $\varphi_j$ are
+injective and affine. (c) is $p_v$ applied to Lemma~\ref{lem:pants}(b) and~(a).
+(d): $Q_{vj}=p_v(\varphi_j(Q))\subset p_v(Q^\circ)$ by
+Lemma~\ref{lem:pants}(a); if $v=iw$ then
+$p_v(Q^\circ)=\varphi_w(Q^\circ)\times\{\mp1\}$ with $\varphi_w(Q^\circ)$ an
+open subset of $Q^\circ$, and $Q^\circ\times\{\mp1\}$ is open in $M$. (e):
+$Q_v$ is a square of side $2\cdot10^{1-\abs v}$. (f): the first claim follows
+from (c) by induction; for the second, $u$ extends $wi$ and $u'$ extends
+$w(1-i)$ for some $w$, and $Q_{w0}\cap Q_{w1}=\emptyset$ by (a) if $w=\eps$ and
+by (c) otherwise. (g) follows from (a) and (c) by induction on $n$. (h):
+$A^*\cap\Pi_i\subset A^*\cap Q_i=\Gamma_i\subset A^*\cap\Pi_i$. If $\abs u\ge2$
+and $u$ extends $i$, then $\Pi_u\subset p_i(Q^\circ)$ by (d) and (f), which
+does not meet $\Gamma_i\supset A^*\cap\Pi_u$. Next,
+$\Pi_v\cap\Pi_{vj}\subset\Pi_v\cap Q_{vj}=\Gamma_{vj}\subset\Pi_v\cap\Pi_{vj}$.
+If $u$ extends $vj$ properly, then $\Pi_u\subset p_{vj}(Q^\circ)$, which does
+not meet $\Gamma_{vj}\supset\Pi_v\cap\Pi_u$. If $u$ and $u'$ are incomparable,
+$\Pi_u\cap\Pi_{u'}\subset Q_u\cap Q_{u'}=\emptyset$. (i): $Q\times I$ is
+compact and convex with nonempty interior.
+\end{pf}
+
+\begin{lemma}[The standard Cantor set]\label{lem:cantor}
+\begin{enumerate}[label=(\alph*)]
+\item For every $x\in K$ there is a unique branch $\beta$ with $x\in
+Q_{\beta|n}$ for all $n\ge1$, the \emph{branch of $x$}. Two points of $K$ with
+the same branch are equal.
+\item $M\setminus K=A^*\cup\bigcup\{\Pi_v:v\in\Wp\}$.
+\item If $x\in M\setminus K$ then for some $n\ge 1$ the set $M_n$ contains a
+neighbourhood of $x$ in $M$.
+\item If $x\in K$ has branch $\beta$ and $n\ge1$, then $Q_{\beta|n}$ contains a
+neighbourhood of $x$ in $M$.
+\item For $v\in\Wp$, every point of $Q_v\setminus K$ is in $\Pi_u$ for some $u$
+that extends $v$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:model}, \ref{lem:model}}
+(a): by Lemma~\ref{lem:model}(f) the sets $Q_v$ with $\abs v=n$ are pairwise
+disjoint, so $x$ is in exactly one of them, $Q_{v_n}$; and $x\in
+Q_{v_{n+1}}\subset Q_u$ for the word $u$ with $v_{n+1}=uj$, so $u=v_n$. Hence
+the $v_n$ are the $\beta|n$ of one branch. Two points with the same branch are
+in $Q_{\beta|n}$ for all $n$, so they are equal by Lemma~\ref{lem:model}(e).
+(c): if $x\notin K$ then $x$ is outside the closed set $\bigcup\{Q_u:\abs
+u=n\}$ for some $n$, and the complement of this set in $M$ is contained in
+$M_n$ by Lemma~\ref{lem:model}(g). (b): by (c), $M\setminus K$ is contained in
+the union of the $M_n$. Conversely $K\subset\bigcup\{Q_u:\abs u=2\}\subset
+p_0(Q^\circ)\cup p_1(Q^\circ)$, which does not meet $A^*$ by
+Lemma~\ref{lem:model}(a) and~(d); and $K\subset\bigcup\{Q_u:\abs u=\abs v+2\}$,
+where $Q_u\subset p_{vj}(Q^\circ)$ does not meet $\Pi_v$ if $u$ extends $vj$
+(Lemma~\ref{lem:model}(c),~(d)), and $Q_u\cap\Pi_v\subset Q_u\cap
+Q_v=\emptyset$ if $u$ does not extend $v$ (Lemma~\ref{lem:model}(f)). (d):
+$x\in Q_{\beta|(n+1)}\subset p_{\beta|n}(Q^\circ)\subset Q_{\beta|n}$, and the
+middle set is open in $M$ by Lemma~\ref{lem:model}(d). (e): by
+Lemma~\ref{lem:model}(c) and induction on $n>\abs v$, the set $Q_v$ is the
+union of the $\Pi_u$ with $u$ extending $v$ and $\abs u<n$ and the $Q_u$ with
+$u$ extending $v$ and $\abs u=n$; a point outside $K$ is outside the latter for
+some $n$.
+\end{pf}

@@ -1,0 +1,6 @@
+# What pdflatex makes here; the PDFs that are kept are in doc/.
+*.aux
+*.log
+*.out
+*.toc
+*.pdf

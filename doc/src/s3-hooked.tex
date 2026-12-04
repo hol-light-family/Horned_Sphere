@@ -1,0 +1,283 @@
+\section{Hooked systems}\label{sec:hooked}
+
+The unbounded component of the complement of a horned sphere has no first
+homology, so what distinguishes it from the complement of a round sphere is not
+abelian. Classically one computes fundamental groups: the loop around a gap is
+the commutator of the loops around the two gaps of the next stage. Here the
+same is said by the existence of two maps to the circle on each gap, the
+\emph{walls}; a wall is thought of as the surface where its map is $-1$.
+
+\begin{definition}[Filled stages]\label{def:stages}
+In a system, for $n\ge1$ and $w\in\W$, put
+\begin{gather*}
+S_n=A\cup\bigcup\{P_v:1\le\abs v<n\},\qquad
+\Sigma_n=S_n\cup\bigcup\{G_u:\abs u=n-1\},\\
+R_w=P_{w0}\cup P_{w1}\cup G_{w0}\cup G_{w1}.
+\end{gather*}
+\end{definition}
+
+\begin{lemma}[Filled stages]\label{lem:stages}
+In a system, for $n\ge 1$ and $\abs w=n-1$:
+\begin{enumerate}[label=(\alph*)]
+\item the gaps $G_u$ with $\abs u=n-1$ are pairwise disjoint;
+\item $\Sigma_n$ is compact, $\Sigma_{n+1}\subset\Sigma_n$, and
+$\Sigma_{n+1}\cup\bigcup\{G_u:\abs u=n-1\}=\Sigma_n$;
+\item $\Sigma_{n+1}\cap G_w=R_w$;
+\item $\Sigma\subset\Sigma_n$, and $\bigcap_{m\ge1}\Sigma_m=\Sigma$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:stages}, \ref{def:system}, \ref{lem:sys}}
+(a) is Lemma~\ref{lem:sys}(c). (b): a piece $P_v$ with $\abs v=n$ and a gap
+$G_u$ with $\abs u=n$ are contained in a gap of length $n-1$ by (S2). (c):
+$R_w\subset\Sigma_{n+1}\cap G_w$ by (S2). Conversely, $\Sigma_{n+1}$ is the
+union of $A$, the $P_v$ with $1\le\abs v\le n$, and the $G_u$ with $\abs u=n$.
+Now $A\cap G_w$ is empty or, if $w=\eps$, it is $C_0\cup C_1\subset R_\eps$
+(Lemma~\ref{lem:sys}(e), (S3), Lemma~\ref{lem:sys}(a)). For $P_v\cap G_w$: if
+$v=wi$ it is in $R_w$; if $v=w$ it is $C_{w0}\cup C_{w1}\subset R_w$; if $w$
+extends $v$ properly it is empty by Lemma~\ref{lem:sys}(d); and otherwise $v$
+and $w$ are incomparable and it is empty by Lemma~\ref{lem:sys}(c). For
+$G_u\cap G_w$: if $u=wi$ it is in $R_w$, and otherwise $u$ and $w$ are
+incomparable. (d): every piece is contained in $\Sigma_n$ by (S2) and
+Lemma~\ref{lem:sys}(b), and $\Sigma_n$ is closed. Let $x\in\bigcap_m\Sigma_m$
+and $x\notin S$. Then for every $m$ the point $x$ is in a gap $G_u$ with $\abs
+u=m-1$, which also contains a point of $S$, so the distance from $x$ to $S$ is
+at most $\diam G_u$. By (S4), $x\in\cl S$.
+\end{pf}
+
+\begin{definition}[Hooked system]\label{def:hooked}
+A \emph{hooked system} is a system together with, for every $w\in\W$: a set
+$L_w$, the \emph{side} of $G_w$; sets $D_{w0}$ and $D_{w1}$, its \emph{ends}; a
+map $a_w\colon\Lo_w\to\T$, the \emph{angle}; a map
+$\theta_w=(\theta^0_w,\theta^1_w)\colon\Nb_w\to\T\times\T$, the \emph{walls};
+and further a map $\theta_\emptyset\colon\R^3\setminus(A\cup\intr G_\eps)\to\T$
+and a loop $\gamma$. Here
+\[
+\Lo_w=L_w\setminus(C_{w0}\cup C_{w1}),\qquad
+\Do_{wi}=D_{wi}\setminus C_{wi},\qquad
+\Nb_w=G_w\setminus(P_{w0}\cup P_{w1}\cup\intr G_{w0}\cup\intr G_{w1}).
+\]
+The conditions are, for all $w\in\W$ and $i,j\in\{0,1\}$:
+\begin{enumerate}[label=(H\arabic*)]
+\item $\fr G_w=L_w\cup D_{w0}\cup D_{w1}$, $L_w\cap D_{wi}=C_{wi}$ and
+$D_{w0}\cap D_{w1}=\emptyset$.
+\item $G_{w0}\cup G_{w1}\subset\intr G_w$, and $P_{wi}\cap\fr G_w\subset
+D_{wi}$.
+\item $\theta_w$ is continuous, with values in $\T\vee\T$.
+\item (Outside.) $\theta_w=c\circ a_w$ on $\Lo_w$, and $\theta_w=(1,1)$ on
+$D_{wi}\setminus P_{wi}$.
+\item (Inside.) $\theta^i_w=a_{wi}$ and $\theta^{1-i}_w=1$ on $\Lo_{wi}$, and
+$\theta_w=(1,1)$ on $\Do_{wij}$.
+\item $\theta_\emptyset$ is continuous, $\theta_\emptyset=a_\eps$ on
+$\Lo_\eps$, and $\theta_\emptyset=1$ on $\Do_0\cup\Do_1$.
+\item $\gamma$ is a loop in $\R^3\setminus(A\cup G_\eps)$, and
+$\theta_\emptyset\circ\gamma$ is not null-homotopic in $\T$.
+\end{enumerate}
+\end{definition}
+
+The frontier of a gap is a side and two ends, like that of a cylinder, and the
+two circles at a gap are where the side meets the ends. The piece $P_{wi}$
+starts at the end $D_{wi}$ and may run along it, but it does not touch the
+side. The domain $\Nb_w$ of the walls is what is left of the gap when the two
+pieces in it and the insides of the two smaller gaps are taken away; it
+contains the side of $G_w$ and the frontiers of $G_{w0}$ and $G_{w1}$, without
+the circles (Lemma~\ref{lem:domains}). Conditions (H4) and (H5) say what the
+walls of $G_w$ do there. Seen from outside, going once around the gap, as
+measured by $a_w$, one crosses the first wall, the second wall, the first wall
+back and the second wall back. Seen from the smaller gap $G_{wi}$, only wall
+$i$ arrives, and it winds around that gap exactly as the angle $a_{wi}$ does.
+On the ends nothing happens. Condition (H6) is the same for the first piece,
+and (H7) gives a loop that goes once through the ring $A\cup G_\eps$.
+
+\begin{definition}\label{def:domains}
+In a hooked system, for $n\ge1$,
+\[
+Y_n=\R^3\setminus\Sigma_n,\qquad
+\Yb_n=Y_n\cup\bigcup\{\fr G_u\setminus(C_{u0}\cup C_{u1}):\abs u=n-1\}.
+\]
+\end{definition}
+
+\begin{lemma}[The domains]\label{lem:domains}
+In a hooked system, for $n\ge1$, $\abs w=n-1$ and $i\in\{0,1\}$:
+\begin{enumerate}[label=(\alph*)]
+\item $\Yb_1=\R^3\setminus(A\cup\intr G_\eps)$.
+\item $\fr G_{wi}\setminus(C_{wi0}\cup
+C_{wi1})=\Lo_{wi}\cup\Do_{wi0}\cup\Do_{wi1}\subset\Nb_w$.
+\item $\Yb_{n+1}\cap G_w=\Nb_w$.
+\item Let $Z=\Yb_{n+1}\setminus\bigcup\{\intr G_u:\abs u=n-1\}$. Then
+$Z\subset\Yb_n$, and $Z\setminus\bigcup\{G_u:\abs u=n-1\}=Y_n$, and
+\[
+Z\cap G_w=\fr G_w\setminus(P_{w0}\cup P_{w1})\subset\Lo_w\cup(D_{w0}\setminus
+P_{w0})\cup(D_{w1}\setminus P_{w1}).
+\]
+\item $Y_1\subset Y_n$, and $Y_1$ does not meet any gap.
+\item $\Lo_w\cup(D_{w0}\setminus P_{w0})\cup(D_{w1}\setminus
+P_{w1})\subset\Nb_w$. So (H4) speaks about points of the domain of $\theta_w$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:hooked}, \ref{def:domains}, \ref{lem:stages},
+\ref{lem:sys}}
+(a): $A\cap G_\eps=C_0\cup C_1$ by (S3), and $G_\eps$ is the union of its
+interior and its frontier. (b): the equality is (H1), applied to $G_{wi}$. The
+frontier of $G_{wi}$ is in $G_{wi}\subset G_w$; it does not meet the interiors
+of $G_{w0}$ and $G_{w1}$, nor $P_{w(1-i)}$, by (S3); and it meets $P_{wi}$ in a
+subset of $P_{wi}\cap G_{wi}=C_{wi0}\cup C_{wi1}$. (c): by
+Lemma~\ref{lem:stages}(c), $Y_{n+1}\cap G_w=G_w\setminus R_w$. A gap $G_u$ with
+$\abs u=n$ is one of $G_{w0}$, $G_{w1}$, or it is in a gap of length $n-1$
+other than $G_w$ and does not meet $G_w$ (Lemma~\ref{lem:sys}(b),
+Lemma~\ref{lem:stages}(a)). So $\Yb_{n+1}\cap G_w$ is the union of
+$G_w\setminus R_w$ and the two sets of (b), and by (b) and its proof this is
+$\Nb_w$. (d): the sets $\fr G_u$ with $\abs u=n$ are in the interiors of the
+gaps of length $n-1$ by (H2), so $Z=Y_{n+1}\setminus\bigcup\intr G_u$. By
+Lemma~\ref{lem:stages}(b), $Y_{n+1}\setminus\bigcup G_u=Y_n$. And $Z\cap
+G_w=\fr G_w\setminus\Sigma_{n+1}=\fr G_w\setminus R_w=\fr
+G_w\setminus(P_{w0}\cup P_{w1})$ by Lemma~\ref{lem:stages}(c) and (H2). This
+set does not meet $C_{w0}\cup C_{w1}$, so it is in $\Yb_n$, and by (H1) each of
+its points is in $\Lo_w$ or in a $D_{wi}\setminus P_{wi}$. (e): by
+Lemma~\ref{lem:stages}(b) and Lemma~\ref{lem:sys}(b). (f): these sets are in
+$\fr G_w$, so by (H2) they do not meet the interiors of $G_{w0}$ and $G_{w1}$.
+A point of $P_{wj}$ on $\fr G_w$ is in $D_{wj}$ by (H2); so by (H1) it is not
+in $\Lo_w$, because $L_w\cap D_{wj}=C_{wj}$, and it is not in $D_{w(1-j)}$.
+\end{pf}
+
+\begin{definition}[The walls of a stage]\label{def:h}
+In a hooked system define maps $h^n_v\colon\Yb_n\to\T$, for $n\ge1$ and $\abs
+v=n-1$, by recursion on $n$. First $h^1_\eps=\theta_\emptyset$. For $\abs
+w=n-1$, $i\in\{0,1\}$ and $p\in\Yb_{n+1}$,
+\[
+h^{n+1}_{wi}(p)=
+\begin{cases}
+\theta^i_w(p) & \text{if } p\in G_w,\\
+1 & \text{if } p\in G_u \text{ for some } u\ne w \text{ with } \abs u=n-1,\\
+c_i(h^n_w(p)) & \text{otherwise.}
+\end{cases}
+\]
+\end{definition}
+
+By Lemma~\ref{lem:domains}(c) and~(d) the first case has $p\in\Nb_w$ and the
+third has $p\in Y_n$, so the definition makes sense.
+
+\begin{lemma}[The walls of a stage]\label{lem:h}
+In a hooked system, for $n\ge1$ and $\abs w=n-1$:
+\begin{enumerate}[label=(\alph*)]
+\item every $h^n_v$ is continuous on $\Yb_n$;
+\item at every point of\/ $\Yb_n$ at most one of the $h^n_v$, $\abs v=n-1$, is
+different from $1$;
+\item on $\Lo_w$ we have $h^n_w=a_w$ and $h^n_v=1$ for $v\ne w$, and on
+$\Do_{w0}\cup\Do_{w1}$ all $h^n_v$ are $1$;
+\item $h^{n+1}_{wi}=c_i\circ h^n_w$ on $Y_1$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:h}, \ref{def:hooked}, \ref{lem:domains},
+\ref{lem:stages}(a), \ref{lem:c}(a), \ref{lib}(b)}
+(d) holds by Lemma~\ref{lem:domains}(e). The rest is by induction on $n$. For
+$n=1$, (a) and (c) are (H6) with Lemma~\ref{lem:domains}(a), and (b) is
+trivial. Assume (a), (b), (c) for $n$, and let $Z$ be as in
+Lemma~\ref{lem:domains}(d).
+
+\emph{On $Z$ we have $h^{n+1}_{wi}=c_i\circ h^n_w$.} At the points of $Z$
+outside the gaps this is the definition. Let $p\in Z\cap G_u$ with $\abs
+u=n-1$. If $p\in\Lo_u$ then by (c) for $n$ and (H4), in the case $u=w$ we get
+$h^{n+1}_{wi}(p)=\theta^i_w(p)=c_i(a_w(p))=c_i(h^n_w(p))$, and in the case
+$u\ne w$ we get $h^{n+1}_{wi}(p)=1=c_i(1)=c_i(h^n_w(p))$. Otherwise $p\in
+D_{uj}\setminus P_{uj}\subset\Do_{uj}$ for some $j$, all $h^n_v(p)$ are $1$,
+and $h^{n+1}_{wi}(p)=1=c_i(1)$, by (H4) if $u=w$.
+
+(a) for $n+1$: the set $Z$ and the sets $\Yb_{n+1}\cap G_u=\Nb_u$, $\abs
+u=n-1$, are closed in $\Yb_{n+1}$ and cover it. On $Z\subset\Yb_n$ the map
+$h^{n+1}_{wi}$ is $c_i\circ h^n_w$, on $\Nb_w$ it is $\theta^i_w$, and on the
+other $\Nb_u$ it is $1$; all are continuous, so $h^{n+1}_{wi}$ is continuous by
+Lemma~\ref{lib}(b).
+
+(b) for $n+1$: at a point of $Z$ at most one $h^n_w$ is not $1$, and $c$ has
+values in $\T\vee\T$ with $c(1)=(1,1)$. At a point of\/ $\Nb_w$ only
+$h^{n+1}_{w0}$ and $h^{n+1}_{w1}$ can differ from $1$, and not both by (H3).
+
+(c) for $n+1$: by Lemma~\ref{lem:domains}(b) the sets $\Lo_{wi}$ and
+$\Do_{wij}$ are in $\Nb_w\subset G_w$, where $h^{n+1}_{w0}$ and $h^{n+1}_{w1}$
+are the two components of $\theta_w$ and all other $h^{n+1}_v$ are $1$. So this
+is (H5).
+\end{pf}
+
+\begin{definition}\label{def:kappa}
+For a continuous $u\colon\T\to\T$ define $\kappa^n_v\colon\T\to\T$, for $n\ge1$
+and $\abs v=n-1$, by $\kappa^1_\eps=u$ and
+$\kappa^{n+1}_{wi}=c_i\circ\kappa^n_w$. These maps are continuous by
+Lemma~\ref{lem:c}(a).
+\end{definition}
+
+\begin{lemma}[Peeling all levels]\label{lem:peelall}
+Let $u\colon\T\to\T$ be continuous, $n\ge1$ and $r\in\cR$. Suppose there are
+continuous maps $H_v\colon B^2\to\T$, for $\abs v=n-1$, such that at every
+point of $B^2$ at most one of them is different from $1$, and
+$H_v=r\circ\kappa^n_v$ on $\T$ for all $v$. Then $u$ is null-homotopic in $\T$.
+\end{lemma}
+\begin{pf}{\ref{def:kappa}, \ref{lem:peel}, \ref{lem:R}(c), \ref{lib}(e)}
+By induction on $n$, for all $r$ at once. For $n=1$, the map $H_\eps$ extends
+$r\circ u$, so $r\circ u$ is null-homotopic. If $h$ is a homotopy in $\T$ from
+$r$ to the identity (Lemma~\ref{lem:R}(c)), then $(s,z)\mapsto h(s,u(z))$ is
+one from $r\circ u$ to $u$, so $u$ is null-homotopic by Lemma~\ref{lib}(e). For
+the step from $n$ to $n+1$, let $\abs w=n-1$. On $\T$ we have
+$(H_{w0},H_{w1})=(r\circ c_0\circ\kappa^n_w,r\circ
+c_1\circ\kappa^n_w)=c^r\circ\kappa^n_w$, and at every point of $B^2$ one of
+$H_{w0},H_{w1}$ is $1$. Lemma~\ref{lem:peel} gives an $r'\in\cR$, the same for
+all $w$, and continuous maps $H'_w\colon B^2\to\T$ with
+$H'_w=r'\circ\kappa^n_w$ on $\T$ and $H'_w(x)=1$ whenever
+$H_{w0}(x)=H_{w1}(x)=1$. If $H'_w(x)\ne1$ then one of $H_{w0}(x),H_{w1}(x)$ is
+not $1$, so $H_{w'0}(x)=H_{w'1}(x)=1$ and $H'_{w'}(x)=1$ for all $w'\ne w$. So
+the $H'_w$ and $r'$ satisfy the hypotheses for $n$.
+\end{pf}
+
+\begin{theorem}[The loop; \cc]\label{thm:loop}
+In a hooked system the loop $\gamma$ is not null-homotopic in
+$\R^3\setminus\Sigma$.
+\end{theorem}
+\begin{pf}{\ref{def:hooked}, \ref{def:domains}, \ref{lem:h}, \ref{def:kappa},
+\ref{lem:peelall}, \ref{lem:stages}, \ref{lem:R}(a), \ref{lib}(d)}
+Suppose that $\Gamma\colon B^2\to\R^3\setminus\Sigma$ is continuous with
+$\Gamma=\gamma$ on $\T$. The compact set $\Gamma(B^2)$ does not meet
+$\Sigma=\bigcap_n\Sigma_n$, so by Lemma~\ref{lem:stages} and Lemma~\ref{lib}(d)
+it does not meet $\Sigma_n$ for some $n$: $\Gamma$ maps $B^2$ into
+$Y_n\subset\Yb_n$. Let $u=\theta_\emptyset\circ\gamma$. Since $\gamma$ is a
+loop in $Y_1$, Lemma~\ref{lem:h}(d) gives $h^m_v\circ\gamma=\kappa^m_v$ for all
+$m\ge1$ and $\abs v=m-1$, by induction on $m$. Put $H_v=h^n_v\circ\Gamma$ for
+$\abs v=n-1$. These maps are continuous, at every point at most one of them is
+not $1$ (Lemma~\ref{lem:h}(a),~(b)), and $H_v=\kappa^n_v$ on $\T$. By
+Lemma~\ref{lem:peelall}, with $r$ the identity, $u$ is null-homotopic in $\T$,
+which contradicts (H7).
+\end{pf}
+
+\begin{theorem}[B]\label{thm:B}
+In a hooked system in which $\gamma(\T)$ meets the unbounded component of\/
+$\R^3\setminus(A\cup G_\eps)$, the unbounded component of\/
+$\R^3\setminus\Sigma$ is not simply connected.
+\end{theorem}
+\begin{pf}{\ref{thm:loop}, \ref{def:stages}, \ref{lem:stages}(d)}
+Let $V$ be the unbounded component of\/ $\R^3\setminus(A\cup
+G_\eps)=\R^3\setminus\Sigma_1$ and $V'$ that of\/ $\R^3\setminus\Sigma$. Since
+$\Sigma\subset\Sigma_1$, the set $V$ is a connected unbounded subset of\/
+$\R^3\setminus\Sigma$, so $V\subset V'$. The connected set $\gamma(\T)$ is in
+$\R^3\setminus\Sigma_1$ and meets $V$, so it is in $V$. If $V'$ were simply
+connected, $\gamma$ would be null-homotopic in $V'\subset\R^3\setminus\Sigma$.
+\end{pf}
+
+\begin{theorem}[C]\label{thm:C}
+In a hooked system there is no homeomorphism $h$ of\/ $\R^3$ onto itself with
+$h(\Sigma)=S^2$.
+\end{theorem}
+\begin{pf}{\ref{thm:loop}, \ref{lem:stages}(d), \ref{lib}(g)}
+Suppose there is one. Since $\gamma$ is a loop in
+$\R^3\setminus\Sigma_1\subset\R^3\setminus\Sigma$ (Lemma~\ref{lem:stages}(d)),
+$h\circ\gamma$ is a loop in $\R^3\setminus S^2$, which is the union of the
+disjoint open sets $\{x:\abs x<1\}$ and $\{x:\abs x>1\}$. As $\T$ is connected,
+the loop lies in one of them. The first is convex, and the second is
+homeomorphic to $\R^3\setminus\{0\}$ by $x\mapsto x-x/\abs x$, so both are
+simply connected. Hence $h\circ\gamma$ extends to a continuous $\Gamma'\colon
+B^2\to\R^3\setminus S^2$, and $h^{-1}\circ\Gamma'$ extends $\gamma$ to a
+continuous map $B^2\to\R^3\setminus\Sigma$, against Theorem~\ref{thm:loop}.
+\end{pf}
+
+\begin{remark}
+Theorem~\ref{thm:C} is proved from Theorem~\ref{thm:loop}, not from
+Theorem~\ref{thm:B}, and so it does not need to know on which side of the
+sphere the loop lies.
+\end{remark}

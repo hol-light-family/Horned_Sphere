@@ -1,0 +1,173 @@
+\section{Systems and the sphere}\label{sec:systems}
+
+\begin{definition}[System]\label{def:system}
+A \emph{system} consists of subsets of\/ $\R^3$: a \emph{first piece} $A$; a
+\emph{piece} $P_v$ and a \emph{circle} $C_v$ for every $v\in\Wp$; and a
+\emph{gap} $G_w$ for every $w\in\W$; such that for all $v\in\Wp$ and $w\in\W$:
+\begin{enumerate}[label=(S\arabic*)]
+\item (The pieces exist.) There is a homeomorphism $g$ of $A^*$ onto $A$ with
+$g(\Gamma_0)=C_0$ and $g(\Gamma_1)=C_1$. There is a homeomorphism $g$ of\/
+$\Pi$ onto $P_v$ with $g(J)=C_v$, $g(J_0)=C_{v0}$ and $g(J_1)=C_{v1}$.
+\item (The next stage is inside the gap.) $G_w$ is compact, and it contains
+$P_{w0}$, $P_{w1}$, $G_{w0}$ and $G_{w1}$.
+\item (Incidence.) $A\cap G_\eps=C_0\cup C_1$ and $P_v\cap G_v=C_{v0}\cup
+C_{v1}$. The sets $P_{w0}\cap P_{w1}$, $P_{w0}\cap G_{w1}$, $G_{w0}\cap P_{w1}$
+and $G_{w0}\cap G_{w1}$ are empty.
+\item (Convergence.) For every $\delta>0$ there is an $n$ such that $\diam
+G_w<\delta$ for all $w$ with $\abs w\ge n$.
+\end{enumerate}
+The \emph{sphere} of the system is $\Sigma=\cl S$, where
+$S=A\cup\bigcup\{P_v:v\in\Wp\}$. The circle $C_v$ is the \emph{waist} of $P_v$,
+and $C_{v0}$, $C_{v1}$ are its \emph{cuffs}.
+\end{definition}
+
+So the circles are homeomorphic to the circle, $A$ is a sphere with two holes,
+and $P_v$ is a sphere with three holes that connects the circle $C_v$ to the
+two circles $C_{v0}$ and $C_{v1}$ of the next stage. The circles $C_{w0}$ and
+$C_{w1}$ face each other across the gap $G_w$. Stage $n$ of the construction is
+the union of $A$ and the $P_v$ with $\abs v<n$, a sphere with $2^n$ holes whose
+boundary consists of the $C_v$ with $\abs v=n$. Of the pieces only the
+existence is asked, and nothing is said about the way they lie in space, except
+for the incidences.
+
+\begin{lemma}[First consequences]\label{lem:sys}
+In a system, for all $v\in\Wp$, $w\in\W$ and $i,j\in\{0,1\}$:
+\begin{enumerate}[label=(\alph*)]
+\item $C_i\subset A\cap P_i$ and $C_0\cap C_1=\emptyset$. The sets $C_v$,
+$C_{v0}$, $C_{v1}$ are contained in $P_v$ and pairwise disjoint.
+\item If $u$ extends $w$ then $G_u\subset G_w$. If $u$ extends $w$ properly
+then $P_u\subset G_w$. In particular no gap is empty.
+\item Put $X_v=P_v\cup G_v$. Then $X_{wi}\subset G_w$ and $X_{w0}\cap
+X_{w1}=\emptyset$. If $u,u'\in\Wp$ are incomparable then $X_u\cap
+X_{u'}=\emptyset$.
+\item If $u$ extends $v$ properly then $P_v\cap G_u=\emptyset$.
+\item If $w\ne\eps$ then $A\cap G_w=\emptyset$.
+\item $A\cap P_i=C_i$ and $P_v\cap P_{vj}=C_{vj}$. Every other two different
+sets among $A$ and the $P_u$, $u\in\Wp$, are disjoint.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:system}, \ref{lem:pants}(c), \ref{lem:model}(a)}
+(a): by (S1), since $\Gamma_0,\Gamma_1$ are disjoint subsets of $A^*$ and
+$J,J_0,J_1$ are disjoint subsets of\/ $\Pi$. (b): by (S2) and induction on
+$\abs u-\abs w$; $G_w$ contains $P_{w0}\ne\emptyset$. (c): the first two claims
+are (S2) and (S3). If $u$ extends $wi$ then $X_u\subset X_{wi}$ by (b), and
+likewise $X_{u'}\subset X_{w(1-i)}$. (d): $u$ extends $vi$ for some $i$, so by
+(b) and (S3)
+\[
+P_v\cap G_u\subset P_v\cap G_v\cap G_{vi}=(C_{v0}\cup C_{v1})\cap G_{vi}.
+\]
+Here $C_{v(1-i)}\subset P_{v(1-i)}$ does not meet $G_{vi}$ by (S3), and
+$C_{vi}\cap G_{vi}\subset C_{vi}\cap P_{vi}\cap G_{vi}=C_{vi}\cap(C_{vi0}\cup
+C_{vi1})=\emptyset$ by (S3) and (a). (e): $w$ extends some $i$, and $A\cap
+G_w\subset A\cap G_\eps\cap G_i=(C_0\cup C_1)\cap G_i$, which is empty by the
+same argument. (f): $A\cap P_i\subset A\cap G_\eps\cap P_i=(C_0\cup C_1)\cap
+P_i=C_i$, since $C_{1-i}\subset P_{1-i}$ does not meet $P_i$. If $\abs u\ge 2$
+then $P_u\subset G_i$ for the first letter $i$ of $u$, so $A\cap P_u=\emptyset$
+by (e). Next $P_v\cap P_{vj}\subset P_v\cap G_v\cap P_{vj}=(C_{v0}\cup
+C_{v1})\cap P_{vj}=C_{vj}$. If $u$ extends $vj$ properly then $P_u\subset
+G_{vj}$, which does not meet $P_v$ by (d). If $u$ and $u'$ are incomparable,
+use (c).
+\end{pf}
+
+\begin{lemma}[Coherent pieces; \ch]\label{lem:coherent}
+In a system there are homeomorphisms $g_A$ of $A^*$ onto $A$ and $g_v$ of\/
+$\Pi$ onto $P_v$, for every $v\in\Wp$, such that $g_v(J)=C_v$,
+$g_v(J_0)=C_{v0}$, $g_v(J_1)=C_{v1}$ and, for all $z\in J$ and $i,j\in\{0,1\}$,
+\[
+g_i(z)=g_A(\iota_i(z)),\qquad g_{vj}(z)=g_v(\varphi_j(z)).
+\]
+\end{lemma}
+\begin{pf}{\ref{def:system}, \ref{lem:extension}}
+Take $g_A$ from (S1), and define the $g_v$ by recursion on $\abs v$. Let
+$b\colon J\to\R^3$ be $g_A\circ\iota_i$ if $v=i$, and $g_{v'}\circ\varphi_j$ if
+$v=v'j$ with $v'\in\Wp$. In both cases $b$ is a homeomorphism of $J$ onto
+$C_v$. Take any $g'$ for $P_v$ from (S1). Then $u=g'^{-1}\circ b$ is a
+homeomorphism of $J$ onto itself; let $U$ be as in Lemma~\ref{lem:extension}
+and put $g_v=g'\circ U$. Then $g_v=b$ on $J$, and $g_v(J_j)=g'(J_j)=C_{vj}$.
+\end{pf}
+
+\begin{definition}[The parametrization]\label{def:F}
+Let $g_A$ and the $g_v$ be as in Lemma~\ref{lem:coherent}. Define $F\colon
+M\to\R^3$ by
+\begin{itemize}
+\item $F(x)=g_A(x)$ for $x\in A^*$;
+\item $F(p_v(z))=g_v(z)$ for $v\in\Wp$ and $z\in\Pi$;
+\item $F(x)$ is the point of\/ $\bigcap_{n\ge1}G_{\beta|n}$ for $x\in K$ with
+branch $\beta$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[$F$ is well defined; \cc]\label{lem:F}
+\begin{enumerate}[label=(\alph*)]
+\item On $M\setminus K$ the first two clauses of Definition~\ref{def:F} define
+$F$ without conflict.
+\item For every branch $\beta$ the set $\bigcap_{n\ge1}G_{\beta|n}$ consists of
+exactly one point.
+\item $F(A^*)=A$, $F(\Pi_v)=P_v$ and $F(\Gamma_v)=C_v$ for $v\in\Wp$.
+\item $F(Q_{wi})\subset G_w$ for all $w\in\W$ and $i\in\{0,1\}$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{def:F}, \ref{lem:coherent}, \ref{def:system}, \ref{lem:model},
+\ref{lem:cantor}, \ref{lem:sys}(b), \ref{lib}(d)}
+(a): by Lemma~\ref{lem:cantor}(b) the sets $A^*$ and $\Pi_v$ cover $M\setminus
+K$, and by Lemma~\ref{lem:model}(h) they only overlap in
+$\Gamma_i=\iota_i(J)=p_i(J)$ and in $\Gamma_{vj}=p_{vj}(J)=p_v(\varphi_j(J))$.
+There the two definitions agree by the two equations of
+Lemma~\ref{lem:coherent}; note that $p_v$ is injective. (b): the sets
+$G_{\beta|n}$ are compact, nonempty and decreasing by Lemma~\ref{lem:sys}(b),
+so their intersection is not empty, and their diameters tend to $0$ by (S4).
+(c): $F(\Pi_v)=g_v(\Pi)$ and $F(\Gamma_v)=g_v(J)$. (d): let $x\in Q_{wi}$. If
+$x\in K$ then its branch $\beta$ extends $wi$, and $F(x)\in G_{\beta|n}\subset
+G_w$ for $n=\abs w+1$. Otherwise $x\in\Pi_u$ for some $u$ that extends $wi$ by
+Lemma~\ref{lem:cantor}(e), and $F(x)\in P_u\subset G_w$.
+\end{pf}
+
+\begin{theorem}[A; \cc]\label{thm:A}
+In a system, $F$ is a homeomorphism of $M$ onto $\Sigma$. So $\Sigma$ is
+homeomorphic to $S^2$. Moreover $\Sigma=S\cup F(K)$, and $F(K)$ does not meet
+$S$.
+\end{theorem}
+\begin{pf}{\ref{def:F}, \ref{lem:F}, \ref{lem:coherent}, \ref{def:system},
+\ref{lem:sys}, \ref{lem:model}, \ref{lem:cantor}, \ref{lib}(a), \ref{lib}(b)}
+\emph{$F$ is continuous at the points outside $K$.} On $A^*$ the map $F$ is
+$g_A$, and on $\Pi_v$ it is $g_v\circ p_v^{-1}$, so it is continuous on each of
+these compact sets, and by Lemma~\ref{lib}(b) on each $M_n$. A point outside
+$K$ has a neighbourhood in some $M_n$ by Lemma~\ref{lem:cantor}(c).
+
+\emph{$F$ is continuous at the points of $K$.} Let $x\in K$ have branch $\beta$
+and let $\delta>0$. By (S4) there is an $n\ge1$ with $\diam
+G_{\beta|n}<\delta$. By Lemma~\ref{lem:cantor}(d) the set $Q_{\beta|(n+1)}$
+contains a neighbourhood of $x$, and by Lemma~\ref{lem:F}(d) it is mapped into
+$G_{\beta|n}$, which contains $F(x)$.
+
+\emph{$F$ is injective.} Let $x\ne y$. (i) If $x,y\notin K$, let $X$ and $Y$ be
+sets among $A^*$ and the $\Pi_v$ with $x\in X$, $y\in Y$. If $X=Y$ then
+$F(x)\ne F(y)$ because $g_A$ and the $g_v$ are injective. If $X\ne Y$, then by
+Lemma~\ref{lem:model}(h), Lemma~\ref{lem:sys}(f) and Lemma~\ref{lem:F}(c) we
+have $F(X)\cap F(Y)=F(X\cap Y)$: both sides are $C_i$, or $C_{vj}$, or empty.
+So if $F(x)=F(y)$, this point is $F(z)$ for a $z\in X\cap Y$, and $x=z=y$ since
+$F$ is injective on $X$ and on $Y$. (ii) If $x\in K$ has branch $\beta$ and
+$y\notin K$, then $F(x)\in G_{\beta|n}$ for all $n\ge 1$, and $F(y)$ is in $A$
+or in some $P_v$. Now $A\cap G_{\beta|1}=\emptyset$ by Lemma~\ref{lem:sys}(e).
+For $u=\beta|(\abs v+1)$, either $u$ extends $v$ properly and $P_v\cap
+G_u=\emptyset$ by Lemma~\ref{lem:sys}(d), or $u$ and $v$ are incomparable and
+$P_v\cap G_u=\emptyset$ by Lemma~\ref{lem:sys}(c). So $F(x)\ne F(y)$. (iii) If
+$x,y\in K$, their branches are different by Lemma~\ref{lem:cantor}(a). If they
+first differ after the common prefix $w$, then $F(x)$ and $F(y)$ lie in the
+disjoint sets $G_{w0}$ and $G_{w1}$.
+
+\emph{The image.} By Lemma~\ref{lem:cantor}(b) and Lemma~\ref{lem:F}(c),
+$F(M)=S\cup F(K)$, and $F(K)\cap S=\emptyset$ by (ii). $F(M)$ is compact and
+contains $S$, so it contains $\Sigma$. Conversely, if $x\in K$ has branch
+$\beta$ then $G_{\beta|n}$ contains $F(x)$ and the subset $P_{\beta|(n+1)}$ of
+$S$, so the distance from $F(x)$ to $S$ is at most $\diam G_{\beta|n}$ for all
+$n$, and $F(x)\in\cl S$. Hence $F(M)=\Sigma$. By Lemma~\ref{lib}(a), $F$ is a
+homeomorphism of $M$ onto $\Sigma$, and $M\cong S^2$ by
+Lemma~\ref{lem:model}(i).
+\end{pf}
+
+\begin{remark}
+Theorem~\ref{thm:A} holds for every system, also for one whose horns do not
+hook into each other, and whose sphere is tame. What makes the sphere horned is
+the subject of the next section.
+\end{remark}

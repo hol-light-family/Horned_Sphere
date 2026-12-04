@@ -125,6 +125,7 @@ the time for each file. The audit (`loadt "audit/check.ml";;`) adds less than a 
 | `doc/definitions.pdf`, `doc/statements.pdf` | every definition and every statement of the blueprint next to its HOL Light text |
 | `doc/results.tsv` | one row per numbered item of the blueprint: its kind, title and the items it uses (from the blueprint's table of dependencies), the HOL Light names that the two PDFs give for it with their files and lines, and the helper theorems named after it |
 | `doc/timing.tsv` | load time of each file |
+| `doc/src/` | the LaTeX sources of the three PDFs, the script `pairs/pairs.py` that makes the two documents of pairs, and the numerical test of Section 5 that the blueprint mentions; see `doc/src/README.md` |
 
 ## Independent re-checking
 

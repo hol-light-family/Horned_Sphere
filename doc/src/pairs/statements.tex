@@ -1,0 +1,1425 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xr}
+\externaldocument{../blueprint}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Wp}{\mathcal{W}^{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\cR}{\mathcal{R}}
+\DeclareMathOperator{\fr}{fr}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clamp}{clamp}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\restr}[2]{#1|_{#2}}
+\newcommand{\Lo}{L^{\circ}}
+\newcommand{\Do}{D^{\circ}}
+\newcommand{\Nb}{\overline{N}}
+\newcommand{\Yb}{\overline{Y}}
+\newcommand{\cc}{\textsc{compactness}}
+\newcommand{\ch}{\textsc{choice}}
+\begin{document}
+\section*{Statements: the blueprint and HOL Light}
+\subsection*{Lemma 1.2(a)}
+\noindent\texttt{s1-standard.tex}, line 40:
+\begin{quote}
+\item A continuous injective map from a compact set to $\R^n$ is a
+homeomorphism onto its image.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 198:
+\begin{verbatim}
+!f:real^M->real^N s.
+compact s /\ f continuous_on s /\
+(!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+==> ?g. homeomorphism (s,IMAGE f s) (f,g)
+\end{verbatim}
+\subsection*{Lemma 1.2(b)}
+\noindent\texttt{s1-standard.tex}, line 42:
+\begin{quote}
+\item (Pasting.) If $X$ is the union of finitely many sets that are closed in
+$X$, and $f$ is continuous on each of them, then $f$ is continuous on $X$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 206:
+\begin{verbatim}
+!f:real^M->real^N X t.
+FINITE t /\ UNIONS t = X /\
+(!s. s IN t ==> closed_in (subtopology euclidean X) s /\
+                f continuous_on s)
+==> f continuous_on X
+\end{verbatim}
+\subsection*{Lemma 1.2(c)}
+\noindent\texttt{s1-standard.tex}, line 44:
+\begin{quote}
+\item (Logarithm.) If $X$ is $B^2$ or an interval of $\R$, every continuous
+$H\colon X\to\T$ is $\e\circ\psi$ for a continuous $\psi\colon X\to\R$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 234:
+\begin{verbatim}
+!H. H continuous_on disk /\ IMAGE H disk SUBSET circle
+==> ?psi. (lift o psi) continuous_on disk /\
+          !x. x IN disk ==> H x = ee(psi x)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 270:
+\begin{verbatim}
+!H:real^1->complex X.
+is_interval X /\ H continuous_on X /\ IMAGE H X SUBSET circle
+==> ?psi. (lift o psi) continuous_on X /\
+          !x. x IN X ==> H x = ee(psi x)
+\end{verbatim}
+\subsection*{Lemma 1.2(d)}
+\noindent\texttt{s1-standard.tex}, line 46:
+\begin{quote}
+\item If $F_1\supset F_2\supset\cdots$ are compact and $Z$ is compact with
+$Z\cap\bigcap_n F_n=\emptyset$, then $Z\cap F_n=\emptyset$ for some $n$. In
+particular the intersection of a decreasing sequence of nonempty compact sets
+is not empty.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 308:
+\begin{verbatim}
+!f Z:real^N->bool.
+(!n. 1 <= n ==> compact(f n)) /\
+(!n. 1 <= n ==> f(SUC n) SUBSET f n) /\
+compact Z /\ Z INTER INTERS {f n | 1 <= n} = {}
+==> ?n. 1 <= n /\ Z INTER f n = {}
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 350:
+\begin{verbatim}
+!f:num->real^N->bool.
+(!n. 1 <= n ==> compact(f n) /\ ~(f n = {})) /\
+(!n. 1 <= n ==> f(SUC n) SUBSET f n)
+==> ~(INTERS {f n | 1 <= n} = {})
+\end{verbatim}
+\subsection*{Lemma 1.2(e)}
+\noindent\texttt{s1-standard.tex}, line 50:
+\begin{quote}
+\item If $u$ and $u'$ are homotopic in $X$ and $u$ is null-homotopic in $X$,
+then so is $u'$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 380:
+\begin{verbatim}
+!X u u':complex->real^N.
+homotopic_in X u u' /\ nullhomotopic_in X u
+==> nullhomotopic_in X u'
+\end{verbatim}
+\subsection*{Lemma 1.2(f)}
+\noindent\texttt{s1-standard.tex}, line 52:
+\begin{quote}
+\item The frontier of a compact convex subset of $\R^3$ with nonempty interior
+is homeomorphic to $S^2$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 417:
+\begin{verbatim}
+!K:real^3->bool.
+compact K /\ convex K /\ ~(interior K = {})
+==> frontier K homeomorphic sphere(vec 0:real^3,&1)
+\end{verbatim}
+\subsection*{Lemma 1.2(g)}
+\noindent\texttt{s1-standard.tex}, line 54:
+\begin{quote}
+\item Convex sets, and $\R^3\setminus\{0\}$, are simply connected; a set that
+is homeomorphic to a simply connected set is simply connected.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 432:
+\begin{verbatim}
+!s:real^N->bool. convex s ==> simply_connected s
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 436:
+\begin{verbatim}
+simply_connected((:real^3) DIFF {vec 0})
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 441:
+\begin{verbatim}
+!s:real^M->bool t:real^N->bool.
+s homeomorphic t /\ simply_connected t ==> simply_connected s
+\end{verbatim}
+\subsection*{Lemma 1.2(h)}
+\noindent\texttt{s1-standard.tex}, line 56:
+\begin{quote}
+\item A continuous injective function on an interval of $\R$ is strictly
+monotone.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 446:
+\begin{verbatim}
+!f s. is_realinterval s /\ f real_continuous_on s /\
+(!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+==> (!x y. x IN s /\ y IN s /\ x < y ==> f x < f y) \/
+    (!x y. x IN s /\ y IN s /\ x < y ==> f y < f x)
+\end{verbatim}
+\subsection*{Lemma 1.2(i)}
+\noindent\texttt{s1-standard.tex}, line 58:
+\begin{quote}
+\item (Quotient.) If $p$ is a continuous map of a compact set $X$ onto $Y$,
+then a map $g$ on $Y$ is continuous as soon as $g\circ p$ is continuous on $X$.
+\item (Inter
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 460:
+\begin{verbatim}
+!p:real^M->real^N g:real^N->real^P X.
+compact X /\ p continuous_on X /\ (g o p) continuous_on X
+==> g continuous_on (IMAGE p X)
+\end{verbatim}
+\subsection*{Lemma 1.2(j)}
+\noindent\texttt{s1-standard.tex}, line 60:
+\begin{quote}
+\item (Intermediate values.) A continuous real function on an interval takes
+every value between two of its values.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 471:
+\begin{verbatim}
+!f s a b y.
+is_realinterval s /\ f real_continuous_on s /\ a IN s /\ b IN s /\
+f a <= y /\ y <= f b
+==> ?x. x IN s /\ f x = y
+\end{verbatim}
+\subsection*{Lemma 1.2(k)}
+\noindent\texttt{s1-standard.tex}, line 62:
+\begin{quote}
+\item A continuous function on a connected set with values in $\Z$ or in $\Z^2$
+is constant. Intervals and $\T$ are connected.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 489:
+\begin{verbatim}
+!f:real^M->real s.
+connected s /\ (lift o f) continuous_on s /\
+(!x. x IN s ==> integer(f x))
+==> ?a. !x. x IN s ==> f x = a
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 507:
+\begin{verbatim}
+!f:real^M->real^2 s.
+connected s /\ f continuous_on s /\
+(!x. x IN s ==> integer(f x$1) /\ integer(f x$2))
+==> ?a. !x. x IN s ==> f x = a
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 525:
+\begin{verbatim}
+!f s. is_realinterval s /\ f real_continuous_on s /\
+(!x. x IN s ==> integer(f x))
+==> ?a. !x. x IN s ==> f x = a
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 536:
+\begin{verbatim}
+(!s:real^1->bool. is_interval s ==> connected s) /\ connected circle
+\end{verbatim}
+\subsection*{Lemma 1.4(a)}
+\noindent\texttt{s1-standard.tex}, line 79:
+\begin{quote}
+\item The identity of\/ $\T$ is in $\cR$, with $\tilde r(t)=t$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 662:
+\begin{verbatim}
+(\z. z) IN classR /\ rlift (\t. t) (\z. z)
+\end{verbatim}
+\subsection*{Lemma 1.4(b)}
+\noindent\texttt{s1-standard.tex}, line 80:
+\begin{quote}
+\item If $r,s\in\cR$ then $r\circ s\in\cR$, with $\widetilde{r\circ s}=\tilde
+r\circ\tilde s$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 668:
+\begin{verbatim}
+!r s rt st. rlift rt r /\ rlift st s
+==> (r o s) IN classR /\ rlift (rt o st) (r o s)
+\end{verbatim}
+\subsection*{Lemma 1.4(c)}
+\noindent\texttt{s1-standard.tex}, line 82:
+\begin{quote}
+\item Every $r\in\cR$ is continuous, $r(1)=1$, and $r$ is homotopic in $\T$ to
+the identity.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 713:
+\begin{verbatim}
+!r. r IN classR
+==> r continuous_on circle /\ r(Cx(&1)) = Cx(&1) /\
+    homotopic_in circle r (\z. z)
+\end{verbatim}
+\subsection*{Lemma 1.5}
+\noindent\texttt{s1-standard.tex}, line 96:
+\begin{quote}
+Let $u\colon\T\to\T$ and let $f\colon[0,1]\to\R$ be continuous with
+$u(\e(t))=\e(f(t))$ for all $t\in[0,1]$ and $f(1)\ne f(0)$. Then $u$ is not
+null-homotopic in $\T$. In particular the identity of\/ $\T$ is not.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 796:
+\begin{verbatim}
+!u f. f real_continuous_on real_interval[&0,&1] /\
+(!t. t IN real_interval[&0,&1] ==> u(ee t) = ee(f t)) /\
+~(f(&1) = f(&0))
+==> ~nullhomotopic_in circle u
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 831:
+\begin{verbatim}
+~nullhomotopic_in circle (\z. z)
+\end{verbatim}
+\subsection*{Lemma 1.7(a)}
+\noindent\texttt{s1-standard.tex}, line 137:
+\begin{quote}
+\item $c$ is well defined and continuous, with values in $\T\vee\T$, and
+$c(1)=(1,1)$. The same holds for $c^r$, and $c^{\mathrm{id}}=c$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 924:
+\begin{verbatim}
+(!t. &0 <= t /\ t <= &1 / &4
+    ==> commloop F (ee t) = ee(&4 * t) /\ commloop T (ee t) = Cx(&1)) /\
+(!t. &1 / &4 <= t /\ t <= &1 / &2
+    ==> commloop F (ee t) = Cx(&1) /\ commloop T (ee t) = ee(&4 * t)) /\
+(!t. &1 / &2 <= t /\ t <= &3 / &4
+    ==> commloop F (ee t) = ee(-- &4 * t) /\
+        commloop T (ee t) = Cx(&1)) /\
+(!t. &3 / &4 <= t /\ t <= &1
+    ==> commloop F (ee t) = Cx(&1) /\ commloop T (ee t) = ee(-- &4 * t))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 987:
+\begin{verbatim}
+(!i. commloop i continuous_on circle) /\
+(!z. z IN circle ==> (commloop F z,commloop T z) IN wedge) /\
+(!i. commloop i (Cx(&1)) = Cx(&1))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1024:
+\begin{verbatim}
+!r. r IN classR
+==> (!i. commr r i continuous_on circle) /\
+    (!z. z IN circle ==> (commr r F z,commr r T z) IN wedge) /\
+    (!i. commr r i (Cx(&1)) = Cx(&1))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1052:
+\begin{verbatim}
+commr (\z. z) = commloop
+\end{verbatim}
+\subsection*{Lemma 1.7(b)}
+\noindent\texttt{s1-standard.tex}, line 139:
+\begin{quote}
+\item $\hat c^{\,r}$ is continuous with values in $\Lambda\cap[0,1]^2$, $\hat
+c^{\,r}(0)=\hat c^{\,r}(1)=(0,0)$, and $c^r(\e(t))=(\e(\hat
+c^{\,r}_1(t)),\e(\hat c^{\,r}_2(t)))$ for $t\in[0,1]$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1107:
+\begin{verbatim}
+!r rt. rlift rt r
+==> (chatr rt o drop) continuous_on interval[vec 0,vec 1] /\
+    (!t. t IN real_interval[&0,&1]
+         ==> chatr rt t IN grid INTER interval[vec 0,vec 1]) /\
+    chatr rt (&0) = vec 0 /\ chatr rt (&1) = vec 0 /\
+    (!t. t IN real_interval[&0,&1]
+         ==> commr r F (ee t) = ee(chatr rt t$1) /\
+             commr r T (ee t) = ee(chatr rt t$2))
+\end{verbatim}
+\subsection*{Lemma 1.7(c)}
+\noindent\texttt{s1-standard.tex}, line 142:
+\begin{quote}
+\item $\kappa$ is continuous, and $\kappa(s,t)=1$ if $(s,t)\in\Z^2$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1172:
+\begin{verbatim}
+collapse continuous_on grid /\
+!x. integer(x$1) /\ integer(x$2) ==> collapse x = Cx(&1)
+\end{verbatim}
+\subsection*{Lemma 1.7(d)}
+\noindent\texttt{s1-standard.tex}, line 143:
+\begin{quote}
+\item $\kappa(\hat c^{\,r}(t))=\e(\tilde r(\min(4t,1)))$ for $t\in[0,1]$. So
+$\kappa\circ\hat c^{\,r}=r'\circ\e$ on $[0,1]$ for an $r'\in\cR$, with $\tilde
+r'(t)=\tilde r(\min(4t,1))$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1262:
+\begin{verbatim}
+!r rt. rlift rt r
+==> (!t. t IN real_interval[&0,&1]
+         ==> collapse(chatr rt t) = ee(rt(min (&4 * t) (&1)))) /\
+    ?r'. rlift (\t. rt(min (&4 * t) (&1))) r' /\
+         !t. t IN real_interval[&0,&1]
+             ==> collapse(chatr rt t) = r'(ee t)
+\end{verbatim}
+\subsection*{Lemma 1.8}
+\noindent\texttt{s1-standard.tex}, line 167:
+\begin{quote}
+Let $r\in\cR$, let $H_0,H_1\colon B^2\to\T$ be continuous such that at every
+point of $B^2$ at least one of them is $1$, and let $g\colon\T\to\T$ be
+continuous with $(H_0(z),H_1(z))=c^r(g(z))$ for all $z\in\T$. Then there are a
+continuous $H\colon B^2\to\T$ and an $r'\in\cR$ with
+\begin{enumerate}[label=(\alph*)]
+\item $H(z)=r'(g(z))$ for all $z\in\T$, and
+\item $H(x)=1$ for every $x\in B^2$ with $H_0(x)=H_1(x)=1$.
+\end{enumerate}
+The map $r'$ depends only on $r$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1324:
+\begin{verbatim}
+!r. r IN classR
+==> ?r'. r' IN classR /\
+         !H g. (!i. H i continuous_on disk) /\
+               (!i. IMAGE (H i) disk SUBSET circle) /\
+               (!x. x IN disk ==> H F x = Cx(&1) \/ H T x = Cx(&1)) /\
+               g continuous_on circle /\
+               IMAGE g circle SUBSET circle /\
+               (!i z. z IN circle ==> H i z = commr r i (g z))
+               ==> ?H'. H' continuous_on disk /\
+                        IMAGE H' disk SUBSET circle /\
+                        (!z. z IN circle ==> H' z = r'(g z)) /\
+                        (!x. x IN disk /\
+                             H F x = Cx(&1) /\ H T x = Cx(&1)
+                             ==> H' x = Cx(&1))
+\end{verbatim}
+\subsection*{Lemma 1.10(a)}
+\noindent\texttt{s1-standard.tex}, line 210:
+\begin{quote}
+\item $\varphi_i(Q)\subset\{z:\norm{z}\le\frac9{10}\}\subset Q^\circ$, and
+$\varphi_0(Q)\cap\varphi_1(Q)=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1537:
+\begin{verbatim}
+(!i. IMAGE (phi i) sq SUBSET {z | supnorm z <= &9 / &10} /\
+     {z | supnorm z <= &9 / &10} SUBSET sqo) /\
+IMAGE (phi F) sq INTER IMAGE (phi T) sq = {}
+\end{verbatim}
+\subsection*{Lemma 1.10(b)}
+\noindent\texttt{s1-standard.tex}, line 212:
+\begin{quote}
+\item $Q=\Pi\cup\varphi_0(Q)\cup\varphi_1(Q)$ and $\Pi\cap\varphi_i(Q)=J_i$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1545:
+\begin{verbatim}
+sq = pants UNION IMAGE (phi F) sq UNION IMAGE (phi T) sq /\
+!i. pants INTER IMAGE (phi i) sq = cuff i
+\end{verbatim}
+\subsection*{Lemma 1.10(c)}
+\noindent\texttt{s1-standard.tex}, line 213:
+\begin{quote}
+\item $\Pi$ is compact, it contains $J$, $J_0$ and $J_1$, and these three are
+pairwise disjoint.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1552:
+\begin{verbatim}
+compact pants /\
+sqj SUBSET pants /\ cuff F SUBSET pants /\ cuff T SUBSET pants /\
+sqj INTER cuff F = {} /\ sqj INTER cuff T = {} /\ cuff F INTER cuff T = {}
+\end{verbatim}
+\subsection*{Lemma 1.10(d)}
+\noindent\texttt{s1-standard.tex}, line 215:
+\begin{quote}
+\item The reflection $(x,y)\mapsto(x,-y)$ maps each of\/ $\Pi$, $J$, $J_0$,
+$J_1$ onto itself.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1575:
+\begin{verbatim}
+!X. X IN {pants,sqj,cuff F,cuff T}
+==> IMAGE (\z:real^2. vector[z$1; --(z$2)]) X = X
+\end{verbatim}
+\subsection*{Lemma 1.10(e)}
+\noindent\texttt{s1-standard.tex}, line 217:
+\begin{quote}
+\item $\{z:\frac{19}{20}\le\norm{z}\le 1\}\subset\Pi$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1585:
+\begin{verbatim}
+{z | &19 / &20 <= supnorm z /\ supnorm z <= &1} SUBSET pants
+\end{verbatim}
+\subsection*{Lemma 1.12}
+\noindent\texttt{s1-standard.tex}, line 232:
+\begin{quote}
+Let $u$ be a homeomorphism of $J$ onto itself. Then there are
+$\sigma\in\{1,-1\}$ and a continuous, strictly monotone $\tilde u\colon\R\to\R$
+with $\tilde u(t+1)=\tilde u(t)+\sigma$ and $u(E(t))=E(\tilde u(t))$ for all
+$t\in\R$. It is increasing if $\sigma=1$ and decreasing if $\sigma=-1$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1724:
+\begin{verbatim}
+!u u'. homeomorphism (sqj,sqj) (u,u')
+==> ?sigma ut.
+      (sigma = &1 \/ sigma = -- &1) /\
+      ut real_continuous_on (:real) /\
+      ((!s t. s < t ==> ut s < ut t) \/
+       (!s t. s < t ==> ut t < ut s)) /\
+      (!t. ut(t + &1) = ut t + sigma) /\
+      (!t. u(esq t) = esq(ut t)) /\
+      (sigma = &1 ==> !s t. s < t ==> ut s < ut t) /\
+      (sigma = -- &1 ==> !s t. s < t ==> ut t < ut s)
+\end{verbatim}
+\subsection*{Lemma 1.13}
+\noindent\texttt{s1-standard.tex}, line 255:
+\begin{quote}
+Let $u$ be a homeomorphism of $J$ onto itself. Then there is a homeomorphism
+$U$ of\/ $\Pi$ onto itself with $U=u$ on $J$, $U(J_0)=J_0$ and $U(J_1)=J_1$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2199:
+\begin{verbatim}
+!u u'. homeomorphism (sqj,sqj) (u,u')
+==> ?U U'. homeomorphism (pants,pants) (U,U') /\
+           (!z. z IN sqj ==> U z = u z) /\
+           IMAGE U (cuff F) = cuff F /\
+           IMAGE U (cuff T) = cuff T
+\end{verbatim}
+\subsection*{Lemma 1.15(a)}
+\noindent\texttt{s1-standard.tex}, line 302:
+\begin{quote}
+\item $M=A^*\cup Q_0\cup Q_1$, $A^*\cap Q_i=\Gamma_i$ and $Q_0\cap
+Q_1=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2779:
+\begin{verbatim}
+stdM = stdA UNION qv [F] UNION qv [T] /\
+(!i. stdA INTER qv [i] = gamv [i]) /\
+qv [F] INTER qv [T] = {}
+\end{verbatim}
+\subsection*{Lemma 1.15(b)}
+\noindent\texttt{s1-standard.tex}, line 304:
+\begin{quote}
+\item $p_v$ is a homeomorphism of $Q$ onto $Q_v$, and
+$p_{vj}=p_v\circ\varphi_j$. So $\Pi_v$ contains $\Gamma_v$, $\Gamma_{v0}$ and
+$\Gamma_{v1}$, which are pairwise disjoint.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2802:
+\begin{verbatim}
+!v j. ~(v = [])
+==> (?p'. homeomorphism (sq,qv v) (pmap v,p')) /\
+    pmap (APPEND v [j]) = pmap v o phi j /\
+    gamv v SUBSET piv v /\
+    gamv (APPEND v [F]) SUBSET piv v /\
+    gamv (APPEND v [T]) SUBSET piv v /\
+    gamv v INTER gamv (APPEND v [F]) = {} /\
+    gamv v INTER gamv (APPEND v [T]) = {} /\
+    gamv (APPEND v [F]) INTER gamv (APPEND v [T]) = {}
+\end{verbatim}
+\subsection*{Lemma 1.15(c)}
+\noindent\texttt{s1-standard.tex}, line 307:
+\begin{quote}
+\item $Q_v=\Pi_v\cup Q_{v0}\cup Q_{v1}$, $\Pi_v\cap Q_{vj}=\Gamma_{vj}$ and
+$Q_{v0}\cap Q_{v1}=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2820:
+\begin{verbatim}
+!v. ~(v = [])
+==> qv v = piv v UNION qv (APPEND v [F]) UNION qv (APPEND v [T]) /\
+    (!j. piv v INTER qv (APPEND v [j]) = gamv (APPEND v [j])) /\
+    qv (APPEND v [F]) INTER qv (APPEND v [T]) = {}
+\end{verbatim}
+\subsection*{Lemma 1.15(d)}
+\noindent\texttt{s1-standard.tex}, line 309:
+\begin{quote}
+\item $Q_{vj}\subset p_v(Q^\circ)$, and $p_v(Q^\circ)$ is open in $M$ and does
+not meet $\Gamma_v$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2841:
+\begin{verbatim}
+!v j. ~(v = [])
+==> qv (APPEND v [j]) SUBSET IMAGE (pmap v) sqo /\
+    open_in (subtopology euclidean stdM) (IMAGE (pmap v) sqo) /\
+    IMAGE (pmap v) sqo INTER gamv v = {}
+\end{verbatim}
+\subsection*{Lemma 1.15(e)}
+\noindent\texttt{s1-standard.tex}, line 311:
+\begin{quote}
+\item $\diam Q_v\le 3\cdot 10^{1-\abs v}$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2893:
+\begin{verbatim}
+!v. ~(v = []) ==> diameter(qv v) <= &3 / &10 pow (LENGTH v - 1)
+\end{verbatim}
+\subsection*{Lemma 1.15(f)}
+\noindent\texttt{s1-standard.tex}, line 312:
+\begin{quote}
+\item If $u$ extends $v$ then $Q_u\subset Q_v$. If $u,u'\in\Wp$ are
+incomparable then $Q_u\cap Q_{u'}=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2916:
+\begin{verbatim}
+(!u v. ~(v = []) /\ extends u v ==> qv u SUBSET qv v) /\
+(!u u'. ~(u = []) /\ ~(u' = []) /\ incomparable u u'
+        ==> qv u INTER qv u' = {})
+\end{verbatim}
+\subsection*{Lemma 1.15(g)}
+\noindent\texttt{s1-standard.tex}, line 314:
+\begin{quote}
+\item $M=M_n\cup\bigcup\{Q_u:\abs u=n\}$ for $n\ge1$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2981:
+\begin{verbatim}
+!n. 1 <= n ==> stdM = stdMn n UNION UNIONS {qv u | LENGTH u = n}
+\end{verbatim}
+\subsection*{Lemma 1.15(h)}
+\noindent\texttt{s1-standard.tex}, line 315:
+\begin{quote}
+\item $A^*\cap\Pi_i=\Gamma_i$ and $\Pi_v\cap\Pi_{vj}=\Gamma_{vj}$. Every other
+two different sets among $A^*$ and the $\Pi_u$, $u\in\Wp$, are disjoint.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3039:
+\begin{verbatim}
+(!i. stdA INTER piv [i] = gamv [i]) /\
+(!v j. ~(v = [])
+       ==> piv v INTER piv (APPEND v [j]) = gamv (APPEND v [j])) /\
+(!u. ~(u = []) /\ ~(u = [F]) /\ ~(u = [T]) ==> stdA INTER piv u = {}) /\
+(!u u'. ~(u = []) /\ ~(u' = []) /\ ~(u = u') /\
+        ~(?j. u' = APPEND u [j]) /\ ~(?j. u = APPEND u' [j])
+        ==> piv u INTER piv u' = {})
+\end{verbatim}
+\subsection*{Lemma 1.15(i)}
+\noindent\texttt{s1-standard.tex}, line 317:
+\begin{quote}
+\item $M\cong S^2$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3126:
+\begin{verbatim}
+stdM homeomorphic sphere(vec 0:real^3,&1)
+\end{verbatim}
+\subsection*{Lemma 1.16(a)}
+\noindent\texttt{s1-standard.tex}, line 344:
+\begin{quote}
+\item For every $x\in K$ there is a unique branch $\beta$ with $x\in
+Q_{\beta|n}$ for all $n\ge1$, the \emph{branch of $x$}. Two points of $K$ with
+the same branch are equal.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3205:
+\begin{verbatim}
+(!x. x IN stdK ==> ?!b. !n. 1 <= n ==> x IN qv(list_of_seq b n)) /\
+(!x y b. x IN stdK /\ y IN stdK /\
+         (!n. 1 <= n ==> x IN qv(list_of_seq b n)) /\
+         (!n. 1 <= n ==> y IN qv(list_of_seq b n))
+         ==> x = y)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 3297:
+\begin{verbatim}
+!x. x IN stdK ==> !n. 1 <= n ==> x IN qv(list_of_seq (branch x) n)
+\end{verbatim}
+\subsection*{Lemma 1.16(b)}
+\noindent\texttt{s1-standard.tex}, line 347:
+\begin{quote}
+\item $M\setminus K=A^*\cup\bigcup\{\Pi_v:v\in\Wp\}$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3339:
+\begin{verbatim}
+stdM DIFF stdK = stdA UNION UNIONS {piv v | ~(v = [])}
+\end{verbatim}
+\subsection*{Lemma 1.16(c)}
+\noindent\texttt{s1-standard.tex}, line 348:
+\begin{quote}
+\item If $x\in M\setminus K$ then for some $n\ge 1$ the set $M_n$ contains a
+neighbourhood of $x$ in $M$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3303:
+\begin{verbatim}
+!x. x IN stdM DIFF stdK
+==> ?n U. 1 <= n /\ open_in (subtopology euclidean stdM) U /\
+          x IN U /\ U SUBSET stdMn n
+\end{verbatim}
+\subsection*{Lemma 1.16(d)}
+\noindent\texttt{s1-standard.tex}, line 350:
+\begin{quote}
+\item If $x\in K$ has branch $\beta$ and $n\ge1$, then $Q_{\beta|n}$ contains a
+neighbourhood of $x$ in $M$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3407:
+\begin{verbatim}
+!x n. x IN stdK /\ 1 <= n
+==> ?U. open_in (subtopology euclidean stdM) U /\
+        x IN U /\ U SUBSET qv(list_of_seq (branch x) n)
+\end{verbatim}
+\subsection*{Lemma 1.16(e)}
+\noindent\texttt{s1-standard.tex}, line 352:
+\begin{quote}
+\item For $v\in\Wp$, every point of $Q_v\setminus K$ is in $\Pi_u$ for some $u$
+that extends $v$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3448:
+\begin{verbatim}
+!v x. ~(v = []) /\ x IN qv v DIFF stdK ==> ?u. extends u v /\ x IN piv u
+\end{verbatim}
+\subsection*{Lemma 2.2(a)}
+\noindent\texttt{s2-systems.tex}, line 36:
+\begin{quote}
+\item $C_i\subset A\cap P_i$ and $C_0\cap C_1=\emptyset$. The sets $C_v$,
+$C_{v0}$, $C_{v1}$ are contained in $P_v$ and pairwise disjoint.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 90:
+\begin{verbatim}
+!A P C G.
+system A P C G
+==> (!i. C [i] SUBSET A INTER P [i]) /\ C [F] INTER C [T] = {} /\
+    (!v. ~(v = [])
+         ==> C v SUBSET P v /\
+             C (APPEND v [F]) SUBSET P v /\
+             C (APPEND v [T]) SUBSET P v /\
+             C v INTER C (APPEND v [F]) = {} /\
+             C v INTER C (APPEND v [T]) = {} /\
+             C (APPEND v [F]) INTER C (APPEND v [T]) = {})
+\end{verbatim}
+\subsection*{Lemma 2.2(b)}
+\noindent\texttt{s2-systems.tex}, line 38:
+\begin{quote}
+\item If $u$ extends $w$ then $G_u\subset G_w$. If $u$ extends $w$ properly
+then $P_u\subset G_w$. In particular no gap is empty.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 139:
+\begin{verbatim}
+!A P C G.
+system A P C G
+==> (!u w. extends u w ==> G u SUBSET G w) /\
+    (!u w. extends u w /\ ~(u = w) ==> P u SUBSET G w) /\
+    (!w. ~(G w = {}))
+\end{verbatim}
+\subsection*{Lemma 2.2(c)}
+\noindent\texttt{s2-systems.tex}, line 40:
+\begin{quote}
+\item Put $X_v=P_v\cup G_v$. Then $X_{wi}\subset G_w$ and $X_{w0}\cap
+X_{w1}=\emptyset$. If $u,u'\in\Wp$ are incomparable then $X_u\cap
+X_{u'}=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 181:
+\begin{verbatim}
+!A P C G.
+system A P C G
+==> (!w i. P (APPEND w [i]) UNION G (APPEND w [i]) SUBSET G w) /\
+    (!w. (P (APPEND w [F]) UNION G (APPEND w [F])) INTER
+         (P (APPEND w [T]) UNION G (APPEND w [T])) = {}) /\
+    (!u u'. ~(u = []) /\ ~(u' = []) /\ incomparable u u'
+            ==> (P u UNION G u) INTER (P u' UNION G u') = {})
+\end{verbatim}
+\subsection*{Lemma 2.2(d)}
+\noindent\texttt{s2-systems.tex}, line 43:
+\begin{quote}
+\item If $u$ extends $v$ properly then $P_v\cap G_u=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 238:
+\begin{verbatim}
+!A P C G u v.
+system A P C G /\ ~(v = []) /\ extends u v /\ ~(u = v)
+==> P v INTER G u = {}
+\end{verbatim}
+\subsection*{Lemma 2.2(e)}
+\noindent\texttt{s2-systems.tex}, line 44:
+\begin{quote}
+\item If $w\ne\eps$ then $A\cap G_w=\emptyset$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 260:
+\begin{verbatim}
+!A P C G w. system A P C G /\ ~(w = []) ==> A INTER G w = {}
+\end{verbatim}
+\subsection*{Lemma 2.2(f)}
+\noindent\texttt{s2-systems.tex}, line 45:
+\begin{quote}
+\item $A\cap P_i=C_i$ and $P_v\cap P_{vj}=C_{vj}$. Every other two different
+sets among $A$ and the $P_u$, $u\in\Wp$, are disjoint.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 282:
+\begin{verbatim}
+!A P C G.
+system A P C G
+==> (!i. A INTER P [i] = C [i]) /\
+    (!v j. ~(v = [])
+           ==> P v INTER P (APPEND v [j]) = C (APPEND v [j])) /\
+    (!u. ~(u = []) /\ ~(u = [F]) /\ ~(u = [T])
+         ==> A INTER P u = {}) /\
+    (!u u'. ~(u = []) /\ ~(u' = []) /\ ~(u = u') /\
+            ~(?j. u' = APPEND u [j]) /\ ~(?j. u = APPEND u' [j])
+            ==> P u INTER P u' = {})
+\end{verbatim}
+\subsection*{Lemma 2.3}
+\noindent\texttt{s2-systems.tex}, line 73:
+\begin{quote}
+In a system there are homeomorphisms $g_A$ of $A^*$ onto $A$ and $g_v$ of\/
+$\Pi$ onto $P_v$, for every $v\in\Wp$, such that $g_v(J)=C_v$,
+$g_v(J_0)=C_{v0}$, $g_v(J_1)=C_{v1}$ and, for all $z\in J$ and $i,j\in\{0,1\}$,
+\[
+g_i(z)=g_A(\iota_i(z)),\qquad g_{vj}(z)=g_v(\varphi_j(z)).
+\]
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 522:
+\begin{verbatim}
+!A P C G. system A P C G ==> ?gA g. coherent A P C gA g
+\end{verbatim}
+\subsection*{Lemma 2.5(a)}
+\noindent\texttt{s2-systems.tex}, line 102:
+\begin{quote}
+\item On $M\setminus K$ the first two clauses of Definition~\ref{def:F} define
+$F$ without conflict.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 704:
+\begin{verbatim}
+!A P C G gA g.
+system A P C G /\ coherent A P C gA g
+==> (!x v z. x IN stdA /\ ~(v = []) /\ z IN pants /\ x = pmap v z
+             ==> gA x = g v z) /\
+    (!v z v' z'. ~(v = []) /\ ~(v' = []) /\ z IN pants /\
+                 z' IN pants /\ pmap v z = pmap v' z'
+                 ==> g v z = g v' z')
+\end{verbatim}
+\subsection*{Lemma 2.5(b)}
+\noindent\texttt{s2-systems.tex}, line 104:
+\begin{quote}
+\item For every branch $\beta$ the set $\bigcap_{n\ge1}G_{\beta|n}$ consists of
+exactly one point.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 767:
+\begin{verbatim}
+!A P C G b.
+system A P C G ==> ?y. INTERS {G(list_of_seq b n) | 1 <= n} = {y}
+\end{verbatim}
+\subsection*{Lemma 2.5(c)}
+\noindent\texttt{s2-systems.tex}, line 106:
+\begin{quote}
+\item $F(A^*)=A$, $F(\Pi_v)=P_v$ and $F(\Gamma_v)=C_v$ for $v\in\Wp$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 861:
+\begin{verbatim}
+!A P C G gA g.
+system A P C G /\ coherent A P C gA g
+==> IMAGE (paramF G gA g) stdA = A /\
+    !v. ~(v = [])
+        ==> IMAGE (paramF G gA g) (piv v) = P v /\
+            IMAGE (paramF G gA g) (gamv v) = C v
+\end{verbatim}
+\subsection*{Lemma 2.5(d)}
+\noindent\texttt{s2-systems.tex}, line 107:
+\begin{quote}
+\item $F(Q_{wi})\subset G_w$ for all $w\in\W$ and $i\in\{0,1\}$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 899:
+\begin{verbatim}
+!A P C G gA g.
+system A P C G /\ coherent A P C gA g
+==> !w i. IMAGE (paramF G gA g) (qv (APPEND w [i])) SUBSET G w
+\end{verbatim}
+\subsection*{Theorem 2.6}
+\noindent\texttt{s2-systems.tex}, line 126:
+\begin{quote}
+In a system, $F$ is a homeomorphism of $M$ onto $\Sigma$. So $\Sigma$ is
+homeomorphic to $S^2$. Moreover $\Sigma=S\cup F(K)$, and $F(K)$ does not meet
+$S$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 1600:
+\begin{verbatim}
+!A P C G gA g.
+system A P C G /\ coherent A P C gA g
+==> (?Finv. homeomorphism (stdM,sysphere A P) (paramF G gA g,Finv)) /\
+    sysphere A P homeomorphic sphere(vec 0:real^3,&1) /\
+    sysphere A P = sysS A P UNION IMAGE (paramF G gA g) stdK /\
+    IMAGE (paramF G gA g) stdK INTER sysS A P = {}
+\end{verbatim}
+\subsection*{Lemma 3.2(a)}
+\noindent\texttt{s3-hooked.tex}, line 22:
+\begin{quote}
+\item the gaps $G_u$ with $\abs u=n-1$ are pairwise disjoint;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 83:
+\begin{verbatim}
+!A P C G n u u'.
+system A P C G /\ 1 <= n /\
+LENGTH u = n - 1 /\ LENGTH u' = n - 1 /\ ~(u = u')
+==> G u INTER G u' = {}
+\end{verbatim}
+\subsection*{Lemma 3.2(b)}
+\noindent\texttt{s3-hooked.tex}, line 23:
+\begin{quote}
+\item $\Sigma_n$ is compact, $\Sigma_{n+1}\subset\Sigma_n$, and
+$\Sigma_{n+1}\cup\bigcup\{G_u:\abs u=n-1\}=\Sigma_n$;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 108:
+\begin{verbatim}
+!A P C G n.
+system A P C G /\ 1 <= n
+==> compact(stageSigma A P G n) /\
+    stageSigma A P G (n + 1) SUBSET stageSigma A P G n /\
+    stageSigma A P G (n + 1) UNION UNIONS {G u | LENGTH u = n - 1} =
+    stageSigma A P G n
+\end{verbatim}
+\subsection*{Lemma 3.2(c)}
+\noindent\texttt{s3-hooked.tex}, line 25:
+\begin{quote}
+\item $\Sigma_{n+1}\cap G_w=R_w$;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 188:
+\begin{verbatim}
+!A P C G n w.
+system A P C G /\ 1 <= n /\ LENGTH w = n - 1
+==> stageSigma A P G (n + 1) INTER G w = stageR P G w
+\end{verbatim}
+\subsection*{Lemma 3.2(d)}
+\noindent\texttt{s3-hooked.tex}, line 26:
+\begin{quote}
+\item $\Sigma\subset\Sigma_n$, and $\bigcap_{m\ge1}\Sigma_m=\Sigma$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 296:
+\begin{verbatim}
+!A P C G.
+system A P C G
+==> (!n. 1 <= n ==> sysphere A P SUBSET stageSigma A P G n) /\
+    INTERS {stageSigma A P G m | 1 <= m} = sysphere A P
+\end{verbatim}
+\subsection*{Lemma 3.5(a)}
+\noindent\texttt{s3-hooked.tex}, line 102:
+\begin{quote}
+\item $\Yb_1=\R^3\setminus(A\cup\intr G_\eps)$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 475:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma.
+hooked A P C G L D a theta theta0 gamma
+==> stageYbar A P C G 1 = (:real^3) DIFF (A UNION interior(G []))
+\end{verbatim}
+\subsection*{Lemma 3.5(b)}
+\noindent\texttt{s3-hooked.tex}, line 103:
+\begin{quote}
+\item $\fr G_{wi}\setminus(C_{wi0}\cup
+C_{wi1})=\Lo_{wi}\cup\Do_{wi0}\cup\Do_{wi1}\subset\Nb_w$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 495:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma w i.
+hooked A P C G L D a theta theta0 gamma
+==> frontier(G (APPEND w [i])) DIFF
+    (C (APPEND (APPEND w [i]) [F]) UNION
+     C (APPEND (APPEND w [i]) [T])) =
+    lo C L (APPEND w [i]) UNION
+    dlo C D (APPEND (APPEND w [i]) [F]) UNION
+    dlo C D (APPEND (APPEND w [i]) [T]) /\
+    lo C L (APPEND w [i]) UNION
+    dlo C D (APPEND (APPEND w [i]) [F]) UNION
+    dlo C D (APPEND (APPEND w [i]) [T]) SUBSET nb P G w
+\end{verbatim}
+\subsection*{Lemma 3.5(c)}
+\noindent\texttt{s3-hooked.tex}, line 105:
+\begin{quote}
+\item $\Yb_{n+1}\cap G_w=\Nb_w$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 524:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n w.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH w = n - 1
+==> stageYbar A P C G (n + 1) INTER G w = nb P G w
+\end{verbatim}
+\subsection*{Lemma 3.5(d)}
+\noindent\texttt{s3-hooked.tex}, line 106:
+\begin{quote}
+\item Let $Z=\Yb_{n+1}\setminus\bigcup\{\intr G_u:\abs u=n-1\}$. Then
+$Z\subset\Yb_n$, and $Z\setminus\bigcup\{G_u:\abs u=n-1\}=Y_n$, and
+\[
+Z\cap G_w=\fr G_w\setminus(P_{w0}\cup P_{w1})\subset\Lo_w\cup(D_{w0}\setminus
+P_{w0})\cup(D_{w1}\setminus P_{w1}).
+\]
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 639:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n w.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH w = n - 1
+==> let Z = stageYbar A P C G (n + 1) DIFF
+            UNIONS {interior(G u) | LENGTH u = n - 1} in
+    Z SUBSET stageYbar A P C G n /\
+    Z DIFF UNIONS {G u | LENGTH u = n - 1} = stageY A P G n /\
+    Z INTER G w =
+    frontier(G w) DIFF (P (APPEND w [F]) UNION P (APPEND w [T])) /\
+    frontier(G w) DIFF (P (APPEND w [F]) UNION P (APPEND w [T]))
+    SUBSET lo C L w UNION
+           (D (APPEND w [F]) DIFF P (APPEND w [F])) UNION
+           (D (APPEND w [T]) DIFF P (APPEND w [T]))
+\end{verbatim}
+\subsection*{Lemma 3.5(e)}
+\noindent\texttt{s3-hooked.tex}, line 112:
+\begin{quote}
+\item $Y_1\subset Y_n$, and $Y_1$ does not meet any gap.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 835:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n.
+hooked A P C G L D a theta theta0 gamma /\ 1 <= n
+==> stageY A P G 1 SUBSET stageY A P G n /\
+    !u. stageY A P G 1 INTER G u = {}
+\end{verbatim}
+\subsection*{Lemma 3.5(f)}
+\noindent\texttt{s3-hooked.tex}, line 113:
+\begin{quote}
+\item $\Lo_w\cup(D_{w0}\setminus P_{w0})\cup(D_{w1}\setminus
+P_{w1})\subset\Nb_w$. So (H4) speaks about points of the domain of $\theta_w$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 866:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma w.
+hooked A P C G L D a theta theta0 gamma
+==> lo C L w UNION
+    (D (APPEND w [F]) DIFF P (APPEND w [F])) UNION
+    (D (APPEND w [T]) DIFF P (APPEND w [T])) SUBSET nb P G w
+\end{verbatim}
+\subsection*{Lemma 3.7(a)}
+\noindent\texttt{s3-hooked.tex}, line 162:
+\begin{quote}
+\item every $h^n_v$ is continuous on $\Yb_n$;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1337:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n v.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH v = n - 1
+==> wall G theta theta0 n v continuous_on stageYbar A P C G n
+\end{verbatim}
+\subsection*{Lemma 3.7(b)}
+\noindent\texttt{s3-hooked.tex}, line 163:
+\begin{quote}
+\item at every point of\/ $\Yb_n$ at most one of the $h^n_v$, $\abs v=n-1$, is
+different from $1$;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1477:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n p v v'.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ p IN stageYbar A P C G n /\
+LENGTH v = n - 1 /\ LENGTH v' = n - 1 /\ ~(v = v')
+==> wall G theta theta0 n v p = Cx(&1) \/
+    wall G theta theta0 n v' p = Cx(&1)
+\end{verbatim}
+\subsection*{Lemma 3.7(c)}
+\noindent\texttt{s3-hooked.tex}, line 165:
+\begin{quote}
+\item on $\Lo_w$ we have $h^n_w=a_w$ and $h^n_v=1$ for $v\ne w$, and on
+$\Do_{w0}\cup\Do_{w1}$ all $h^n_v$ are $1$;
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1031:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n w.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH w = n - 1
+==> (!p. p IN lo C L w
+         ==> wall G theta theta0 n w p = a w p /\
+             !v. LENGTH v = n - 1 /\ ~(v = w)
+                 ==> wall G theta theta0 n v p = Cx(&1)) /\
+    (!p v. p IN dlo C D (APPEND w [F]) UNION dlo C D (APPEND w [T]) /\
+           LENGTH v = n - 1
+           ==> wall G theta theta0 n v p = Cx(&1))
+\end{verbatim}
+\subsection*{Lemma 3.7(d)}
+\noindent\texttt{s3-hooked.tex}, line 167:
+\begin{quote}
+\item $h^{n+1}_{wi}=c_i\circ h^n_w$ on $Y_1$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1176:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n w i p.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH w = n - 1 /\ p IN stageY A P G 1
+==> wall G theta theta0 (n + 1) (APPEND w [i]) p =
+    commloop i (wall G theta theta0 n w p)
+\end{verbatim}
+\subsection*{Lemma 3.9}
+\noindent\texttt{s3-hooked.tex}, line 209:
+\begin{quote}
+Let $u\colon\T\to\T$ be continuous, $n\ge1$ and $r\in\cR$. Suppose there are
+continuous maps $H_v\colon B^2\to\T$, for $\abs v=n-1$, such that at every
+point of $B^2$ at most one of them is different from $1$, and
+$H_v=r\circ\kappa^n_v$ on $\T$ for all $v$. Then $u$ is null-homotopic in $\T$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1839:
+\begin{verbatim}
+!u n r H.
+u continuous_on circle /\ IMAGE u circle SUBSET circle /\
+1 <= n /\ r IN classR /\
+(!v. LENGTH v = n - 1
+     ==> H v continuous_on disk /\ IMAGE (H v) disk SUBSET circle) /\
+(!x v v'. x IN disk /\ LENGTH v = n - 1 /\ LENGTH v' = n - 1 /\
+          ~(v = v')
+          ==> H v x = Cx(&1) \/ H v' x = Cx(&1)) /\
+(!v z. LENGTH v = n - 1 /\ z IN circle ==> H v z = r(kap u n v z))
+==> nullhomotopic_in circle u
+\end{verbatim}
+\subsection*{Theorem 3.10}
+\noindent\texttt{s3-hooked.tex}, line 231:
+\begin{quote}
+In a hooked system the loop $\gamma$ is not null-homotopic in
+$\R^3\setminus\Sigma$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1913:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma.
+hooked A P C G L D a theta theta0 gamma
+==> ~nullhomotopic_in ((:real^3) DIFF sysphere A P) gamma
+\end{verbatim}
+\subsection*{Theorem 3.11}
+\noindent\texttt{s3-hooked.tex}, line 250:
+\begin{quote}
+In a hooked system in which $\gamma(\T)$ meets the unbounded component of\/
+$\R^3\setminus(A\cup G_\eps)$, the unbounded component of\/
+$\R^3\setminus\Sigma$ is not simply connected.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 2008:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma.
+hooked A P C G L D a theta theta0 gamma /\
+~(IMAGE gamma circle INTER outside(A UNION G []) = {})
+==> ~simply_connected(outside(sysphere A P))
+\end{verbatim}
+\subsection*{Theorem 3.12}
+\noindent\texttt{s3-hooked.tex}, line 264:
+\begin{quote}
+In a hooked system there is no homeomorphism $h$ of\/ $\R^3$ onto itself with
+$h(\Sigma)=S^2$.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 2151:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma.
+hooked A P C G L D a theta theta0 gamma
+==> ~(?h h'. homeomorphism ((:real^3),(:real^3)) (h,h') /\
+             IMAGE h (sysphere A P) = sphere(vec 0,&1))
+\end{verbatim}
+\subsection*{Theorem 4.3}
+\noindent\texttt{s4-templates.tex}, line 63:
+\begin{quote}
+The sets and maps of Definition~\ref{def:generated} form a hooked system.
+\end{quote}
+\noindent\texttt{src/s4-templates.ml}, line 387:
+\begin{verbatim}
+!G L D C P A s s' a theta theta0 gamma.
+template G L D C P A s s' a theta theta0 gamma
+==> hooked A (genP s P) (genC s C) (genG s G) (genL s L) (genD s D)
+           (gena s' a) (gentheta s' theta) theta0 gamma
+\end{verbatim}
+\subsection*{Lemma 5.2(a)}
+\noindent\texttt{s5-example.tex}, line 65:
+\begin{quote}
+\item (T1), (T2) and (T3) hold, with $\lambda_0=\lambda_1=\frac1{10}$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 132:
+\begin{verbatim}
+(!i. homeomorphism ((:real^3),(:real^3)) (exs i,exsinv i) /\
+     !x y. dist(exs i x,exs i y) = &1 / &10 * dist(x,y)) /\
+compact exG /\ frontier exG = exL UNION exD F UNION exD T /\
+(!i. exL INTER exD i = exC i) /\ exD F INTER exD T = {} /\
+IMAGE (exs F) exG UNION IMAGE (exs T) exG SUBSET interior exG /\
+IMAGE (exs F) exG INTER IMAGE (exs T) exG = {}
+\end{verbatim}
+\subsection*{Lemma 5.2(b)}
+\noindent\texttt{s5-example.tex}, line 66:
+\begin{quote}
+\item $G_0=[-1,1]\times[-2,2]\times[3,7]$ and
+$G_1=[-2,2]\times[-1,1]\times[-7,-3]$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 123:
+\begin{verbatim}
+IMAGE (exs F) exG =
+interval[vector[-- &1; -- &2; &3],vector[&1; &2; &7]] /\
+IMAGE (exs T) exG =
+interval[vector[-- &2; -- &1; -- &7],vector[&2; &1; -- &3]]
+\end{verbatim}
+\subsection*{Lemma 5.2(c)}
+\noindent\texttt{s5-example.tex}, line 68:
+\begin{quote}
+\item $s_0(D_0)$ and $s_0(D_1)$ are the faces $x=-1$ and $x=1$ of $G_0$, and
+$s_1(D_0)$ and $s_1(D_1)$ are the faces $y=-1$ and $y=1$ of $G_1$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 162:
+\begin{verbatim}
+IMAGE (exs F) (exD F) = {p | p IN IMAGE (exs F) exG /\ p$1 = -- &1} /\
+IMAGE (exs F) (exD T) = {p | p IN IMAGE (exs F) exG /\ p$1 = &1} /\
+IMAGE (exs T) (exD F) = {p | p IN IMAGE (exs T) exG /\ p$2 = -- &1} /\
+IMAGE (exs T) (exD T) = {p | p IN IMAGE (exs T) exG /\ p$2 = &1}
+\end{verbatim}
+\subsection*{Lemma 5.2(d)}
+\noindent\texttt{s5-example.tex}, line 70:
+\begin{quote}
+\item $s_0$ maps the faces $x=-20$ and $x=20$ of $G$ onto the faces $z=7$ and
+$z=3$ of $G_0$, and $s_1$ maps them onto the faces $z=-7$ and $z=-3$ of $G_1$.
+Further $s_0$ maps the faces $y=\pm20$ of $G$ into the planes $y=\pm2$, and
+$s_1$ maps them into the planes $x=\mp2$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 170:
+\begin{verbatim}
+IMAGE (exs F) {p | p IN exG /\ p$1 = -- &20} =
+{p | p IN IMAGE (exs F) exG /\ p$3 = &7} /\
+IMAGE (exs F) {p | p IN exG /\ p$1 = &20} =
+{p | p IN IMAGE (exs F) exG /\ p$3 = &3} /\
+IMAGE (exs T) {p | p IN exG /\ p$1 = -- &20} =
+{p | p IN IMAGE (exs T) exG /\ p$3 = -- &7} /\
+IMAGE (exs T) {p | p IN exG /\ p$1 = &20} =
+{p | p IN IMAGE (exs T) exG /\ p$3 = -- &3} /\
+IMAGE (exs F) {p | p IN exG /\ p$2 = -- &20} SUBSET {p | p$2 = -- &2} /\
+IMAGE (exs F) {p | p IN exG /\ p$2 = &20} SUBSET {p | p$2 = &2} /\
+IMAGE (exs T) {p | p IN exG /\ p$2 = -- &20} SUBSET {p | p$1 = &2} /\
+IMAGE (exs T) {p | p IN exG /\ p$2 = &20} SUBSET {p | p$1 = -- &2}
+\end{verbatim}
+\subsection*{Lemma 5.4(a)}
+\noindent\texttt{s5-example.tex}, line 115:
+\begin{quote}
+\item A point $(x,y,z)$ of a prong has $1\le\abs x\le18$, $\abs y\le2$ and
+$4-\abs x\le z\le8-\abs x$. On $\mathit{Prong}^-$, $x=-1$ holds exactly for
+$\tau=-1-q_1$, and these points form $s_0(C_0)$; on $\mathit{Prong}^+$, $x=1$
+holds exactly for $\tau=q_1-1$, and these points form $s_0(C_1)$. A prong meets
+the plate in the frontier of its hole, where $\tau=0$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 300:
+\begin{verbatim}
+(!p. p IN exprongm UNION exprongp
+     ==> &1 <= abs(p$1) /\ abs(p$1) <= &18 /\ abs(p$2) <= &2 /\
+         &4 - abs(p$1) <= p$3 /\ p$3 <= &8 - abs(p$1)) /\
+{p | p IN exprongm /\ p$1 = -- &1} =
+{vector[q$1 + tau; q$2; -- &10 + tau] |
+ q IN scaled (&20) (cuff F) /\ tau = -- &1 - q$1} /\
+{p | p IN exprongm /\ p$1 = -- &1} = IMAGE (exs F) (exC F) /\
+{p | p IN exprongp /\ p$1 = &1} =
+{vector[q$1 - tau; q$2; -- &10 + tau] |
+ q IN scaled (&20) (cuff T) /\ tau = q$1 - &1} /\
+{p | p IN exprongp /\ p$1 = &1} = IMAGE (exs F) (exC T) /\
+exprongm INTER explate = cross3 (scaled (&20) (cuff F)) {-- &10} /\
+cross3 (scaled (&20) (cuff F)) {-- &10} =
+{vector[q$1 + tau; q$2; -- &10 + tau] |
+ q IN scaled (&20) (cuff F) /\ tau = &0} /\
+exprongp INTER explate = cross3 (scaled (&20) (cuff T)) {-- &10} /\
+cross3 (scaled (&20) (cuff T)) {-- &10} =
+{vector[q$1 - tau; q$2; -- &10 + tau] |
+ q IN scaled (&20) (cuff T) /\ tau = &0}
+\end{verbatim}
+\subsection*{Lemma 5.4(b)}
+\noindent\texttt{s5-example.tex}, line 120:
+\begin{quote}
+\item $g_0$ is a homeomorphism of\/ $\Pi$ onto $P_0$ with $g_0(J)=C_0$,
+$g_0(J_0)=s_0(C_0)$ and $g_0(J_1)=s_0(C_1)$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1018:
+\begin{verbatim}
+(?g'. homeomorphism (pants,exP F) (exg0,g')) /\
+IMAGE exg0 sqj = exC F /\
+IMAGE exg0 (cuff F) = IMAGE (exs F) (exC F) /\
+IMAGE exg0 (cuff T) = IMAGE (exs F) (exC T)
+\end{verbatim}
+\subsection*{Lemma 5.4(c)}
+\noindent\texttt{s5-example.tex}, line 122:
+\begin{quote}
+\item $\varrho\circ g_0$ is a homeomorphism of\/ $\Pi$ onto $P_1$ that maps $J$
+onto $C_1$, $J_0$ onto $s_1(C_0)$ and $J_1$ onto $s_1(C_1)$. So (T4) holds.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1049:
+\begin{verbatim}
+((?g'. homeomorphism (pants,exP T) (exrho o exg0,g')) /\
+ IMAGE (exrho o exg0) sqj = exC T /\
+ IMAGE (exrho o exg0) (cuff F) = IMAGE (exs T) (exC F) /\
+ IMAGE (exrho o exg0) (cuff T) = IMAGE (exs T) (exC T)) /\
+(!i. ?g g'. homeomorphism (pants,exP i) (g,g') /\
+            IMAGE g sqj = exC i /\
+            IMAGE g (cuff F) = IMAGE (exs i) (exC F) /\
+            IMAGE g (cuff T) = IMAGE (exs i) (exC T))
+\end{verbatim}
+\subsection*{Lemma 5.4(d)}
+\noindent\texttt{s5-example.tex}, line 124:
+\begin{quote}
+\item (T5) holds.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1087:
+\begin{verbatim}
+(!i. exP i SUBSET exG /\ exP i INTER frontier exG SUBSET exD i /\
+     exP i INTER IMAGE (exs i) exG =
+     IMAGE (exs i) (exC F) UNION IMAGE (exs i) (exC T) /\
+     exP i INTER IMAGE (exs (~i)) exG = {}) /\
+exP F INTER exP T = {}
+\end{verbatim}
+\subsection*{Lemma 5.6(a)}
+\noindent\texttt{s5-example.tex}, line 209:
+\begin{quote}
+\item At the corners $(-20,-20)$, $(20,-20)$ and $(20,20)$ of\/ $20J$ the two
+applicable formulas for $t^N$ agree, and so do those for $t^G$. At $(-20,20)$
+they give $0$ and $1$, for both. So $\omega_\lambda$ is well defined, and
+$(\lambda,q)\mapsto\omega_\lambda(q)$ is continuous on $[0,1]\times20J$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1232:
+\begin{verbatim}
+clamp ((&40 - &19 * -- &20) / &320) (&0) (&1 / &4) =
+&1 / &4 + clamp ((&40 + &19 * -- &20) / &320) (&0) (&1 / &4) /\
+(&20 - -- &20) / &40 = &1 /\
+&1 / &4 + clamp ((&40 + &19 * &20) / &320) (&0) (&1 / &4) =
+&1 / &2 + clamp ((&40 + &19 * -- &20) / &320) (&0) (&1 / &4) /\
+&1 / &2 + clamp ((&40 + &19 * &20) / &320) (&0) (&1 / &4) =
+&3 / &4 + clamp ((&40 - &19 * &20) / &320) (&0) (&1 / &4) /\
+clamp ((&40 - &19 * &20) / &320) (&0) (&1 / &4) = &0 /\
+&3 / &4 + clamp ((&40 - &19 * -- &20) / &320) (&0) (&1 / &4) = &1 /\
+(&20 - &20) / &40 = &0 /\
+(!lam q. q IN scaled (&20) sqj /\ q$1 = -- &20
+            ==> exomega lam q =
+                ee((&1 - lam) *
+                   clamp ((&40 - &19 * q$2) / &320) (&0) (&1 / &4) +
+                   lam * (&20 - q$2) / &40)) /\
+(!lam q. q IN scaled (&20) sqj /\ q$2 = -- &20
+            ==> exomega lam q =
+                ee((&1 - lam) *
+                   (&1 / &4 +
+                    clamp ((&40 + &19 * q$1) / &320) (&0) (&1 / &4)) +
+                   lam * &1)) /\
+(!lam q. q IN scaled (&20) sqj /\ q$1 = &20
+            ==> exomega lam q =
+                ee((&1 - lam) *
+                   (&1 / &2 +
+                    clamp ((&40 + &19 * q$2) / &320) (&0) (&1 / &4)) +
+                   lam * &1)) /\
+(!lam q. q IN scaled (&20) sqj /\ q$2 = &20
+            ==> exomega lam q =
+                ee((&1 - lam) *
+                   (&3 / &4 +
+                    clamp ((&40 - &19 * q$1) / &320) (&0) (&1 / &4)) +
+                   lam * &1)) /\
+(\x. exomega (drop(fstcart x)) (sndcart x)) continuous_on
+(interval[vec 0,vec 1] PCROSS scaled (&20) sqj)
+\end{verbatim}
+\subsection*{Lemma 5.6(b)}
+\noindent\texttt{s5-example.tex}, line 213:
+\begin{quote}
+\item $\omega_1(q)=\e(\frac{20-q_2}{40})$ if $q_1=-20$, and $\omega_1(q)=1$
+otherwise.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1360:
+\begin{verbatim}
+!q. q IN scaled (&20) sqj
+==> exomega (&1) q =
+    if q$1 = -- &20 then ee((&20 - q$2) / &40) else Cx(&1)
+\end{verbatim}
+\subsection*{Lemma 5.6(c)}
+\noindent\texttt{s5-example.tex}, line 215:
+\begin{quote}
+\item For $r=19$ the two clauses of the definition of $\theta$ agree.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1387:
+\begin{verbatim}
+!i p. p IN tnb exG exP exs /\ supnorm(vector[p$1; p$2]) = &19
+==> extheta i p =
+    commloop i (exomega (&0) ((&20 / &19) % vector[p$1; p$2]))
+\end{verbatim}
+\subsection*{Lemma 5.7(a)}
+\noindent\texttt{s5-example.tex}, line 233:
+\begin{quote}
+\item If $\abs y<2$ and $z=u(x)$, then $\abs x<1$ and $z=7$, and all points
+of\/ $\Nb$ in a neighbourhood of $p$ have $z\ge7$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1462:
+\begin{verbatim}
+!p. p IN tnb exG exP exs /\ abs(p$2) < &2 /\ p$3 = exu(p$1)
+==> abs(p$1) < &1 /\ p$3 = &7 /\
+    ?e. &0 < e /\
+        !p'. p' IN tnb exG exP exs /\ dist(p',p) < e ==> p'$3 >= &7
+\end{verbatim}
+\subsection*{Lemma 5.7(b)}
+\noindent\texttt{s5-example.tex}, line 235:
+\begin{quote}
+\item If $\abs x<2$ and $-z=u(y)$, then $\abs y<1$ and $z=-7$, and all points
+of\/ $\Nb$ in a neighbourhood of $p$ have $z\le-7$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1530:
+\begin{verbatim}
+!p. p IN tnb exG exP exs /\ abs(p$1) < &2 /\ --(p$3) = exu(p$2)
+==> abs(p$2) < &1 /\ p$3 = -- &7 /\
+    ?e. &0 < e /\
+        !p'. p' IN tnb exG exP exs /\ dist(p',p) < e ==> p'$3 <= -- &7
+\end{verbatim}
+\subsection*{Lemma 5.8}
+\noindent\texttt{s5-example.tex}, line 250:
+\begin{quote}
+(T6) holds.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1981:
+\begin{verbatim}
+(!i. extheta i continuous_on tnb exG exP exs) /\
+(!p. p IN tnb exG exP exs ==> (extheta F p,extheta T p) IN wedge) /\
+(!i p. p IN tlo exL exC ==> extheta i p = commloop i (exa p)) /\
+(!i j p. p IN exD i DIFF exP i ==> extheta j p = Cx(&1)) /\
+(!i p. p IN IMAGE (exs i) (tlo exL exC)
+       ==> extheta i p = exa(exsinv i p) /\ extheta (~i) p = Cx(&1)) /\
+(!i j k p. p IN IMAGE (exs i) (tdo exD exC j) ==> extheta k p = Cx(&1))
+\end{verbatim}
+\subsection*{Lemma 5.10(a)}
+\noindent\texttt{s5-example.tex}, line 365:
+\begin{quote}
+\item $A_1\subset\{x\le30,\ z\le-10\}$, $A_2\subset\{x\ge30,\ z\le0\}$,
+$A_3\subset\{x\ge30,\ z\ge0\}$ and $A_4\subset\{x\le30,\ z\ge10\}$. On $A$ we
+have $x\ge-20$ and $\abs y\le20$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2084:
+\begin{verbatim}
+exAm 1 SUBSET {p | p$1 <= &30 /\ p$3 <= -- &10} /\
+exAm 2 SUBSET {p | p$1 >= &30 /\ p$3 <= &0} /\
+exAm 3 SUBSET {p | p$1 >= &30 /\ p$3 >= &0} /\
+exAm 4 SUBSET {p | p$1 <= &30 /\ p$3 >= &10} /\
+(!p. p IN exA ==> p$1 >= -- &20 /\ abs(p$2) <= &20)
+\end{verbatim}
+\subsection*{Lemma 5.10(b)}
+\noindent\texttt{s5-example.tex}, line 368:
+\begin{quote}
+\item $g_A$ is a homeomorphism of $A^*$ onto $A$ with $g_A(\Gamma_0)=C_0$ and
+$g_A(\Gamma_1)=C_1$, and $A\cap G=C_0\cup C_1$. So (T7) holds.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2234:
+\begin{verbatim}
+(?g'. homeomorphism (stdA,exA) (exgA,g')) /\
+IMAGE exgA (gamv [F]) = exC F /\ IMAGE exgA (gamv [T]) = exC T /\
+exA INTER exG = exC F UNION exC T
+\end{verbatim}
+\subsection*{Lemma 5.10(c)}
+\noindent\texttt{s5-example.tex}, line 370:
+\begin{quote}
+\item If $\abs y<20$ and $(x,z)$ is on the frontier of\/ $\Phi$, then
+$(x,y,z)\in A$, or $x=-20$ and $(x,y,z)\in L$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2360:
+\begin{verbatim}
+!x y z. abs y < &20 /\ vector[x; z] IN frontier exPhi
+==> vector[x; y; z] IN exA \/
+    x = -- &20 /\ vector[x; y; z] IN exL
+\end{verbatim}
+\subsection*{Lemma 5.10(d)}
+\noindent\texttt{s5-example.tex}, line 372:
+\begin{quote}
+\item (T8) holds.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2485:
+\begin{verbatim}
+extheta0 continuous_on ((:real^3) DIFF (exA UNION interior exG)) /\
+(!p. p IN tlo exL exC ==> extheta0 p = exa p) /\
+(!p. p IN tdo exD exC F UNION tdo exD exC T ==> extheta0 p = Cx(&1))
+\end{verbatim}
+\subsection*{Lemma 5.10(e)}
+\noindent\texttt{s5-example.tex}, line 373:
+\begin{quote}
+\item (T9) holds, and $\gamma(\T)$ meets the unbounded component of\/
+$\R^3\setminus(A\cup G)$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2786:
+\begin{verbatim}
+loop_in ((:real^3) DIFF (exA UNION exG)) exgamma /\
+~nullhomotopic_in circle (extheta0 o exgamma) /\
+~(IMAGE exgamma circle INTER outside(exA UNION exG) = {})
+\end{verbatim}
+\subsection*{Theorem 5.11}
+\noindent\texttt{s5-example.tex}, line 432:
+\begin{quote}
+The sets and maps of Definitions \ref{ex:gap}, \ref{ex:pieces}, \ref{ex:walls}
+and~\ref{ex:first} form a template.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2876:
+\begin{verbatim}
+template exG exL exD exC exP exA exs exsinv exa extheta extheta0 exgamma
+\end{verbatim}
+\subsection*{Theorem 5.12}
+\noindent\texttt{s5-example.tex}, line 449:
+\begin{quote}
+Then
+\begin{enumerate}[label=(\Alph*)]
+\item $\Sigma$ is homeomorphic to $S^2$;
+\item the unbounded component of\/ $\R^3\setminus\Sigma$ is not simply
+connected;
+\item there is no homeomorphism of\/ $\R^3$ onto itself that maps $\Sigma$ onto
+$S^2$.
+\end{enumerate}
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2904:
+\begin{verbatim}
+horned = sysphere exA (genP exs exP) /\
+horned homeomorphic sphere(vec 0:real^3,&1) /\
+~simply_connected(outside horned) /\
+~(?h h'. homeomorphism ((:real^3),(:real^3)) (h,h') /\
+         IMAGE h horned = sphere(vec 0,&1))
+\end{verbatim}
+\end{document}

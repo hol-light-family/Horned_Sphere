@@ -1,0 +1,208 @@
+\section{The library, and the dependencies}\label{sec:library}
+
+\subsection{How the notions are represented}
+
+\begin{itemize}
+\item $\R^3$ is \hol{real^3} and $\CC$ is \hol{complex}, which is \hol{real^2}.
+$\T$ is \hol{sphere(Cx(&0),&1)}, $B^2$ is \hol{cball(Cx(&0),&1)}, and $\e(t)$
+is \hol{cexp(Cx(&2 * pi * t) * ii)}. $Q$ is \hol{interval[--vec 1,vec 1]} in
+\hol{real^2}, and $\norm{\cdot}$ is the maximum of the absolute values of the
+two components.
+\item A word is a \hol{(bool)list}, $wi$ is \hol{APPEND w [i]}, and a branch is
+a \hol{num->bool}. The families of a system are functions on lists; ``system'',
+``hooked system'' and ``template'' are predicates on their data.
+\item Homeomorphisms are \hol{homeomorphism} and \hol{homeomorphic}.
+\item ``Null-homotopic'' is used as in Definition~\ref{conv}(d): a loop is a
+map on $\T$, and it is null-homotopic if it extends over $B^2$.
+\hol{NULLHOMOTOPIC_FROM_SPHERE_EXTENSION} connects this to
+\hol{homotopic_with}.
+\item The \hol{simply_connected} of the library speaks of paths on $[0,1]$, and
+it holds for the empty set. For a nonempty set it is the notion of
+Definition~\ref{conv}(d), by \hol{HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_CIRCLEMAPS},
+\hol{HOMOTOPIC_CIRCLEMAPS_IMP_HOMOTOPIC_LOOPS} and
+\hol{SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_SOME}. Theorems \ref{thm:B}
+and~\ref{thm:main} are to be stated with \hol{simply_connected}; the unbounded
+component is not empty.
+\item The unbounded component of the complement of a compact set $K$ is
+\hol{outside K}.
+\end{itemize}
+
+\subsection{The example is explicit}
+
+The definitions of Sections \ref{sec:templates} and~\ref{sec:example} are made
+with \hol{new_definition}, with an explicit right hand side. Three points need
+care.
+\begin{itemize}
+\item The composition $s_w$ of Definition~\ref{def:generated} is \hol{ITLIST
+(\i f. s i o f) w I}, with the \hol{ITLIST} of the library. It is not
+introduced by a new recursive definition, because HOL Light makes those by a
+specification from an existence theorem.
+\item The maps of Section~\ref{sec:example} are total functions given by
+conditional expressions; the sets on which they are used appear in the
+statements only.
+\item The sphere is \hol{closure} of an explicit union, as in
+Theorem~\ref{thm:main}.
+\end{itemize}
+The proofs of Sections \ref{sec:systems} and~\ref{sec:hooked} are classical,
+and two of their steps are not constructive in an essential way.
+Lemma~\ref{lem:coherent} chooses a homeomorphism for each of infinitely many
+pieces, where the choice for a piece depends on the choice for the piece before
+it. And compactness is used three times: for the point that a branch converges
+to (Lemma~\ref{lem:F}), for the continuity of the inverse
+(Theorem~\ref{thm:A}), and to see that a null-homotopy that misses $\Sigma$
+misses a filled stage (Theorem~\ref{thm:loop}). The definition of the maps
+$h^n_v$ by recursion on $n$ (Definition~\ref{def:h}) is inside a proof and may
+be made in any way.
+
+\subsection{What is used from the library}
+
+All of the following names are in the \texttt{Multivariate} library of HOL
+Light. For this blueprint only the statements of these five were read:
+\begin{itemize}
+\item \hol{NULLHOMOTOPIC_FROM_SPHERE_EXTENSION},
+\item \hol{HOMEOMORPHIC_FRONTIERS},
+\item \hol{CONTINUOUS_LOGARITHM_ON_SIMPLY_CONNECTED},
+\item \hol{SIMPLY_CONNECTED_PUNCTURED_UNIVERSE},
+\item \hol{simply_connected}.
+\end{itemize}
+The others are cited by their names, and their exact form has to be looked up
+when they are used.
+
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.8\textwidth}@{}}
+\toprule
+item & in the library\\
+\midrule
+\endhead
+\ref{conv}(e) & \hol{outside}, \hol{UNBOUNDED_OUTSIDE},
+\hol{CONNECTED_OUTSIDE}, \hol{COBOUNDED_UNIQUE_UNBOUNDED_COMPONENT}\\
+\ref{lib}(a) & \hol{HOMEOMORPHISM_COMPACT}\\
+\ref{lib}(b) & \hol{CONTINUOUS_ON_UNION_LOCAL},
+\hol{CONTINUOUS_ON_CASES_LOCAL}\\
+\ref{lib}(c) & \hol{CONTINUOUS_LOGARITHM_ON_BALL},
+\hol{CONTINUOUS_LOGARITHM_ON_CONTRACTIBLE} with \hol{CONVEX_IMP_CONTRACTIBLE}
+and \hol{IS_INTERVAL_CONVEX}\\
+\ref{lib}(d) & \hol{COMPACT_NEST}, \hol{COMPACT_IMP_FIP}\\
+\ref{lib}(e) & \hol{HOMOTOPIC_WITH_TRANS}, \hol{HOMOTOPIC_WITH_SYM},
+\hol{NULLHOMOTOPIC_FROM_SPHERE_EXTENSION}\\
+\ref{lib}(f) & \hol{HOMEOMORPHIC_CONVEX_COMPACT}, \hol{HOMEOMORPHIC_FRONTIERS},
+\hol{FRONTIER_CBALL}\\
+\ref{lib}(g) & \hol{CONVEX_IMP_SIMPLY_CONNECTED},
+\hol{SIMPLY_CONNECTED_PUNCTURED_UNIVERSE},
+\hol{HOMEOMORPHIC_SIMPLY_CONNECTED_EQ}\\
+\ref{lib}(h) & \hol{CONTINUOUS_INJECTIVE_IFF_MONOTONIC}\\
+\ref{lib}(i) & \hol{CONTINUOUS_IMP_CLOSED_MAP},
+\hol{CLOSED_MAP_IMP_QUOTIENT_MAP}, \hol{CONTINUOUS_ON_COMPOSE_QUOTIENT}\\
+\ref{lib}(j) & \hol{IVT_INCREASING_COMPONENT_ON_1},
+\hol{IVT_DECREASING_COMPONENT_ON_1}\\
+\ref{lib}(k) & \hol{CONTINUOUS_DISCRETE_RANGE_CONSTANT},
+\hol{CONNECTED_SPHERE}, \hol{IS_INTERVAL_CONNECTED_1}\\
+\bottomrule
+\end{longtable}
+
+\subsection{What is not in the library}
+
+Everything else has to be proved. The library has nothing about homeomorphisms
+of the circle, pants, or the commutator loop. The work is of four kinds.
+\begin{itemize}
+\item Lemmas \ref{lem:R} to~\ref{lem:peel} are short and need only the
+logarithm.
+\item Lemmas \ref{lem:circlehomeo} and~\ref{lem:extension} are the price of
+asking only the existence of each piece. They are routine, but they are the
+part that is furthest from the subject.
+\item Sections \ref{sec:systems} and~\ref{sec:hooked} are bookkeeping with
+words and with sets. The two places that need care are the continuity of $F$ at
+the points of $K$ (Theorem~\ref{thm:A}) and the pasting in Lemma~\ref{lem:h},
+which rests on the description of the domains in Lemma~\ref{lem:domains}.
+\item Section~\ref{sec:example} is long. Every claim in it is about boxes,
+planes at $45^\circ$ and piecewise linear maps, so after a division into cases
+it is real arithmetic. Its formulas were tested numerically, with the script
+\texttt{check-example.py} that comes with this blueprint: it samples points and
+tests (T4) to (T9) on them. That is no proof, but it found no error, and it did
+find the six errors that were put into the formulas on purpose.
+\end{itemize}
+
+\subsection{The dependencies}
+
+The table lists every item with the items that it uses. The marks \cc{} and
+\ch{} are those of the headings.
+
+\begin{longtable}{@{}l%
+  >{\raggedright\arraybackslash}p{0.36\textwidth}%
+  >{\raggedright\arraybackslash}p{0.5\textwidth}@{}}
+\toprule
+item & & uses\\
+\midrule
+\endhead
+\ref{conv} & Conventions & --\\
+\ref{lib} & From the library & --\\
+\ref{def:R} & The class $\cR$ & \ref{lib}(k)\\
+\ref{lem:R} & Properties of $\cR$ & \ref{def:R}, \ref{lib}(i), \ref{lib}(k)\\
+\ref{lem:degree} & Loops that do not contract & \ref{lib}(c), \ref{lib}(k)\\
+\ref{def:c} & Commutator loop, grid, collapse & \ref{def:R}\\
+\ref{lem:c} & Properties of these & \ref{def:R}, \ref{lem:R}, \ref{def:c},
+\ref{lib}(b), \ref{lib}(i)\\
+\ref{lem:peel} & Peeling & \ref{lem:c}, \ref{lib}(c), \ref{lib}(i),
+\ref{lib}(k)\\
+\ref{def:pants} & Standard pants & --\\
+\ref{lem:pants} & Properties of the pants & \ref{def:pants}\\
+\ref{def:nu} & The square as a circle & --\\
+\ref{lem:circlehomeo} & Homeomorphisms of $J$ & \ref{def:nu}, \ref{lib}(c),
+\ref{lib}(h), \ref{lib}(j), \ref{lib}(k)\\
+\ref{lem:extension} & Extension over the pants & \ref{lem:pants},
+\ref{lem:circlehomeo}, \ref{lib}(a), \ref{lib}(b), \ref{lib}(i)\\
+\ref{def:model} & Standard sphere & \ref{def:pants}\\
+\ref{lem:model} & Its pieces & \ref{def:model}, \ref{lem:pants}, \ref{lib}(f)\\
+\ref{lem:cantor} & Standard Cantor set & \ref{def:model}, \ref{lem:model}\\
+\ref{def:system} & System & \ref{def:pants}, \ref{def:model}\\
+\ref{lem:sys} & First consequences & \ref{def:system}, \ref{lem:pants},
+\ref{lem:model}\\
+\ref{lem:coherent} & Coherent pieces (\ch) & \ref{def:system},
+\ref{lem:extension}\\
+\ref{def:F} & The parametrization & \ref{lem:coherent}, \ref{lem:cantor}\\
+\ref{lem:F} & It is well defined (\cc) & \ref{def:F}, \ref{lem:coherent},
+\ref{def:system}, \ref{lem:model}, \ref{lem:cantor}, \ref{lem:sys},
+\ref{lib}(d)\\
+\ref{thm:A} & Theorem A (\cc) & \ref{def:F}, \ref{lem:F}, \ref{lem:coherent},
+\ref{def:system}, \ref{lem:sys}, \ref{lem:model}, \ref{lem:cantor},
+\ref{lib}(a), \ref{lib}(b)\\
+\ref{def:stages} & Filled stages & \ref{def:system}\\
+\ref{lem:stages} & Their properties & \ref{def:stages}, \ref{def:system},
+\ref{lem:sys}\\
+\ref{def:hooked} & Hooked system & \ref{def:system}, \ref{def:c}\\
+\ref{def:domains} & The domains & \ref{def:hooked}, \ref{def:stages}\\
+\ref{lem:domains} & Their properties & \ref{def:hooked}, \ref{def:domains},
+\ref{lem:stages}, \ref{lem:sys}\\
+\ref{def:h} & The walls of a stage & \ref{def:hooked}, \ref{lem:domains}\\
+\ref{lem:h} & Their properties & \ref{def:h}, \ref{def:hooked},
+\ref{lem:domains}, \ref{lem:stages}, \ref{lem:c}, \ref{lib}(b)\\
+\ref{def:kappa} & Iterated commutators & \ref{def:c}, \ref{lem:c}\\
+\ref{lem:peelall} & Peeling all levels & \ref{def:kappa}, \ref{lem:peel},
+\ref{lem:R}, \ref{lib}(e)\\
+\ref{thm:loop} & The loop (\cc) & \ref{def:hooked}, \ref{def:domains},
+\ref{lem:h}, \ref{def:kappa}, \ref{lem:peelall}, \ref{lem:stages}, \ref{lem:R},
+\ref{lib}(d)\\
+\ref{thm:B} & Theorem B & \ref{thm:loop}, \ref{def:stages}, \ref{lem:stages}\\
+\ref{thm:C} & Theorem C & \ref{thm:loop}, \ref{lem:stages}, \ref{lib}(g)\\
+\ref{def:template} & Template & \ref{def:pants}, \ref{def:model}, \ref{def:c}\\
+\ref{def:generated} & The system of a template & \ref{def:template}\\
+\ref{thm:template} & It is a hooked system & \ref{def:template},
+\ref{def:generated}, \ref{def:system}, \ref{def:hooked}\\
+\ref{ex:gap} & The gap & --\\
+\ref{ex:gaplem} & (T1), (T2), (T3) & \ref{ex:gap}, \ref{def:template}\\
+\ref{ex:pieces} & The pieces & \ref{def:pants}\\
+\ref{ex:pieceslem} & (T4), (T5) & \ref{ex:pieces}, \ref{ex:gaplem},
+\ref{lem:pants}, \ref{lib}(a), \ref{lib}(b)\\
+\ref{ex:walls} & The walls & \ref{def:c}\\
+\ref{ex:wallsdef} & They are well defined & \ref{ex:walls}, \ref{def:c}\\
+\ref{ex:jump} & Where they could jump & \ref{ex:pieceslem}, \ref{ex:gaplem}\\
+\ref{ex:wallslem} & (T6) & \ref{ex:walls}, \ref{ex:wallsdef}, \ref{ex:jump},
+\ref{ex:gaplem}, \ref{lem:c}, \ref{lib}(b)\\
+\ref{ex:first} & The first piece & --\\
+\ref{ex:firstlem} & (T7), (T8), (T9) & \ref{ex:first}, \ref{ex:gap},
+\ref{ex:walls}, \ref{lem:degree}, \ref{lib}(a), \ref{lib}(b)\\
+\ref{thm:extemplate} & The template & \ref{ex:gaplem}, \ref{ex:pieceslem},
+\ref{ex:wallslem}, \ref{ex:firstlem}\\
+\ref{thm:main} & The horned sphere (\cc, \ch) & \ref{thm:extemplate},
+\ref{thm:template}, \ref{thm:A}, \ref{thm:B}, \ref{thm:C}, \ref{ex:firstlem}\\
+\bottomrule
+\end{longtable}

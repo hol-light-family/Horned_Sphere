@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[obeyspaces]{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+% Numbers, spaces and words.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Wp}{\mathcal{W}^{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\cR}{\mathcal{R}}
+
+% Operators.
+\DeclareMathOperator{\fr}{fr}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clamp}{clamp}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\restr}[2]{#1|_{#2}}
+
+% The frontier of a gap without its rims, and an end without its rim.
+\newcommand{\Lo}{L^{\circ}}
+\newcommand{\Do}{D^{\circ}}
+\newcommand{\Nb}{\overline{N}}
+\newcommand{\Yb}{\overline{Y}}
+
+% Markers for the proofs that are not constructive, and HOL Light names.
+\newcommand{\cc}{\textsc{compactness}}
+\newcommand{\ch}{\textsc{choice}}
+\DeclareUrlCommand\hol{\urlstyle{tt}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% A proof that says what it uses.
+\newenvironment{pf}[1]%
+  {\begin{proof}[Proof {\normalfont\small(uses #1)}]}%
+  {\end{proof}}
+
+\title{Alexander's horned sphere\\[4pt]
+  \large a blueprint for a formalization in HOL Light}
+\author{}
+\date{23 November 2026}
+
+\begin{document}
+\maketitle
+
+\input{s0-intro}
+\input{s1-standard}
+\input{s2-systems}
+\input{s3-hooked}
+\input{s4-templates}
+\input{s5-example}
+\input{s6-library}
+
+\end{document}

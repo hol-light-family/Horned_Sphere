@@ -1,0 +1,87 @@
+\section{Templates}\label{sec:templates}
+
+A template is one gap with what is in it, and two similarities that take the
+gap to the two smaller gaps. Everything deeper is a copy of the template.
+
+\begin{definition}[Template]\label{def:template}
+A \emph{template} consists of
+\begin{itemize}
+\item subsets $G$, $L$, $D_0$, $D_1$, $C_0$, $C_1$, $P_0$, $P_1$ and $A$ of\/
+$\R^3$;
+\item maps $s_0,s_1\colon\R^3\to\R^3$;
+\item maps $a\colon\Lo\to\T$,
+$\theta=(\theta^0,\theta^1)\colon\Nb\to\T\times\T$,
+$\theta_\emptyset\colon\R^3\setminus(A\cup\intr G)\to\T$ and
+$\gamma\colon\T\to\R^3$,
+\end{itemize}
+where $G_i=s_i(G)$, $\Lo=L\setminus(C_0\cup C_1)$, $\Do_i=D_i\setminus C_i$ and
+$\Nb=G\setminus(P_0\cup P_1\cup\intr G_0\cup\intr G_1)$, such that for
+$i,j\in\{0,1\}$:
+\begin{enumerate}[label=(T\arabic*)]
+\item $s_i$ is a homeomorphism of\/ $\R^3$ onto itself, and there is a
+$\lambda_i$ with $0<\lambda_i<1$ and $\abs{s_i(x)-s_i(y)}=\lambda_i\abs{x-y}$
+for all $x,y$.
+\item $G$ is compact, $\fr G=L\cup D_0\cup D_1$, $L\cap D_i=C_i$ and $D_0\cap
+D_1=\emptyset$.
+\item $G_0\cup G_1\subset\intr G$ and $G_0\cap G_1=\emptyset$.
+\item There is a homeomorphism $g$ of\/ $\Pi$ onto $P_i$ with $g(J)=C_i$,
+$g(J_0)=s_i(C_0)$ and $g(J_1)=s_i(C_1)$.
+\item $P_i\subset G$, $P_i\cap\fr G\subset D_i$, $P_i\cap G_i=s_i(C_0)\cup
+s_i(C_1)$, $P_i\cap G_{1-i}=\emptyset$ and $P_0\cap P_1=\emptyset$.
+\item $\theta$ is continuous with values in $\T\vee\T$. On $\Lo$ it is $c\circ
+a$, and on $D_i\setminus P_i$ it is $(1,1)$. On $s_i(\Lo)$ we have
+$\theta^i=a\circ s_i^{-1}$ and $\theta^{1-i}=1$, and on $s_i(\Do_j)$ it is
+$(1,1)$.
+\item There is a homeomorphism $g$ of $A^*$ onto $A$ with $g(\Gamma_0)=C_0$ and
+$g(\Gamma_1)=C_1$, and $A\cap G=C_0\cup C_1$.
+\item $\theta_\emptyset$ is continuous, it is $a$ on $\Lo$, and it is $1$ on
+$\Do_0\cup\Do_1$.
+\item $\gamma$ is a loop in $\R^3\setminus(A\cup G)$, and
+$\theta_\emptyset\circ\gamma$ is not null-homotopic in $\T$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[The system of a template]\label{def:generated}
+For a template and $w=w_1\ldots w_k\in\W$ let $s_w=s_{w_1}\circ\cdots\circ
+s_{w_k}$, with $s_\eps$ the identity. For $w\in\W$ and $i\in\{0,1\}$ put
+\[
+G_w=s_w(G),\quad L_w=s_w(L),\quad D_{wi}=s_w(D_i),\quad C_{wi}=s_w(C_i),\quad
+P_{wi}=s_w(P_i),
+\]
+\[
+a_w=a\circ s_w^{-1}\ \text{on } s_w(\Lo),\qquad
+\theta_w=\theta\circ s_w^{-1}\ \text{on } s_w(\Nb).
+\]
+The first piece $A$, the map $\theta_\emptyset$ and the loop $\gamma$ are those
+of the template.
+\end{definition}
+
+All of this is given by explicit terms in the data of the template, and so is
+the sphere $\Sigma=\cl(A\cup\bigcup\{P_v:v\in\Wp\})$.
+
+\begin{theorem}[A template gives a hooked system]\label{thm:template}
+The sets and maps of Definition~\ref{def:generated} form a hooked system.
+\end{theorem}
+\begin{pf}{\ref{def:template}, \ref{def:generated}, \ref{def:system},
+\ref{def:hooked}}
+Each $s_w$ is a homeomorphism of\/ $\R^3$ onto itself, so it commutes with
+unions, intersections, differences, interiors and frontiers, and
+$s_{wi}=s_w\circ s_i$. In particular $\Lo_w=s_w(\Lo)$, $\Do_{wi}=s_w(\Do_i)$,
+$G_{wi}=s_w(G_i)$ and $\Nb_w=s_w(\Nb)$, so $a_w$ and $\theta_w$ have the right
+domains.
+
+(S1): for $A$ this is (T7). For $P_{wi}$ take $g$ from (T4) for $P_i$; then
+$s_w\circ g$ is a homeomorphism of\/ $\Pi$ onto $P_{wi}$ that maps $J$ onto
+$s_w(C_i)=C_{wi}$ and $J_j$ onto $s_w(s_i(C_j))=C_{wij}$. (S2) is $s_w$ applied
+to $P_i\subset G$ and $G_i\subset G$. (S3): $A\cap G_\eps=C_0\cup C_1$ is in
+(T7), and the rest is $s_w$ applied to (T5) and (T3). (S4): $\diam
+G_w=\lambda_{w_1}\cdots\lambda_{w_k}\diam G\le\lambda^{\abs w}\diam G$ with
+$\lambda=\max(\lambda_0,\lambda_1)<1$.
+
+(H1) and (H2) are $s_w$ applied to (T2), (T3) and (T5). (H3) and (H4) are (T6),
+composed with $s_w^{-1}$. (H5): on $\Lo_{wi}=s_w(s_i(\Lo))$ we have
+$\theta^i_w=\theta^i\circ s_w^{-1}=a\circ s_i^{-1}\circ s_w^{-1}=a_{wi}$ and
+$\theta^{1-i}_w=1$, and on $\Do_{wij}=s_w(s_i(\Do_j))$ we have
+$\theta_w=(1,1)$, all by (T6). (H6) and (H7) are (T8) and (T9), since
+$G_\eps=G$ and $a_\eps=a$.
+\end{pf}

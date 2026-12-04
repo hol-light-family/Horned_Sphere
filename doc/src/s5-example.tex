@@ -1,0 +1,464 @@
+\section{A template}\label{sec:example}
+
+This is the only section with coordinates. A point of\/ $\R^3$ is $(x,y,z)$,
+and for a subset $X$ of\/ $\R^2$ and a number $k$ we write $kX=\{kz:z\in X\}$.
+We write $\clamp(v,l,h)=\max(l,\min(h,v))$.
+
+The gap is a box. From its lower end a piece rises that is a plate with two
+holes, with a slanted tube on each hole; the two tubes lean towards each other
+and end at the two ends of a small box, which lies along the $x$-axis and is
+the first smaller gap. Together they form an arch in the plane $y=0$
+(Figure~\ref{fig:arch}). The same arch, turned over, hangs from the upper end
+in the plane $x=0$, and the small box of each arch passes through the eye of
+the other.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.17]
+\fill[black!12] (-20,-10) -- (-18,-10) -- (-1,7) -- (1,7) -- (18,-10) --
+(20,-10) -- (20,10) -- (-20,10) -- cycle;
+\draw (-20,-10) rectangle (20,10);
+\fill[white] (-18,-10) -- (-14,-10) -- (-1,3) -- (-1,7) -- cycle;
+\fill[white] (18,-10) -- (14,-10) -- (1,3) -- (1,7) -- cycle;
+\draw[thick] (-18,-10) -- (-1,7) (-14,-10) -- (-1,3);
+\draw[thick] (18,-10) -- (1,7) (14,-10) -- (1,3);
+\fill[black!45] (-1,3) rectangle (1,7);
+\draw (-1,3) rectangle (1,7);
+\fill[black!45] (-2,-7) rectangle (2,-3);
+\draw (-2,-7) rectangle (2,-3);
+\draw[very thick] (-20,-10) -- (-18,-10) (-14,-10) -- (14,-10) (18,-10) --
+(20,-10);
+\draw[very thick] (-20,10) -- (20,10);
+\node at (0,8.6) {\footnotesize $G_0$};
+\node at (0,-1.4) {\footnotesize $G_1$};
+\node at (-12,5) {\footnotesize wall $0$};
+\node at (8,-7) {\footnotesize eye};
+\node[below] at (-20,-10) {\footnotesize $-20$};
+\node[below] at (-16,-10) {\footnotesize hole};
+\node[below] at (16,-10) {\footnotesize hole};
+\node[below] at (20,-10) {\footnotesize $20$};
+\node[left] at (-20,-10) {\footnotesize $-10$};
+\node[left] at (-20,10) {\footnotesize $10$};
+\node[right] at (20,0) {\footnotesize $z$};
+\node[below] at (0,-10) {\footnotesize $x$};
+\end{tikzpicture}
+\caption{The gap $G$ in the plane $y=0$. The piece $P_0$ is the plate at the
+bottom with the two slanted tubes; the tubes end at the small gap $G_0$. The
+small gap $G_1$ of the other arch passes through the eye. The first wall is
+thin around the shaded region.}\label{fig:arch}
+\end{figure}
+
+\subsection{The gap}
+
+\begin{definition}\label{ex:gap}
+$G=20Q\times[-10,10]$, with side $L=20J\times[-10,10]$, ends
+$D_0=20Q\times\{-10\}$ and $D_1=20Q\times\{10\}$, and circles
+$C_0=20J\times\{-10\}$ and $C_1=20J\times\{10\}$. The similarities are
+\[
+s_0(x,y,z)=\bigl(\tfrac{z}{10},\tfrac{y}{10},5-\tfrac{x}{10}\bigr),\qquad
+s_1(x,y,z)=\bigl(-\tfrac{y}{10},\tfrac{z}{10},\tfrac{x}{10}-5\bigr).
+\]
+\end{definition}
+
+\begin{lemma}\label{ex:gaplem}
+\begin{enumerate}[label=(\alph*)]
+\item (T1), (T2) and (T3) hold, with $\lambda_0=\lambda_1=\frac1{10}$.
+\item $G_0=[-1,1]\times[-2,2]\times[3,7]$ and
+$G_1=[-2,2]\times[-1,1]\times[-7,-3]$.
+\item $s_0(D_0)$ and $s_0(D_1)$ are the faces $x=-1$ and $x=1$ of $G_0$, and
+$s_1(D_0)$ and $s_1(D_1)$ are the faces $y=-1$ and $y=1$ of $G_1$.
+\item $s_0$ maps the faces $x=-20$ and $x=20$ of $G$ onto the faces $z=7$ and
+$z=3$ of $G_0$, and $s_1$ maps them onto the faces $z=-7$ and $z=-3$ of $G_1$.
+Further $s_0$ maps the faces $y=\pm20$ of $G$ into the planes $y=\pm2$, and
+$s_1$ maps them into the planes $x=\mp2$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{ex:gap}, \ref{def:template}}
+Each $s_i$ is a permutation of the coordinates with signs, followed by the
+factor $\frac1{10}$ and a translation. The rest is a computation.
+\end{pf}
+
+\subsection{The pieces}
+
+\begin{definition}\label{ex:pieces}
+Recall that $20J_0$ and $20J_1$ are the frontiers of the squares
+$[-18,-14]\times[-2,2]$ and $[14,18]\times[-2,2]$. Put
+\begin{align*}
+\mathit{Plate}&=20\Pi\times\{-10\},\\
+\mathit{Prong}^-&=\{(q_1+\tau,q_2,-10+\tau):(q_1,q_2)\in20J_0,\
+0\le\tau\le-1-q_1\},\\
+\mathit{Prong}^+&=\{(q_1-\tau,q_2,-10+\tau):(q_1,q_2)\in20J_1,\ 0\le\tau\le
+q_1-1\},
+\end{align*}
+and $P_0=\mathit{Plate}\cup\mathit{Prong}^-\cup\mathit{Prong}^+$. Let
+$\varrho(x,y,z)=(y,x,-z)$, and $P_1=\varrho(P_0)$. Let $c_0=(-\frac45,0)$,
+$c_1=(\frac45,0)$, $\sigma_0=1$ and $\sigma_1=-1$. Define $g_0\colon\Pi\to\R^3$
+by
+\begin{itemize}
+\item $g_0(z)=(20z,-10)$ if $\norm{z-c_0}\ge\frac3{20}$ and
+$\norm{z-c_1}\ge\frac3{20}$;
+\item $g_0(z)=\bigl(20(c_j+(2r-\frac3{20})\frac{z-c_j}{r}),-10\bigr)$ if
+$\frac18\le r\le\frac3{20}$, where $r=\norm{z-c_j}$;
+\item $g_0(z)=(q_1+\sigma_j\tau,q_2,-10+\tau)$ if $\frac1{10}\le r\le\frac18$,
+where $r=\norm{z-c_j}$, $(q_1,q_2)=20(c_j+\frac{z-c_j}{10r})$ and
+$\tau=(5-40r)(-1-\sigma_jq_1)$.
+\end{itemize}
+\end{definition}
+
+So a prong is a tube with a square section that rises at $45^\circ$, from a
+hole of the plate to a vertical square; $g_0$ is the identity (scaled) away
+from the holes, it squeezes the plate around a hole into a collar, and it puts
+the rest of that collar on the prong.
+
+\begin{lemma}[The pieces]\label{ex:pieceslem}
+\begin{enumerate}[label=(\alph*)]
+\item A point $(x,y,z)$ of a prong has $1\le\abs x\le18$, $\abs y\le2$ and
+$4-\abs x\le z\le8-\abs x$. On $\mathit{Prong}^-$, $x=-1$ holds exactly for
+$\tau=-1-q_1$, and these points form $s_0(C_0)$; on $\mathit{Prong}^+$, $x=1$
+holds exactly for $\tau=q_1-1$, and these points form $s_0(C_1)$. A prong meets
+the plate in the frontier of its hole, where $\tau=0$.
+\item $g_0$ is a homeomorphism of\/ $\Pi$ onto $P_0$ with $g_0(J)=C_0$,
+$g_0(J_0)=s_0(C_0)$ and $g_0(J_1)=s_0(C_1)$.
+\item $\varrho\circ g_0$ is a homeomorphism of\/ $\Pi$ onto $P_1$ that maps $J$
+onto $C_1$, $J_0$ onto $s_1(C_0)$ and $J_1$ onto $s_1(C_1)$. So (T4) holds.
+\item (T5) holds.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{ex:pieces}, \ref{ex:gaplem}, \ref{lem:pants}, \ref{lib}(a),
+\ref{lib}(b)}
+(a): on $\mathit{Prong}^-$ we have $x=q_1+\tau\le-1$, $z=x-q_1-10$ and $-18\le
+q_1\le-14$; for $\tau=-1-q_1$ the point is $(-1,q_2,-11-q_1)$, and
+$(q_2,-11-q_1)$ runs through the frontier of $[-2,2]\times[3,7]$.
+$\mathit{Prong}^+$ is the mirror image in the plane $x=0$.
+
+(b): the three clauses agree where they overlap: at $r=\frac3{20}$ the second
+gives $20z$, and at $r=\frac18$ the second and the third both give
+$(q_1,q_2,-10)$. So $g_0$ is continuous by Lemma~\ref{lib}(b). The first two
+clauses map $\{z\in\Pi:\norm{z-c_j}\ge\frac18\text{ for }j=0,1\}$ bijectively
+onto the plate, since $r\mapsto2r-\frac3{20}$ maps $[\frac18,\frac3{20}]$ onto
+$[\frac1{10},\frac3{20}]$. The third maps
+$\{z:\frac1{10}\le\norm{z-c_j}\le\frac18\}$ bijectively onto a prong:
+$(q_1,q_2)$ runs through $20J_j$, and $5-40r$ through $[0,1]$, while
+$-1-\sigma_jq_1>0$; and a point of a prong determines $\tau$ by its third
+coordinate and then $q_1$ and $q_2$. By (a) the three images only meet in the
+images of the common boundaries. So $g_0$ is injective with image $P_0$, and a
+homeomorphism by Lemma~\ref{lib}(a). On $J$ it is $z\mapsto(20z,-10)$, and on
+$J_j$, where $r=\frac1{10}$, it gives the points of (a).
+
+(c): $\varrho$ is an isometry with $\varrho(C_0)=C_1$, and
+$\varrho(s_0(C_j))=s_1(C_j)$, because $\varrho$ maps the face $x=\mp1$ of $G_0$
+onto the face $y=\mp1$ of $G_1$ (Lemma~\ref{ex:gaplem}).
+
+(d): $P_0\subset G$ by (a). A point of $P_0$ on $\fr G$ has $z=-10$, since
+$\abs x\le18$, $\abs y\le2$ and $z\le7$ on the prongs; so it is in $D_0$. A
+point of $P_0$ in $G_0$ has $\abs x\le1$ and $z\ge3$, so it is on a prong with
+$\abs x=1$, and it is in $s_0(C_0)\cup s_0(C_1)$ by (a); conversely these sets
+are in $G_0$. A point of $P_0$ with $\abs x\le2$ and $z>-10$ is on a prong and
+has $z\ge4-\abs x\ge2$; so $P_0$ does not meet $G_1$, where $z\le-3$. By (a), a
+point of $P_1$ has $z=10$, or $\abs x\le2$, $1\le\abs y\le18$ and $4-\abs
+y\le-z\le8-\abs y$. So $z\ge-7$ on $P_1$ and, likewise, $z\le7$ on $P_0$: the
+plate of the one does not meet the other. A point on prongs of both would have
+$\abs x\le2$ and $\abs y\le2$, and then $z\ge2$ and $-z\ge2$. Hence $P_0\cap
+P_1=\emptyset$. The statements for $P_1$ follow by applying $\varrho$, which
+maps $G$, $\fr G$ and $D_0\cup D_1$ onto themselves and exchanges $D_0$ with
+$D_1$ and $G_0$ with $G_1$.
+\end{pf}
+
+\subsection{The walls}
+
+\begin{definition}\label{ex:walls}
+Let $u(x)=\clamp(8-\abs x,-10,7)$ for $x\in\R$. The angle $a\colon\Lo\to\T$ is
+\[
+a(x,y,z)=\e\bigl(\tfrac{20-y}{40}\bigr)\ \text{if } x=-20,\qquad a(x,y,z)=1\
+\text{otherwise.}
+\]
+For $q=(q_1,q_2)\in20J$ put
+\[
+\begin{array}{lll}
+t^N(q)=\clamp\bigl(\frac{40-19q_2}{320},0,\frac14\bigr), &
+t^G(q)=\frac{20-q_2}{40} & \text{if } q_1=-20,\\[3pt]
+t^N(q)=\frac14+\clamp\bigl(\frac{40+19q_1}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_2=-20,\\[3pt]
+t^N(q)=\frac12+\clamp\bigl(\frac{40+19q_2}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_1=20,\\[3pt]
+t^N(q)=\frac34+\clamp\bigl(\frac{40-19q_1}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_2=20,
+\end{array}
+\]
+and $\omega_\lambda(q)=\e((1-\lambda)t^N(q)+\lambda t^G(q))$ for
+$\lambda\in[0,1]$. The walls $\theta=(\theta^0,\theta^1)\colon\Nb\to\T\times\T$
+are, for $p=(x,y,z)\in\Nb$ and $r=\norm{(x,y)}$:
+\begin{itemize}
+\item if $r\le19$: $\theta^0(p)=\e(\frac{2-y}{4})$ if $\abs y\le2$ and $z\ge
+u(x)$, and $\theta^0(p)=1$ otherwise; $\theta^1(p)=\e(\frac{x+2}{4})$ if $\abs
+x\le2$ and $-z\ge u(y)$, and $\theta^1(p)=1$ otherwise;
+\item if $r\ge19$: $\theta(p)=c\bigl(\omega_{r-19}(\frac{20}{r}(x,y))\bigr)$.
+\end{itemize}
+\end{definition}
+
+The graph of $u$ is the upper outline of the arch in Figure~\ref{fig:arch}. In
+the core $r\le19$ the first wall is a slab of thickness $4$ around the part of
+the plane $y=0$ that lies above this outline, and the second wall is the same
+for the other arch. Around the gap these two slabs arrive on four different
+faces, but the angle of a smaller gap sees its wall arrive on one face only.
+The shell $19\le r\le20$ repairs this: there the pattern $t^N$ of the core is
+turned into the pattern $t^G$, which lives on the face $x=-20$ alone.
+
+\begin{lemma}[The walls are well defined]\label{ex:wallsdef}
+\begin{enumerate}[label=(\alph*)]
+\item At the corners $(-20,-20)$, $(20,-20)$ and $(20,20)$ of\/ $20J$ the two
+applicable formulas for $t^N$ agree, and so do those for $t^G$. At $(-20,20)$
+they give $0$ and $1$, for both. So $\omega_\lambda$ is well defined, and
+$(\lambda,q)\mapsto\omega_\lambda(q)$ is continuous on $[0,1]\times20J$.
+\item $\omega_1(q)=\e(\frac{20-q_2}{40})$ if $q_1=-20$, and $\omega_1(q)=1$
+otherwise.
+\item For $r=19$ the two clauses of the definition of $\theta$ agree.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{ex:walls}, \ref{def:c}}
+(a) and (b) are computations; for the continuity use Lemma~\ref{lib}(b) on the
+four edges. (c): let $(x,y)=\frac{19}{20}q$ with $q\in20J$. If $q_1=-20$ then
+$t=t^N(q)=\clamp(\frac{2-y}{16},0,\frac14)$ and $c(\e(t))=(\e(4t),1)$, which is
+$(\e(\frac{2-y}4),1)$ if $\abs y\le2$ and $(1,1)$ otherwise; the first clause
+gives the same, since $u(-19)=-10\le z$ and $\abs x>2$. The other three edges
+are alike: for $q_2=-20$ one gets $(1,\e(\frac{x+2}4))$ for $\abs x\le2$, for
+$q_1=20$ one gets $(\e(-\frac{y+2}4),1)=(\e(\frac{2-y}4),1)$ for $\abs y\le2$,
+and for $q_2=20$ one gets $(1,\e(-\frac{2-x}4))=(1,\e(\frac{x+2}4))$ for $\abs
+x\le2$.
+\end{pf}
+
+\begin{lemma}[Where the walls could jump]\label{ex:jump}
+Let $p=(x,y,z)\in\Nb$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\abs y<2$ and $z=u(x)$, then $\abs x<1$ and $z=7$, and all points
+of\/ $\Nb$ in a neighbourhood of $p$ have $z\ge7$.
+\item If $\abs x<2$ and $-z=u(y)$, then $\abs y<1$ and $z=-7$, and all points
+of\/ $\Nb$ in a neighbourhood of $p$ have $z\le-7$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{ex:pieceslem}, \ref{ex:gaplem}}
+(a): if $\abs x\ge18$ then $z=-10$, $\abs y<2$ and $(x,y)$ is not in the
+interior of a hole, so $p$ is on the plate of $P_0$. If $1<\abs x<18$ then
+$z=8-\abs x$, and $p$ is the point of a prong with $q_1=\mp18$, $q_2=y$ and
+$\tau=18-\abs x$: it lies on the upper face of a prong. If $\abs x=1$ then
+$p=(\mp1,y,7)$ is in $s_0(C_0)\cup s_0(C_1)\subset P_0$. None of these is in
+$\Nb$. So $\abs x<1$ and $z=7$: $p$ is on the upper face of $G_0$, and the
+points near $p$ with $z<7$ are in $\intr G_0$. (b) is (a) for $\varrho(p)$.
+\end{pf}
+
+\begin{lemma}[The walls]\label{ex:wallslem}
+(T6) holds.
+\end{lemma}
+\begin{pf}{\ref{ex:walls}, \ref{ex:wallsdef}, \ref{ex:jump}, \ref{ex:gaplem},
+\ref{lem:c}(a), \ref{lib}(b)}
+\emph{Continuity.} Let $N'=\{p\in\Nb:r\le19\}$. The set $V=\{p\in N':\abs
+y\le2,\ z\ge u(x)\}$ is closed in $N'$, and $W=\{p\in N':\abs y<2,\ z\ge
+u(x)\}$ is open in $N'$ by Lemma~\ref{ex:jump}(a). On $V$ the map $\theta^0$ is
+$\e(\frac{2-y}4)$, on $N'\setminus W$ it is $1$, and on $V\setminus W$, where
+$\abs y=2$, these agree. So $\theta^0$ is continuous on $N'$ by
+Lemma~\ref{lib}(b), and so is $\theta^1$, with Lemma~\ref{ex:jump}(b). On
+$\{p\in\Nb:r\ge19\}$ the map $\theta$ is continuous by
+Lemma~\ref{ex:wallsdef}(a), and the two parts fit by
+Lemma~\ref{ex:wallsdef}(c).
+
+\emph{Values in $\T\vee\T$.} For $r\ge19$ this holds for $c$. For $r\le19$, if
+both $\theta^0(p)$ and $\theta^1(p)$ were different from $1$ then $\abs x<2$
+and $\abs y<2$, so $u(x)\ge6$ and $u(y)\ge6$, and $z\ge6$ and $-z\ge6$.
+
+\emph{On $\Lo$.} Here $r=20$ and $\theta(p)=c(\omega_1(x,y))=c(a(p))$ by
+Lemma~\ref{ex:wallsdef}(b).
+
+\emph{On $D_i\setminus P_i$.} These points have $z=\mp10$ and lie in a hole, so
+$r<18$; say $z=-10$, $14<\abs x<18$ and $\abs y<2$. Then $z<u(x)$ and $\abs
+x>2$, so $\theta(p)=(1,1)$. The other end is alike.
+
+\emph{On $s_0(\Lo)$ and $s_0(\Do_j)$.} These are in $\fr G_0$, where $\abs
+x\le1$, $\abs y\le2$ and $3\le z\le7$; so $r\le19$, $u(x)=7$ and $-z<u(y)$,
+which gives $\theta^1=1$, and $\theta^0(p)=\e(\frac{2-y}4)$ if $z=7$ and
+$\theta^0(p)=1$ otherwise. Let $p=s_0(p')$ with $p'=(x',y',z')$. If $p'\in\Lo$
+and $x'=-20$ then $z=7$ and $y=\frac{y'}{10}$, so
+$\theta^0(p)=\e(\frac{20-y'}{40})=a(p')$. If $p'\in\Lo$ and $x'\ne-20$ then
+$z<7$, so $\theta^0(p)=1=a(p')$. If $p'\in\Do_j$ then $x=\mp1$ and $3<z<7$, so
+$\theta^0(p)=1$.
+
+\emph{On $s_1(\Lo)$ and $s_1(\Do_j)$.} These are in $\fr G_1$, where $\abs
+x\le2$, $\abs y\le1$ and $-7\le z\le-3$; so $r\le19$, $u(y)=7$ and $z<u(x)$,
+which gives $\theta^0=1$, and $\theta^1(p)=\e(\frac{x+2}4)$ if $z=-7$ and
+$\theta^1(p)=1$ otherwise. Let $p=s_1(p')$. If $p'\in\Lo$ and $x'=-20$ then
+$z=-7$ and $x=-\frac{y'}{10}$, so $\theta^1(p)=\e(\frac{20-y'}{40})=a(p')$. If
+$p'\in\Lo$ and $x'\ne-20$ then $z>-7$, so $\theta^1(p)=1=a(p')$. If
+$p'\in\Do_j$ then $y=\mp1$ and $-7<z<-3$, so $\theta^1(p)=1$.
+\end{pf}
+
+\subsection{The first piece}
+
+The first piece is a tube that leaves the gap at its lower end, goes around
+through the region $x>20$, and comes back at the upper end
+(Figure~\ref{fig:ring}). It consists of four slanted tubes like the prongs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.05]
+\fill[black!12] (-45,-66) rectangle (100,66);
+\fill[white] (-20,-10) -- (30,-60) -- (90,0) -- (30,60) -- (-20,10) -- cycle;
+\fill[black!45] (-20,-10) rectangle (20,10);
+\draw (-20,-10) rectangle (20,10);
+\draw[thick] (-20,-10) -- (30,-60) -- (90,0) -- (30,60) -- (-20,10);
+\draw[thick] (20,-10) -- (30,-20) -- (50,0) -- (30,20) -- (20,10);
+\draw (30,-60) -- (30,-20) (50,0) -- (90,0) (30,60) -- (30,20);
+\fill (-35,0) circle (1.2);
+\fill (35,0) circle (1.2);
+\node at (0,0) {\footnotesize $G$};
+\node at (10,-32) {\footnotesize $A_1$};
+\node at (53,-27) {\footnotesize $A_2$};
+\node at (53,27) {\footnotesize $A_3$};
+\node at (10,32) {\footnotesize $A_4$};
+\node at (33,-6) {\footnotesize eye};
+\node[above] at (-35,1) {\footnotesize $\gamma$};
+\node[above] at (37,1) {\footnotesize $\gamma$};
+\node[left] at (-20,-10) {\footnotesize $(-20,-10)$};
+\node[below] at (30,-60) {\footnotesize $(30,-60)$};
+\node[right] at (90,0) {\footnotesize $(90,0)$};
+\end{tikzpicture}
+\caption{The ring $A\cup G$ in the plane $y=0$: the gap, the four tubes of $A$,
+and the two points where $\gamma$ crosses this plane. The map
+$\theta_\emptyset$ is not $1$ in the shaded region only, for $\abs
+y<20$.}\label{fig:ring}
+\end{figure}
+
+\begin{definition}\label{ex:first}
+For $q=(q_1,q_2)\in20J$ and $v\in[0,4]$ let
+\[
+k(q,v)=
+\begin{cases}
+(q_1+\tau,\,q_2,\,-10-\tau) \text{ with } \tau=v(30-q_1) & \text{if } 0\le
+v\le1,\\
+(30+\tau,\,q_2,\,q_1-40+\tau) \text{ with } \tau=(v-1)(40-q_1) & \text{if }
+1\le v\le2,\\
+(70-q_1-\tau,\,q_2,\,\tau) \text{ with } \tau=(v-2)(40-q_1) & \text{if } 2\le
+v\le3,\\
+(30-\tau,\,q_2,\,40-q_1-\tau) \text{ with } \tau=(v-3)(30-q_1) & \text{if }
+3\le v\le4.
+\end{cases}
+\]
+Let $g_A\colon A^*\to\R^3$ be $g_A(\zeta,s)=k(20\zeta,2s+2)$ for $\zeta\in J$
+and $s\in I$, and $A=g_A(A^*)$. We write $A_m$ for the set of the $k(q,v)$ with
+$m-1\le v\le m$. Let
+\[
+\Phi=\{(x,z):x>-20,\ x+z>-30,\ x-z<90,\ x+z<90,\ x-z>-30\},
+\]
+the inside of a pentagon. Define $\theta_\emptyset$ on
+$\R^3\setminus(A\cup\intr G)$ and $\gamma$ on $\T$ by
+\[
+\theta_\emptyset(x,y,z)=
+\begin{cases}
+\e(\frac{20-y}{40}) & \text{if } \abs y\le20 \text{ and } (x,z)\notin\Phi,\\
+1 & \text{otherwise,}
+\end{cases}
+\qquad
+\gamma(w)=\frac{35}{\norm w}(w_1,w_2,0).
+\]
+\end{definition}
+
+\begin{lemma}[The first piece]\label{ex:firstlem}
+\begin{enumerate}[label=(\alph*)]
+\item $A_1\subset\{x\le30,\ z\le-10\}$, $A_2\subset\{x\ge30,\ z\le0\}$,
+$A_3\subset\{x\ge30,\ z\ge0\}$ and $A_4\subset\{x\le30,\ z\ge10\}$. On $A$ we
+have $x\ge-20$ and $\abs y\le20$.
+\item $g_A$ is a homeomorphism of $A^*$ onto $A$ with $g_A(\Gamma_0)=C_0$ and
+$g_A(\Gamma_1)=C_1$, and $A\cap G=C_0\cup C_1$. So (T7) holds.
+\item If $\abs y<20$ and $(x,z)$ is on the frontier of\/ $\Phi$, then
+$(x,y,z)\in A$, or $x=-20$ and $(x,y,z)\in L$.
+\item (T8) holds.
+\item (T9) holds, and $\gamma(\T)$ meets the unbounded component of\/
+$\R^3\setminus(A\cup G)$.
+\end{enumerate}
+\end{lemma}
+\begin{pf}{\ref{ex:first}, \ref{ex:gap}, \ref{ex:walls}, \ref{lem:degree},
+\ref{lib}(a), \ref{lib}(b)}
+(a) follows from $\tau\ge0$ and $\abs{q_1}\le20$; for instance on $A_2$ the
+third coordinate is at most $q_1-40+(40-q_1)=0$.
+
+(b): for $v=1,2,3$ the two formulas for $k$ agree, so $k$ is continuous. The
+quantities $x+z=q_1-10$ on $A_1$, $x-z=70-q_1$ on $A_2$, $x+z=70-q_1$ on $A_3$
+and $x-z=q_1-10$ on $A_4$ determine $q_1$, then $q_2=y$, then $\tau$ and, since
+$30-q_1>0$ and $40-q_1>0$, also $v$; so $k$ is injective on each of the four
+parts. By (a) two different parts can only meet in $x=30$ or in $z=0$, which
+happens for $v\in\{1,2,3\}$ only: $k$ is injective, and a homeomorphism onto
+$A$ by Lemma~\ref{lib}(a). $k(q,0)=(q,-10)$ and $k(q,4)=(q,10)$. By (a), a
+point of $A$ in $G$ is in $A_1$ with $z=-10$, so $v=0$, or in $A_4$ with
+$z=10$, so $v=4$.
+
+(c): the frontier of\/ $\Phi$ consists of five segments. The segment $x+z=-30$,
+$-20\le x\le30$, is the part $q_1=-20$ of $A_1$; likewise $x-z=90$, $30\le
+x\le90$, is in $A_2$; $x+z=90$, $30\le x\le90$, is in $A_3$; and $x-z=-30$,
+$-20\le x\le30$, is in $A_4$; all for every $q_2=y\in[-20,20]$. The fifth is
+$x=-20$, $\abs z\le10$.
+
+(d): let $X$ be the domain of $\theta_\emptyset$, $V=\{p\in X:\abs y\le20,\
+(x,z)\notin\Phi\}$ and $W=\{p\in X:\abs y<20,\ (x,z)\notin\Phi\}$. $V$ is
+closed in $X$. $W$ is open in $X$: by (c) a point $p$ of $W$ with $(x,z)$ on
+the frontier of\/ $\Phi$ has $x=-20$, $\abs y<20$ and $\abs z<10$ (the points
+with $\abs z=10$ are on $C_0\cup C_1\subset A$), and the points near $p$ with
+$(x,z)\in\Phi$ are in $\intr G$, so not in $X$. On $V$ the map is
+$\e(\frac{20-y}{40})$, on $X\setminus W$ it is $1$, and on $V\setminus W$,
+where $\abs y=20$, these agree; so $\theta_\emptyset$ is continuous by
+Lemma~\ref{lib}(b). On $\Lo$: if $x=-20$ then $(x,z)\notin\Phi$ and
+$\theta_\emptyset=\e(\frac{20-y}{40})=a$; if $x>-20$ then $(x,z)\in\Phi$,
+because $\abs x\le20$ and $\abs z<10$, and $\theta_\emptyset=1=a$. On
+$\Do_0\cup\Do_1$ we have $\abs x<20$ and $\abs z=10$, so $(x,z)\in\Phi$ and
+$\theta_\emptyset=1$.
+
+(e): the image of $\gamma$ is $35J\times\{0\}$. It does not meet $G$, where
+$\norm{(x,y)}\le20$; and a point of $A$ with $z=0$ is $k(q,2)=(70-q_1,q_2,0)$,
+with $x\ge50$. So $\gamma$ is a loop in $\R^3\setminus(A\cup G)$. For $z=0$,
+$(x,0)\in\Phi$ means $-20<x<90$. So on $35J\times\{0\}$ the map
+$\theta_\emptyset$ is $\e(\frac{20-y}{40})$ on the edge $x=-35$ where $\abs
+y\le20$, and $1$ elsewhere. Let $f(t)=0$ for $t\le\frac38$, $f(t)=1$ for
+$t\ge\frac58$, and $f(t)=\clamp(\frac{20+35\tan(2\pi t)}{40},0,1)$ in between.
+Then $f$ is continuous, and $\theta_\emptyset(\gamma(\e(t)))=\e(f(t))$ for
+$t\in[0,1]$: for $\frac38\le t\le\frac58$ the point $\gamma(\e(t))$ is
+$(-35,-35\tan(2\pi t),0)$, and otherwise it is not on the edge $x=-35$, or it
+is one of its end points. As $f(1)-f(0)=1$, the loop
+$\theta_\emptyset\circ\gamma$ is not null-homotopic in $\T$ by
+Lemma~\ref{lem:degree}. Finally the half line of the points $(-35-s,0,0)$,
+$s\ge0$, starts at $\gamma(-1)$ and does not meet $A\cup G$ by (a), so
+$\gamma(-1)$ is in the unbounded component.
+\end{pf}
+
+\subsection{The horned sphere}
+
+\begin{theorem}[The template]\label{thm:extemplate}
+The sets and maps of Definitions \ref{ex:gap}, \ref{ex:pieces}, \ref{ex:walls}
+and~\ref{ex:first} form a template.
+\end{theorem}
+\begin{pf}{\ref{ex:gaplem}, \ref{ex:pieceslem}, \ref{ex:wallslem},
+\ref{ex:firstlem}}
+(T1), (T2), (T3) are Lemma~\ref{ex:gaplem}; (T4), (T5) are
+Lemma~\ref{ex:pieceslem}; (T6) is Lemma~\ref{ex:wallslem}; (T7), (T8), (T9) are
+Lemma~\ref{ex:firstlem}.
+\end{pf}
+
+\begin{theorem}[Alexander's horned sphere; \cc, \ch]\label{thm:main}
+Let $\Sigma$ be the sphere of the system of the template of
+Theorem~\ref{thm:extemplate}; that is, with the notation of this section and
+$s_w$ as in Definition~\ref{def:generated},
+\[
+\Sigma=\cl\Bigl(A\cup\bigcup\{s_w(P_0)\cup s_w(P_1):w\in\W\}\Bigr).
+\]
+Then
+\begin{enumerate}[label=(\Alph*)]
+\item $\Sigma$ is homeomorphic to $S^2$;
+\item the unbounded component of\/ $\R^3\setminus\Sigma$ is not simply
+connected;
+\item there is no homeomorphism of\/ $\R^3$ onto itself that maps $\Sigma$ onto
+$S^2$.
+\end{enumerate}
+\end{theorem}
+\begin{pf}{\ref{thm:extemplate}, \ref{thm:template}, \ref{thm:A}, \ref{thm:B},
+\ref{thm:C}, \ref{ex:firstlem}(e)}
+By Theorems \ref{thm:extemplate} and~\ref{thm:template} this is the sphere of a
+hooked system, so (A) is Theorem~\ref{thm:A} and (C) is Theorem~\ref{thm:C}. By
+Lemma~\ref{ex:firstlem}(e) the extra hypothesis of Theorem~\ref{thm:B} holds,
+which gives (B).
+\end{pf}

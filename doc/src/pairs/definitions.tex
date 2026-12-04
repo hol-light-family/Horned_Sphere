@@ -1,0 +1,1231 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xr}
+\externaldocument{../blueprint}
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\Wp}{\mathcal{W}^{+}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\cR}{\mathcal{R}}
+\DeclareMathOperator{\fr}{fr}
+\DeclareMathOperator{\intr}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clamp}{clamp}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\restr}[2]{#1|_{#2}}
+\newcommand{\Lo}{L^{\circ}}
+\newcommand{\Do}{D^{\circ}}
+\newcommand{\Nb}{\overline{N}}
+\newcommand{\Yb}{\overline{Y}}
+\newcommand{\cc}{\textsc{compactness}}
+\newcommand{\ch}{\textsc{choice}}
+\begin{document}
+\section*{Definitions: the blueprint and HOL Light}
+\subsection*{Definition 1.1(a)}
+\noindent\texttt{s1-standard.tex}, line 7:
+\begin{quote}
+For
+$z=(z_1,z_2)\in\R^2$ we write $\norm{z}=\max(\abs{z_1},\abs{z_2})$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 22:
+\begin{verbatim}
+supnorm (z:real^2) = max (abs(z$1)) (abs(z$2))
+\end{verbatim}
+\subsection*{Definition 1.1(c)}
+\noindent\texttt{s1-standard.tex}, line 14:
+\begin{quote}
+\item $\e(t)=\exp(2\pi i t)$ for $t\in\R$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 27:
+\begin{verbatim}
+ee t = cexp(Cx(&2 * pi * t) * ii)
+\end{verbatim}
+\subsection*{Definition 1.1(c)}
+\noindent\texttt{s1-standard.tex}, line 14:
+\begin{quote}
+$\T=\{z\in\CC:\abs{z}=1\}$ is the
+circle and $B^2=\{z\in\CC:\abs{z}\le 1\}$ the disk.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 30:
+\begin{verbatim}
+circle = sphere(Cx(&0),&1)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 33:
+\begin{verbatim}
+disk = cball(Cx(&0),&1)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 36:
+\begin{verbatim}
+circle = {z | norm z = &1} /\ disk = {z | norm z <= &1}
+\end{verbatim}
+\subsection*{Definition 1.1(c)}
+\noindent\texttt{s1-standard.tex}, line 16:
+\begin{quote}
+$S^2=\{x\in\R^3:\abs{x}=1\}$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 1603:
+\begin{verbatim}
+sphere(vec 0:real^3,&1)
+\end{verbatim}
+\subsection*{Definition 1.1(d)}
+\noindent\texttt{s1-standard.tex}, line 17:
+\begin{quote}
+A \emph{loop} in $X$ is a continuous map $u\colon\T\to X$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 43:
+\begin{verbatim}
+loop_in X (u:complex->real^N) <=>
+u continuous_on circle /\ IMAGE u circle SUBSET X
+\end{verbatim}
+\subsection*{Definition 1.1(d)}
+\noindent\texttt{s1-standard.tex}, line 17:
+\begin{quote}
+It is
+\emph{null-homotopic in $X$} if it extends to a continuous map $B^2\to X$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 47:
+\begin{verbatim}
+nullhomotopic_in X (u:complex->real^N) <=>
+?U. U continuous_on disk /\ IMAGE U disk SUBSET X /\
+    !z. z IN circle ==> U z = u z
+\end{verbatim}
+\subsection*{Definition 1.1(d)}
+\noindent\texttt{s1-standard.tex}, line 18:
+\begin{quote}
+Two
+maps $u,u'\colon\T\to X$ are \emph{homotopic in $X$} if there is a continuous
+$h\colon[0,1]\times\T\to X$ with $h(0,\cdot)=u$ and $h(1,\cdot)=u'$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 52:
+\begin{verbatim}
+homotopic_in X (u:complex->real^N) u' <=>
+?h. h continuous_on (interval[vec 0:real^1,vec 1] PCROSS circle) /\
+    IMAGE h (interval[vec 0:real^1,vec 1] PCROSS circle) SUBSET X /\
+    (!z. z IN circle ==> h(pastecart (vec 0) z) = u z) /\
+    (!z. z IN circle ==> h(pastecart (vec 1) z) = u' z)
+\end{verbatim}
+\subsection*{Definition 1.1(d)}
+\noindent\texttt{s1-standard.tex}, line 20:
+\begin{quote}
+$X$ is
+\emph{simply connected} if it is path connected and every loop in $X$ is
+null-homotopic in $X$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 62:
+\begin{verbatim}
+!X:real^N->bool.
+~(X = {})
+==> (simply_connected X <=>
+     path_connected X /\
+     !u. loop_in X u ==> nullhomotopic_in X u)
+\end{verbatim}
+\subsection*{Definition 1.1(e)}
+\noindent\texttt{s1-standard.tex}, line 23:
+\begin{quote}
+For a compact $K\subset\R^3$, the complement $\R^3\setminus K$ has
+exactly one unbounded connected component, \emph{the unbounded component}.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 76:
+\begin{verbatim}
+!K:real^3->bool.
+compact K
+==> outside K IN components((:real^3) DIFF K) /\
+    ~bounded(outside K) /\
+    !c. c IN components((:real^3) DIFF K) /\ ~bounded c
+        ==> c = outside K
+\end{verbatim}
+\subsection*{Definition 1.1(f)}
+\noindent\texttt{s1-standard.tex}, line 27:
+\begin{quote}
+A word $v$ \emph{extends} $w$
+if $w$ is a prefix of $v$, and \emph{properly} if also $v\ne w$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 112:
+\begin{verbatim}
+extends (v:bool list) w <=> ?x. v = APPEND w x
+\end{verbatim}
+\subsection*{Definition 1.1(f)}
+\noindent\texttt{s1-standard.tex}, line 28:
+\begin{quote}
+Two words are
+\emph{incomparable} if neither extends the other; then there is a unique $w$
+such that one of them extends $w0$ and the other $w1$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 115:
+\begin{verbatim}
+incomparable (u:bool list) v <=> ~extends u v /\ ~extends v u
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 131:
+\begin{verbatim}
+!u v. incomparable u v
+==> ?!w. extends u (APPEND w [F]) /\ extends v (APPEND w [T]) \/
+         extends u (APPEND w [T]) /\ extends v (APPEND w [F])
+\end{verbatim}
+\subsection*{Definition 1.1(f)}
+\noindent\texttt{s1-standard.tex}, line 30:
+\begin{quote}
+A \emph{branch} is an
+infinite sequence $\beta=\beta_1\beta_2\ldots$ over $\{0,1\}$, and $\beta|n$ is
+the word $\beta_1\ldots\beta_n$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3144:
+\begin{verbatim}
+qv(list_of_seq b n)
+\end{verbatim}
+\subsection*{Definition 1.1(g)}
+\noindent\texttt{s1-standard.tex}, line 33:
+\begin{quote}
+\item $I=[-1,1]$, $Q=I\times I=\{z\in\R^2:\norm{z}\le 1\}$ is the square,
+$Q^\circ=\intr Q$, and $J=\fr Q=\{z:\norm{z}=1\}$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 162:
+\begin{verbatim}
+sq = interval[--vec 1:real^2,vec 1]
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 165:
+\begin{verbatim}
+sqo = interior sq
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 168:
+\begin{verbatim}
+sqj = frontier sq
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 171:
+\begin{verbatim}
+sq = {z | supnorm z <= &1}
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 186:
+\begin{verbatim}
+sqj = {z | supnorm z = &1}
+\end{verbatim}
+\subsection*{Definition 1.3}
+\noindent\texttt{s1-standard.tex}, line 70:
+\begin{quote}
+$\cR$ is the set of maps $r\colon\T\to\T$ for which there is a continuous
+$\tilde r\colon[0,1]\to[0,1]$ with $\tilde r(0)=0$, $\tilde r(1)=1$ and
+$r(\e(t))=\e(\tilde r(t))$ for all $t\in[0,1]$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 545:
+\begin{verbatim}
+rlift rt r <=>
+rt real_continuous_on real_interval[&0,&1] /\
+(!t. t IN real_interval[&0,&1] ==> rt t IN real_interval[&0,&1]) /\
+rt(&0) = &0 /\ rt(&1) = &1 /\
+!t. t IN real_interval[&0,&1] ==> r(ee t) = ee(rt t)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 552:
+\begin{verbatim}
+classR = {r | ?rt. rlift rt r}
+\end{verbatim}
+\subsection*{Definition 1.3}
+\noindent\texttt{s1-standard.tex}, line 72:
+\begin{quote}
+Such an $\tilde r$ is unique:
+two of them differ by a continuous function with integer values that is $0$ at
+$0$ (Lemma~\ref{lib}(k)).
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 641:
+\begin{verbatim}
+!r rt rt'. rlift rt r /\ rlift rt' r
+==> !t. t IN real_interval[&0,&1] ==> rt t = rt' t
+\end{verbatim}
+\subsection*{Definition 1.6}
+\noindent\texttt{s1-standard.tex}, line 110:
+\begin{quote}
+$\T\vee\T=\{(a,b)\in\T\times\T: a=1\text{ or }b=1\}$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 841:
+\begin{verbatim}
+wedge = {(a,b) | a IN circle /\ b IN circle /\
+(a = Cx(&1) \/ b = Cx(&1))}
+\end{verbatim}
+\subsection*{Definition 1.6}
+\noindent\texttt{s1-standard.tex}, line 110:
+\begin{quote}
+The \emph{commutator
+loop} $c=(c_0,c_1)\colon\T\to\T\times\T$ and the path $\hat
+c\colon[0,1]\to\R^2$ are given, for $t\in[0,1]$, by
+\[
+\begin{array}{llll}
+c(\e(t))=(\e(4t),1), & \hat c(t)=(4t,0) & \text{for } 0\le t\le\frac14,\\[2pt]
+c(\e(t))=(1,\e(4t)), & \hat c(t)=(1,4t-1) & \text{for } \frac14\le
+t\le\frac12,\\[2pt]
+c(\e(t))=(\e(-4t),1), & \hat c(t)=(3-4t,1) & \text{for } \frac12\le
+t\le\frac34,\\[2pt]
+c(\e(t))=(1,\e(-4t)), & \hat c(t)=(0,4-4t) & \text{for } \frac34\le t\le 1.
+\end{array}
+\]
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 845:
+\begin{verbatim}
+commloop i z =
+let t = Arg z / (&2 * pi) in
+if t <= &1 / &4 then (if i then Cx(&1) else ee(&4 * t))
+else if t <= &1 / &2 then (if i then ee(&4 * t) else Cx(&1))
+else if t <= &3 / &4 then (if i then Cx(&1) else ee(-- &4 * t))
+else (if i then ee(-- &4 * t) else Cx(&1))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 853:
+\begin{verbatim}
+chat t =
+if t <= &1 / &4 then vector[&4 * t; &0]
+else if t <= &1 / &2 then vector[&1; &4 * t - &1]
+else if t <= &3 / &4 then vector[&3 - &4 * t; &1]
+else vector[&0; &4 - &4 * t]:real^2
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 924:
+\begin{verbatim}
+(!t. &0 <= t /\ t <= &1 / &4
+    ==> commloop F (ee t) = ee(&4 * t) /\ commloop T (ee t) = Cx(&1)) /\
+(!t. &1 / &4 <= t /\ t <= &1 / &2
+    ==> commloop F (ee t) = Cx(&1) /\ commloop T (ee t) = ee(&4 * t)) /\
+(!t. &1 / &2 <= t /\ t <= &3 / &4
+    ==> commloop F (ee t) = ee(-- &4 * t) /\
+        commloop T (ee t) = Cx(&1)) /\
+(!t. &3 / &4 <= t /\ t <= &1
+    ==> commloop F (ee t) = Cx(&1) /\ commloop T (ee t) = ee(-- &4 * t))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 875:
+\begin{verbatim}
+(!t. &0 <= t /\ t <= &1 / &4 ==> chat t = vector[&4 * t; &0]) /\
+(!t. &1 / &4 <= t /\ t <= &1 / &2 ==> chat t = vector[&1; &4 * t - &1]) /\
+(!t. &1 / &2 <= t /\ t <= &3 / &4 ==> chat t = vector[&3 - &4 * t; &1]) /\
+(!t. &3 / &4 <= t /\ t <= &1 ==> chat t = vector[&0; &4 - &4 * t])
+\end{verbatim}
+\subsection*{Definition 1.6}
+\noindent\texttt{s1-standard.tex}, line 123:
+\begin{quote}
+For $r\in\cR$ we put $c^r=(r\times r)\circ c$, that is
+$c^r(z)=(r(c_0(z)),r(c_1(z)))$, and $\hat c^{\,r}(t)=(\tilde r(\hat
+c_1(t)),\tilde r(\hat c_2(t)))$, where $\hat c=(\hat c_1,\hat c_2)$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 860:
+\begin{verbatim}
+commr (r:complex->complex) i z = r(commloop i z)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 863:
+\begin{verbatim}
+chatr rt t = vector[rt(chat t$1); rt(chat t$2)]:real^2
+\end{verbatim}
+\subsection*{Definition 1.6}
+\noindent\texttt{s1-standard.tex}, line 125:
+\begin{quote}
+The
+\emph{grid} is $\Lambda=\{(s,t)\in\R^2: s\in\Z\text{ or }t\in\Z\}$, and the
+\emph{collapse} $\kappa\colon\Lambda\to\T$ is $\kappa(s,t)=\e(s)$ if $t=0$ and
+$0\le s\le 1$, and $\kappa(s,t)=1$ otherwise.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 866:
+\begin{verbatim}
+grid = {x:real^2 | integer(x$1) \/ integer(x$2)}
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 869:
+\begin{verbatim}
+collapse (x:real^2) =
+if x$2 = &0 /\ &0 <= x$1 /\ x$1 <= &1 then ee(x$1) else Cx(&1)
+\end{verbatim}
+\subsection*{Definition 1.9}
+\noindent\texttt{s1-standard.tex}, line 196:
+\begin{quote}
+$\varphi_0,\varphi_1\colon\R^2\to\R^2$ are
+$\varphi_0(z)=\frac1{10}z-(\frac45,0)$ and
+$\varphi_1(z)=\frac1{10}z+(\frac45,0)$. The \emph{standard pants} is
+$\Pi=Q\setminus(\varphi_0(Q^\circ)\cup\varphi_1(Q^\circ))$. Its \emph{waist} is
+$J$ and its \emph{cuffs} are $J_0=\varphi_0(J)$ and $J_1=\varphi_1(J)$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1470:
+\begin{verbatim}
+phi i (z:real^2) =
+if i then &1 / &10 % z + vector[&4 / &5; &0]
+else &1 / &10 % z - vector[&4 / &5; &0]
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1475:
+\begin{verbatim}
+pants = sq DIFF (IMAGE (phi F) sqo UNION IMAGE (phi T) sqo)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1478:
+\begin{verbatim}
+cuff i = IMAGE (phi i) sqj
+\end{verbatim}
+\subsection*{Definition 1.11}
+\noindent\texttt{s1-standard.tex}, line 227:
+\begin{quote}
+$\nu\colon J\to\T$ is $\nu(q)=q/\abs{q}$. It is a homeomorphism, with inverse
+$w\mapsto w/\norm{w}$. We write $E(t)=\nu^{-1}(\e(t))$ for $t\in\R$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 1593:
+\begin{verbatim}
+nu (q:real^2) = inv(norm q) % q
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1596:
+\begin{verbatim}
+esq t = inv(supnorm(ee t)) % ee t
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 1643:
+\begin{verbatim}
+homeomorphism (sqj,circle) (nu,\w. inv(supnorm w) % w)
+\end{verbatim}
+\subsection*{Definition 1.14}
+\noindent\texttt{s1-standard.tex}, line 286:
+\begin{quote}
+The \emph{standard sphere} is $M=\fr(Q\times I)\subset\R^3$, the surface of a
+box. Its side is $A^*=J\times I$, the \emph{standard sphere with two holes}.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2601:
+\begin{verbatim}
+emb (z:real^2) t = vector[z$1; z$2; t]:real^3
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2604:
+\begin{verbatim}
+cross3 X Y = {emb z t | z IN X /\ t IN Y}
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2607:
+\begin{verbatim}
+stdM = frontier(cross3 sq (real_interval[-- &1,&1]))
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2610:
+\begin{verbatim}
+stdA = cross3 sqj (real_interval[-- &1,&1])
+\end{verbatim}
+\subsection*{Definition 1.14}
+\noindent\texttt{s1-standard.tex}, line 288:
+\begin{quote}
+Let $\iota_0(z)=(z,-1)$ and $\iota_1(z)=(z,1)$ for $z\in Q$. For $w=w_1\ldots
+w_k\in\W$ let $\varphi_w=\varphi_{w_1}\circ\cdots\circ\varphi_{w_k}$, with
+$\varphi_\eps$ the identity. For $v=iw\in\Wp$, with first letter $i$, put
+\[
+p_v=\iota_i\circ\varphi_w\colon Q\to M,\qquad Q_v=p_v(Q),\qquad
+\Pi_v=p_v(\Pi),\qquad \Gamma_v=p_v(J).
+\]
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2613:
+\begin{verbatim}
+iota i z = emb z (if i then &1 else -- &1)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2616:
+\begin{verbatim}
+phiw w = ITLIST (\i f. phi i o f) w I
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2619:
+\begin{verbatim}
+pmap v = iota (HD v) o phiw (TL v)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2622:
+\begin{verbatim}
+qv v = IMAGE (pmap v) sq
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2625:
+\begin{verbatim}
+piv v = IMAGE (pmap v) pants
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2628:
+\begin{verbatim}
+gamv v = IMAGE (pmap v) sqj
+\end{verbatim}
+\subsection*{Definition 1.14}
+\noindent\texttt{s1-standard.tex}, line 295:
+\begin{quote}
+For $n\ge 1$ let $M_n=A^*\cup\bigcup\{\Pi_v: 1\le\abs v<n\}$, and let
+$K=\bigcap_{n\ge1}\bigcup\{Q_v:\abs v=n\}$.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 2631:
+\begin{verbatim}
+stdMn n = stdA UNION UNIONS {piv v | 1 <= LENGTH v /\ LENGTH v < n}
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 2634:
+\begin{verbatim}
+stdK = INTERS {UNIONS {qv v | LENGTH v = n} | 1 <= n}
+\end{verbatim}
+\subsection*{Lemma 1.16(a), the branch of $x$}
+\noindent\texttt{s1-standard.tex}, line 344:
+\begin{quote}
+For every $x\in K$ there is a unique branch $\beta$ with $x\in
+Q_{\beta|n}$ for all $n\ge1$, the \emph{branch of $x$}.
+\end{quote}
+\noindent\texttt{src/s1-standard.ml}, line 3144:
+\begin{verbatim}
+branch x = @b. !n. 1 <= n ==> x IN qv(list_of_seq b n)
+\end{verbatim}
+\noindent\texttt{src/s1-standard.ml}, line 3297:
+\begin{verbatim}
+!x. x IN stdK ==> !n. 1 <= n ==> x IN qv(list_of_seq (branch x) n)
+\end{verbatim}
+\subsection*{Definition 2.1}
+\noindent\texttt{s2-systems.tex}, line 4:
+\begin{quote}
+A \emph{system} consists of subsets of\/ $\R^3$: a \emph{first piece} $A$; a
+\emph{piece} $P_v$ and a \emph{circle} $C_v$ for every $v\in\Wp$; and a
+\emph{gap} $G_w$ for every $w\in\W$; such that for all $v\in\Wp$ and $w\in\W$:
+\begin{enumerate}[label=(S\arabic*)]
+\item (The pieces exist.) There is a homeomorphism $g$ of $A^*$ onto $A$ with
+$g(\Gamma_0)=C_0$ and $g(\Gamma_1)=C_1$. There is a homeomorphism $g$ of\/
+$\Pi$ onto $P_v$ with $g(J)=C_v$, $g(J_0)=C_{v0}$ and $g(J_1)=C_{v1}$.
+\item (The next stage is inside the gap.) $G_w$ is compact, and it contains
+$P_{w0}$, $P_{w1}$, $G_{w0}$ and $G_{w1}$.
+\item (Incidence.) $A\cap G_\eps=C_0\cup C_1$ and $P_v\cap G_v=C_{v0}\cup
+C_{v1}$. The sets $P_{w0}\cap P_{w1}$, $P_{w0}\cap G_{w1}$, $G_{w0}\cap P_{w1}$
+and $G_{w0}\cap G_{w1}$ are empty.
+\item (Convergence.) For every $\delta>0$ there is an $n$ such that $\diam
+G_w<\delta$ for all $w$ with $\abs w\ge n$.
+\end{enumerate}
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 13:
+\begin{verbatim}
+system (A:real^3->bool) (P:bool list->real^3->bool)
+       (C:bool list->real^3->bool) (G:bool list->real^3->bool) <=>
+(?g g'. homeomorphism (stdA,A) (g,g') /\
+        IMAGE g (gamv [F]) = C [F] /\ IMAGE g (gamv [T]) = C [T]) /\
+(!v. ~(v = [])
+     ==> ?g g'. homeomorphism (pants,P v) (g,g') /\
+                IMAGE g sqj = C v /\
+                IMAGE g (cuff F) = C (APPEND v [F]) /\
+                IMAGE g (cuff T) = C (APPEND v [T])) /\
+(!w. compact(G w) /\
+     P (APPEND w [F]) SUBSET G w /\ P (APPEND w [T]) SUBSET G w /\
+     G (APPEND w [F]) SUBSET G w /\ G (APPEND w [T]) SUBSET G w) /\
+A INTER G [] = C [F] UNION C [T] /\
+(!v. ~(v = [])
+     ==> P v INTER G v = C (APPEND v [F]) UNION C (APPEND v [T])) /\
+(!w. P (APPEND w [F]) INTER P (APPEND w [T]) = {} /\
+     P (APPEND w [F]) INTER G (APPEND w [T]) = {} /\
+     G (APPEND w [F]) INTER P (APPEND w [T]) = {} /\
+     G (APPEND w [F]) INTER G (APPEND w [T]) = {}) /\
+(!d. &0 < d ==> ?n. !w. n <= LENGTH w ==> diameter(G w) < d)
+\end{verbatim}
+\subsection*{Definition 2.1}
+\noindent\texttt{s2-systems.tex}, line 19:
+\begin{quote}
+The \emph{sphere} of the system is $\Sigma=\cl S$, where
+$S=A\cup\bigcup\{P_v:v\in\Wp\}$.
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 35:
+\begin{verbatim}
+sysS (A:real^3->bool) (P:bool list->real^3->bool) =
+A UNION UNIONS {P v | ~(v = [])}
+\end{verbatim}
+\noindent\texttt{src/s2-systems.ml}, line 39:
+\begin{verbatim}
+sysphere (A:real^3->bool) (P:bool list->real^3->bool) =
+closure(sysS A P)
+\end{verbatim}
+\subsection*{Lemma 2.3, the homeomorphisms}
+\noindent\texttt{s2-systems.tex}, line 73:
+\begin{quote}
+In a system there are homeomorphisms $g_A$ of $A^*$ onto $A$ and $g_v$ of\/
+$\Pi$ onto $P_v$, for every $v\in\Wp$, such that $g_v(J)=C_v$,
+$g_v(J_0)=C_{v0}$, $g_v(J_1)=C_{v1}$ and, for all $z\in J$ and $i,j\in\{0,1\}$,
+\[
+g_i(z)=g_A(\iota_i(z)),\qquad g_{vj}(z)=g_v(\varphi_j(z)).
+\]
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 379:
+\begin{verbatim}
+coherent (A:real^3->bool) P C gA (g:bool list->real^2->real^3) <=>
+(?g'. homeomorphism (stdA,A) (gA,g')) /\
+(!v. ~(v = [])
+     ==> (?g'. homeomorphism (pants,P v) (g v,g')) /\
+         IMAGE (g v) sqj = C v /\
+         IMAGE (g v) (cuff F) = C (APPEND v [F]) /\
+         IMAGE (g v) (cuff T) = C (APPEND v [T])) /\
+(!i z. z IN sqj ==> g [i] z = gA(iota i z)) /\
+(!v j z. ~(v = []) /\ z IN sqj ==> g (APPEND v [j]) z = g v (phi j z))
+\end{verbatim}
+\subsection*{Definition 2.4}
+\noindent\texttt{s2-systems.tex}, line 90:
+\begin{quote}
+Let $g_A$ and the $g_v$ be as in Lemma~\ref{lem:coherent}. Define $F\colon
+M\to\R^3$ by
+\begin{itemize}
+\item $F(x)=g_A(x)$ for $x\in A^*$;
+\item $F(p_v(z))=g_v(z)$ for $v\in\Wp$ and $z\in\Pi$;
+\item $F(x)$ is the point of\/ $\bigcap_{n\ge1}G_{\beta|n}$ for $x\in K$ with
+branch $\beta$.
+\end{itemize}
+\end{quote}
+\noindent\texttt{src/s2-systems.ml}, line 660:
+\begin{verbatim}
+paramF (G:bool list->real^3->bool) gA (g:bool list->real^2->real^3) x =
+if x IN stdA then gA x
+else if ?v z. ~(v = []) /\ z IN pants /\ x = pmap v z
+then @y. ?v z. ~(v = []) /\ z IN pants /\ x = pmap v z /\ y = g v z
+else @y. y IN INTERS {G(list_of_seq (branch x) n) | 1 <= n}
+\end{verbatim}
+\noindent\texttt{src/s2-systems.ml}, line 830:
+\begin{verbatim}
+!A P C G gA g.
+system A P C G /\ coherent A P C gA g
+==> (!x. x IN stdA ==> paramF G gA g x = gA x) /\
+    (!v z. ~(v = []) /\ z IN pants
+           ==> paramF G gA g (pmap v z) = g v z) /\
+    (!x. x IN stdK
+         ==> INTERS {G(list_of_seq (branch x) n) | 1 <= n} =
+             {paramF G gA g x})
+\end{verbatim}
+\subsection*{Definition 3.1}
+\noindent\texttt{s3-hooked.tex}, line 11:
+\begin{quote}
+In a system, for $n\ge1$ and $w\in\W$, put
+\begin{gather*}
+S_n=A\cup\bigcup\{P_v:1\le\abs v<n\},\qquad
+\Sigma_n=S_n\cup\bigcup\{G_u:\abs u=n-1\},\\
+R_w=P_{w0}\cup P_{w1}\cup G_{w0}\cup G_{w1}.
+\end{gather*}
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 13:
+\begin{verbatim}
+stageS (A:real^3->bool) (P:bool list->real^3->bool) n =
+A UNION UNIONS {P v | 1 <= LENGTH v /\ LENGTH v < n}
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 17:
+\begin{verbatim}
+stageSigma (A:real^3->bool) (P:bool list->real^3->bool)
+           (G:bool list->real^3->bool) n =
+stageS A P n UNION UNIONS {G u | LENGTH u = n - 1}
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 22:
+\begin{verbatim}
+stageR (P:bool list->real^3->bool) G w =
+P (APPEND w [F]) UNION P (APPEND w [T]) UNION
+G (APPEND w [F]) UNION G (APPEND w [T])
+\end{verbatim}
+\subsection*{Definition 3.3}
+\noindent\texttt{s3-hooked.tex}, line 48:
+\begin{quote}
+A \emph{hooked system} is a system together with, for every $w\in\W$: a set
+$L_w$, the \emph{side} of $G_w$; sets $D_{w0}$ and $D_{w1}$, its \emph{ends}; a
+map $a_w\colon\Lo_w\to\T$, the \emph{angle}; a map
+$\theta_w=(\theta^0_w,\theta^1_w)\colon\Nb_w\to\T\times\T$, the \emph{walls};
+and further a map $\theta_\emptyset\colon\R^3\setminus(A\cup\intr G_\eps)\to\T$
+and a loop $\gamma$. Here
+\[
+\Lo_w=L_w\setminus(C_{w0}\cup C_{w1}),\qquad
+\Do_{wi}=D_{wi}\setminus C_{wi},\qquad
+\Nb_w=G_w\setminus(P_{w0}\cup P_{w1}\cup\intr G_{w0}\cup\intr G_{w1}).
+\]
+The conditions are, for all $w\in\W$ and $i,j\in\{0,1\}$:
+\begin{enumerate}[label=(H\arabic*)]
+\item $\fr G_w=L_w\cup D_{w0}\cup D_{w1}$, $L_w\cap D_{wi}=C_{wi}$ and
+$D_{w0}\cap D_{w1}=\emptyset$.
+\item $G_{w0}\cup G_{w1}\subset\intr G_w$, and $P_{wi}\cap\fr G_w\subset
+D_{wi}$.
+\item $\theta_w$ is continuous, with values in $\T\vee\T$.
+\item (Outside.) $\theta_w=c\circ a_w$ on $\Lo_w$, and $\theta_w=(1,1)$ on
+$D_{wi}\setminus P_{wi}$.
+\item (Inside.) $\theta^i_w=a_{wi}$ and $\theta^{1-i}_w=1$ on $\Lo_{wi}$, and
+$\theta_w=(1,1)$ on $\Do_{wij}$.
+\item $\theta_\emptyset$ is continuous, $\theta_\emptyset=a_\eps$ on
+$\Lo_\eps$, and $\theta_\emptyset=1$ on $\Do_0\cup\Do_1$.
+\item $\gamma$ is a loop in $\R^3\setminus(A\cup G_\eps)$, and
+$\theta_\emptyset\circ\gamma$ is not null-homotopic in $\T$.
+\end{enumerate}
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 387:
+\begin{verbatim}
+lo (C:bool list->real^3->bool) L w =
+L w DIFF (C (APPEND w [F]) UNION C (APPEND w [T]))
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 391:
+\begin{verbatim}
+dlo (C:bool list->real^3->bool) D v = D v DIFF C v
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 394:
+\begin{verbatim}
+nb (P:bool list->real^3->bool) G w =
+G w DIFF (P (APPEND w [F]) UNION P (APPEND w [T]) UNION
+          interior(G (APPEND w [F])) UNION interior(G (APPEND w [T])))
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 399:
+\begin{verbatim}
+hooked A P C G (L:bool list->real^3->bool) D
+       (a:bool list->real^3->complex) theta theta0 gamma <=>
+system A P C G /\
+(!w. IMAGE (a w) (lo C L w) SUBSET circle) /\
+IMAGE theta0 ((:real^3) DIFF (A UNION interior(G []))) SUBSET circle /\
+(!w i. frontier(G w) = L w UNION D (APPEND w [F]) UNION D (APPEND w [T]) /\
+       L w INTER D (APPEND w [i]) = C (APPEND w [i]) /\
+       D (APPEND w [F]) INTER D (APPEND w [T]) = {}) /\
+(!w i. G (APPEND w [F]) UNION G (APPEND w [T]) SUBSET interior(G w) /\
+       P (APPEND w [i]) INTER frontier(G w) SUBSET D (APPEND w [i])) /\
+(!w i. theta w i continuous_on nb P G w) /\
+(!w p. p IN nb P G w ==> (theta w F p,theta w T p) IN wedge) /\
+(!w i p. p IN lo C L w ==> theta w i p = commloop i (a w p)) /\
+(!w i j p. p IN D (APPEND w [i]) DIFF P (APPEND w [i])
+           ==> theta w j p = Cx(&1)) /\
+(!w i p. p IN lo C L (APPEND w [i])
+         ==> theta w i p = a (APPEND w [i]) p /\
+             theta w (~i) p = Cx(&1)) /\
+(!w i j k p. p IN dlo C D (APPEND (APPEND w [i]) [j])
+             ==> theta w k p = Cx(&1)) /\
+theta0 continuous_on ((:real^3) DIFF (A UNION interior(G []))) /\
+(!p. p IN lo C L [] ==> theta0 p = a [] p) /\
+(!p. p IN dlo C D [F] UNION dlo C D [T] ==> theta0 p = Cx(&1)) /\
+loop_in ((:real^3) DIFF (A UNION G [])) gamma /\
+~nullhomotopic_in circle (theta0 o gamma)
+\end{verbatim}
+\subsection*{Definition 3.4}
+\noindent\texttt{s3-hooked.tex}, line 92:
+\begin{quote}
+In a hooked system, for $n\ge1$,
+\[
+Y_n=\R^3\setminus\Sigma_n,\qquad
+\Yb_n=Y_n\cup\bigcup\{\fr G_u\setminus(C_{u0}\cup C_{u1}):\abs u=n-1\}.
+\]
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 430:
+\begin{verbatim}
+stageY (A:real^3->bool) (P:bool list->real^3->bool)
+       (G:bool list->real^3->bool) n =
+(:real^3) DIFF stageSigma A P G n
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 435:
+\begin{verbatim}
+stageYbar (A:real^3->bool) (P:bool list->real^3->bool)
+          (C:bool list->real^3->bool) (G:bool list->real^3->bool) n =
+stageY A P G n UNION
+UNIONS {frontier(G u) DIFF (C (APPEND u [F]) UNION C (APPEND u [T])) |
+        LENGTH u = n - 1}
+\end{verbatim}
+\subsection*{Definition 3.6}
+\noindent\texttt{s3-hooked.tex}, line 143:
+\begin{quote}
+In a hooked system define maps $h^n_v\colon\Yb_n\to\T$, for $n\ge1$ and $\abs
+v=n-1$, by recursion on $n$. First $h^1_\eps=\theta_\emptyset$. For $\abs
+w=n-1$, $i\in\{0,1\}$ and $p\in\Yb_{n+1}$,
+\[
+h^{n+1}_{wi}(p)=
+\begin{cases}
+\theta^i_w(p) & \text{if } p\in G_w,\\
+1 & \text{if } p\in G_u \text{ for some } u\ne w \text{ with } \abs u=n-1,\\
+c_i(h^n_w(p)) & \text{otherwise.}
+\end{cases}
+\]
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 890:
+\begin{verbatim}
+(wall (G:bool list->real^3->bool) theta theta0 0 v (p:real^3) = Cx(&1)) /\
+(wall G theta theta0 (SUC n) v p =
+ if n = 0 then theta0 p
+ else if p IN G (BUTLAST v) then theta (BUTLAST v) (LAST v) p
+ else if ?u. ~(u = BUTLAST v) /\ LENGTH u = n - 1 /\ p IN G u
+ then Cx(&1)
+ else commloop (LAST v) (wall G theta theta0 n (BUTLAST v) p))
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 906:
+\begin{verbatim}
+(!G theta theta0 p.
+     wall G theta theta0 1 [] p = theta0 p) /\
+(!G theta theta0 n w i p.
+     1 <= n /\ LENGTH w = n - 1
+     ==> wall G theta theta0 (n + 1) (APPEND w [i]) p =
+         if p IN G w then theta w i p
+         else if ?u. ~(u = w) /\ LENGTH u = n - 1 /\ p IN G u then Cx(&1)
+         else commloop i (wall G theta theta0 n w p))
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 964:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n v p.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH v = n - 1 /\ p IN stageYbar A P C G n
+==> wall G theta theta0 n v p IN circle
+\end{verbatim}
+\subsection*{Remark after Definition 3.6}
+\noindent\texttt{s3-hooked.tex}, line 156:
+\begin{quote}
+By Lemma~\ref{lem:domains}(c) and~(d) the first case has $p\in\Nb_w$ and the
+third has $p\in Y_n$, so the definition makes sense.
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 923:
+\begin{verbatim}
+!A P C G L D a theta theta0 gamma n w p.
+hooked A P C G L D a theta theta0 gamma /\
+1 <= n /\ LENGTH w = n - 1 /\ p IN stageYbar A P C G (n + 1)
+==> (p IN G w ==> p IN nb P G w) /\
+    (~(?u. LENGTH u = n - 1 /\ p IN G u) ==> p IN stageY A P G n)
+\end{verbatim}
+\subsection*{Definition 3.8}
+\noindent\texttt{s3-hooked.tex}, line 202:
+\begin{quote}
+For a continuous $u\colon\T\to\T$ define $\kappa^n_v\colon\T\to\T$, for $n\ge1$
+and $\abs v=n-1$, by $\kappa^1_\eps=u$ and
+$\kappa^{n+1}_{wi}=c_i\circ\kappa^n_w$. These maps are continuous by
+Lemma~\ref{lem:c}(a).
+\end{quote}
+\noindent\texttt{src/s3-hooked.ml}, line 1612:
+\begin{verbatim}
+(kap (u:complex->complex) 0 v = u) /\
+(kap u (SUC n) v =
+ if n = 0 then u else commloop (LAST v) o kap u n (BUTLAST v))
+\end{verbatim}
+\noindent\texttt{src/s3-hooked.ml}, line 1624:
+\begin{verbatim}
+(!u. kap u 1 [] = u) /\
+(!u n w i. 1 <= n /\ LENGTH w = n - 1
+           ==> kap u (n + 1) (APPEND w [i]) = commloop i o kap u n w) /\
+(!u n v. u continuous_on circle /\ IMAGE u circle SUBSET circle /\
+         1 <= n /\ LENGTH v = n - 1
+         ==> kap u n v continuous_on circle /\
+             IMAGE (kap u n v) circle SUBSET circle)
+\end{verbatim}
+\subsection*{Definition 4.1}
+\noindent\texttt{s4-templates.tex}, line 7:
+\begin{quote}
+A \emph{template} consists of
+\begin{itemize}
+\item subsets $G$, $L$, $D_0$, $D_1$, $C_0$, $C_1$, $P_0$, $P_1$ and $A$ of\/
+$\R^3$;
+\item maps $s_0,s_1\colon\R^3\to\R^3$;
+\item maps $a\colon\Lo\to\T$,
+$\theta=(\theta^0,\theta^1)\colon\Nb\to\T\times\T$,
+$\theta_\emptyset\colon\R^3\setminus(A\cup\intr G)\to\T$ and
+$\gamma\colon\T\to\R^3$,
+\end{itemize}
+where $G_i=s_i(G)$, $\Lo=L\setminus(C_0\cup C_1)$, $\Do_i=D_i\setminus C_i$ and
+$\Nb=G\setminus(P_0\cup P_1\cup\intr G_0\cup\intr G_1)$, such that for
+$i,j\in\{0,1\}$:
+\begin{enumerate}[label=(T\arabic*)]
+\item $s_i$ is a homeomorphism of\/ $\R^3$ onto itself, and there is a
+$\lambda_i$ with $0<\lambda_i<1$ and $\abs{s_i(x)-s_i(y)}=\lambda_i\abs{x-y}$
+for all $x,y$.
+\item $G$ is compact, $\fr G=L\cup D_0\cup D_1$, $L\cap D_i=C_i$ and $D_0\cap
+D_1=\emptyset$.
+\item $G_0\cup G_1\subset\intr G$ and $G_0\cap G_1=\emptyset$.
+\item There is a homeomorphism $g$ of\/ $\Pi$ onto $P_i$ with $g(J)=C_i$,
+$g(J_0)=s_i(C_0)$ and $g(J_1)=s_i(C_1)$.
+\item $P_i\subset G$, $P_i\cap\fr G\subset D_i$, $P_i\cap G_i=s_i(C_0)\cup
+s_i(C_1)$, $P_i\cap G_{1-i}=\emptyset$ and $P_0\cap P_1=\emptyset$.
+\item $\theta$ is continuous with values in $\T\vee\T$. On $\Lo$ it is $c\circ
+a$, and on $D_i\setminus P_i$ it is $(1,1)$. On $s_i(\Lo)$ we have
+$\theta^i=a\circ s_i^{-1}$ and $\theta^{1-i}=1$, and on $s_i(\Do_j)$ it is
+$(1,1)$.
+\item There is a homeomorphism $g$ of $A^*$ onto $A$ with $g(\Gamma_0)=C_0$ and
+$g(\Gamma_1)=C_1$, and $A\cap G=C_0\cup C_1$.
+\item $\theta_\emptyset$ is continuous, it is $a$ on $\Lo$, and it is $1$ on
+$\Do_0\cup\Do_1$.
+\item $\gamma$ is a loop in $\R^3\setminus(A\cup G)$, and
+$\theta_\emptyset\circ\gamma$ is not null-homotopic in $\T$.
+\end{enumerate}
+\end{quote}
+\noindent\texttt{src/s4-templates.ml}, line 16:
+\begin{verbatim}
+tlo (L:real^3->bool) C = L DIFF (C F UNION C T)
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 19:
+\begin{verbatim}
+tdo (D:bool->real^3->bool) C i = D i DIFF C i
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 22:
+\begin{verbatim}
+tnb (G:real^3->bool) P (s:bool->real^3->real^3) =
+G DIFF (P F UNION P T UNION
+        interior(IMAGE (s F) G) UNION interior(IMAGE (s T) G))
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 27:
+\begin{verbatim}
+template (G:real^3->bool) L D C P A (s:bool->real^3->real^3) s'
+         (a:real^3->complex) theta theta0 (gamma:complex->real^3) <=>
+IMAGE a (tlo L C) SUBSET circle /\
+IMAGE theta0 ((:real^3) DIFF (A UNION interior G)) SUBSET circle /\
+(!i. homeomorphism ((:real^3),(:real^3)) (s i,s' i) /\
+     ?lam. &0 < lam /\ lam < &1 /\
+              !x y. dist(s i x,s i y) = lam * dist(x,y)) /\
+compact G /\ frontier G = L UNION D F UNION D T /\
+(!i. L INTER D i = C i) /\ D F INTER D T = {} /\
+IMAGE (s F) G UNION IMAGE (s T) G SUBSET interior G /\
+IMAGE (s F) G INTER IMAGE (s T) G = {} /\
+(!i. ?g g'. homeomorphism (pants,P i) (g,g') /\
+            IMAGE g sqj = C i /\
+            IMAGE g (cuff F) = IMAGE (s i) (C F) /\
+            IMAGE g (cuff T) = IMAGE (s i) (C T)) /\
+(!i. P i SUBSET G /\ P i INTER frontier G SUBSET D i /\
+     P i INTER IMAGE (s i) G = IMAGE (s i) (C F) UNION IMAGE (s i) (C T) /\
+     P i INTER IMAGE (s (~i)) G = {}) /\
+P F INTER P T = {} /\
+(!i. theta i continuous_on tnb G P s) /\
+(!p. p IN tnb G P s ==> (theta F p,theta T p) IN wedge) /\
+(!i p. p IN tlo L C ==> theta i p = commloop i (a p)) /\
+(!i j p. p IN D i DIFF P i ==> theta j p = Cx(&1)) /\
+(!i p. p IN IMAGE (s i) (tlo L C)
+       ==> theta i p = a(s' i p) /\ theta (~i) p = Cx(&1)) /\
+(!i j k p. p IN IMAGE (s i) (tdo D C j) ==> theta k p = Cx(&1)) /\
+(?g g'. homeomorphism (stdA,A) (g,g') /\
+        IMAGE g (gamv [F]) = C F /\ IMAGE g (gamv [T]) = C T) /\
+A INTER G = C F UNION C T /\
+theta0 continuous_on ((:real^3) DIFF (A UNION interior G)) /\
+(!p. p IN tlo L C ==> theta0 p = a p) /\
+(!p. p IN tdo D C F UNION tdo D C T ==> theta0 p = Cx(&1)) /\
+loop_in ((:real^3) DIFF (A UNION G)) gamma /\
+~nullhomotopic_in circle (theta0 o gamma)
+\end{verbatim}
+\subsection*{Definition 4.2}
+\noindent\texttt{s4-templates.tex}, line 45:
+\begin{quote}
+For a template and $w=w_1\ldots w_k\in\W$ let $s_w=s_{w_1}\circ\cdots\circ
+s_{w_k}$, with $s_\eps$ the identity. For $w\in\W$ and $i\in\{0,1\}$ put
+\[
+G_w=s_w(G),\quad L_w=s_w(L),\quad D_{wi}=s_w(D_i),\quad C_{wi}=s_w(C_i),\quad
+P_{wi}=s_w(P_i),
+\]
+\[
+a_w=a\circ s_w^{-1}\ \text{on } s_w(\Lo),\qquad
+\theta_w=\theta\circ s_w^{-1}\ \text{on } s_w(\Nb).
+\]
+The first piece $A$, the map $\theta_\emptyset$ and the loop $\gamma$ are those
+of the template.
+\end{quote}
+\noindent\texttt{src/s4-templates.ml}, line 68:
+\begin{verbatim}
+sw (s:bool->real^3->real^3) w = ITLIST (\i f. s i o f) w I
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 71:
+\begin{verbatim}
+swinv (s':bool->real^3->real^3) w = ITLIST (\i f. f o s' i) w I
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 74:
+\begin{verbatim}
+genG s (G:real^3->bool) w = IMAGE (sw s w) G
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 77:
+\begin{verbatim}
+genL s (L:real^3->bool) w = IMAGE (sw s w) L
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 80:
+\begin{verbatim}
+genD s (D:bool->real^3->bool) v = IMAGE (sw s (BUTLAST v)) (D (LAST v))
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 83:
+\begin{verbatim}
+genC s (C:bool->real^3->bool) v = IMAGE (sw s (BUTLAST v)) (C (LAST v))
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 86:
+\begin{verbatim}
+genP s (P:bool->real^3->bool) v = IMAGE (sw s (BUTLAST v)) (P (LAST v))
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 89:
+\begin{verbatim}
+gena s' (a:real^3->complex) w = a o swinv s' w
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 92:
+\begin{verbatim}
+gentheta s' (theta:bool->real^3->complex) w i = theta i o swinv s' w
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 167:
+\begin{verbatim}
+!s s' G L D C P a theta w i.
+genG s G w = IMAGE (sw s w) G /\
+genL s L w = IMAGE (sw s w) L /\
+genD s D (APPEND w [i]) = IMAGE (sw s w) (D i) /\
+genC s C (APPEND w [i]) = IMAGE (sw s w) (C i) /\
+genP s P (APPEND w [i]) = IMAGE (sw s w) (P i) /\
+gena s' a w = a o swinv s' w /\
+gentheta s' theta w i = theta i o swinv s' w
+\end{verbatim}
+\noindent\texttt{src/s4-templates.ml}, line 188:
+\begin{verbatim}
+!G L D C P A s s' a theta theta0 gamma w.
+template G L D C P A s s' a theta theta0 gamma
+==> homeomorphism ((:real^3),(:real^3)) (sw s w,swinv s' w)
+\end{verbatim}
+\subsection*{Section 5, notation}
+\noindent\texttt{s5-example.tex}, line 4:
+\begin{quote}
+for a subset $X$ of\/ $\R^2$ and a number $k$ we write $kX=\{kz:z\in X\}$.
+We write $\clamp(v,l,h)=\max(l,\min(h,v))$.
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 14:
+\begin{verbatim}
+scaled k (X:real^2->bool) = {k % z | z IN X}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 17:
+\begin{verbatim}
+clamp v l h = max l (min h v)
+\end{verbatim}
+\subsection*{Definition 5.1}
+\noindent\texttt{s5-example.tex}, line 54:
+\begin{quote}
+$G=20Q\times[-10,10]$, with side $L=20J\times[-10,10]$, ends
+$D_0=20Q\times\{-10\}$ and $D_1=20Q\times\{10\}$, and circles
+$C_0=20J\times\{-10\}$ and $C_1=20J\times\{10\}$. The similarities are
+\[
+s_0(x,y,z)=\bigl(\tfrac{z}{10},\tfrac{y}{10},5-\tfrac{x}{10}\bigr),\qquad
+s_1(x,y,z)=\bigl(-\tfrac{y}{10},\tfrac{z}{10},\tfrac{x}{10}-5\bigr).
+\]
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 24:
+\begin{verbatim}
+exG = cross3 (scaled (&20) sq) (real_interval[-- &10,&10])
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 27:
+\begin{verbatim}
+exL = cross3 (scaled (&20) sqj) (real_interval[-- &10,&10])
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 30:
+\begin{verbatim}
+exD i = cross3 (scaled (&20) sq) {if i then &10 else -- &10}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 33:
+\begin{verbatim}
+exC i = cross3 (scaled (&20) sqj) {if i then &10 else -- &10}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 36:
+\begin{verbatim}
+exs i (p:real^3) =
+if i then vector[--(p$2) / &10; p$3 / &10; p$1 / &10 - &5]
+else vector[p$3 / &10; p$2 / &10; &5 - p$1 / &10]:real^3
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 41:
+\begin{verbatim}
+exsinv i (p:real^3) =
+if i then vector[&10 * p$3 + &50; -- &10 * p$1; &10 * p$2]
+else vector[&50 - &10 * p$3; &10 * p$2; &10 * p$1]:real^3
+\end{verbatim}
+\subsection*{Definition 5.3}
+\noindent\texttt{s5-example.tex}, line 84:
+\begin{quote}
+Recall that $20J_0$ and $20J_1$ are the frontiers of the squares
+$[-18,-14]\times[-2,2]$ and $[14,18]\times[-2,2]$. Put
+\begin{align*}
+\mathit{Plate}&=20\Pi\times\{-10\},\\
+\mathit{Prong}^-&=\{(q_1+\tau,q_2,-10+\tau):(q_1,q_2)\in20J_0,\
+0\le\tau\le-1-q_1\},\\
+\mathit{Prong}^+&=\{(q_1-\tau,q_2,-10+\tau):(q_1,q_2)\in20J_1,\ 0\le\tau\le
+q_1-1\},
+\end{align*}
+and $P_0=\mathit{Plate}\cup\mathit{Prong}^-\cup\mathit{Prong}^+$. Let
+$\varrho(x,y,z)=(y,x,-z)$, and $P_1=\varrho(P_0)$. Let $c_0=(-\frac45,0)$,
+$c_1=(\frac45,0)$, $\sigma_0=1$ and $\sigma_1=-1$. Define $g_0\colon\Pi\to\R^3$
+by
+\begin{itemize}
+\item $g_0(z)=(20z,-10)$ if $\norm{z-c_0}\ge\frac3{20}$ and
+$\norm{z-c_1}\ge\frac3{20}$;
+\item $g_0(z)=\bigl(20(c_j+(2r-\frac3{20})\frac{z-c_j}{r}),-10\bigr)$ if
+$\frac18\le r\le\frac3{20}$, where $r=\norm{z-c_j}$;
+\item $g_0(z)=(q_1+\sigma_j\tau,q_2,-10+\tau)$ if $\frac1{10}\le r\le\frac18$,
+where $r=\norm{z-c_j}$, $(q_1,q_2)=20(c_j+\frac{z-c_j}{10r})$ and
+$\tau=(5-40r)(-1-\sigma_jq_1)$.
+\end{itemize}
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 191:
+\begin{verbatim}
+explate = cross3 (scaled (&20) pants) {-- &10}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 194:
+\begin{verbatim}
+exprongm =
+{vector[q$1 + tau; q$2; -- &10 + tau]:real^3 |
+ q IN scaled (&20) (cuff F) /\ &0 <= tau /\ tau <= -- &1 - q$1}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 199:
+\begin{verbatim}
+exprongp =
+{vector[q$1 - tau; q$2; -- &10 + tau]:real^3 |
+ q IN scaled (&20) (cuff T) /\ &0 <= tau /\ tau <= q$1 - &1}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 204:
+\begin{verbatim}
+exrho (p:real^3) = vector[p$2; p$1; --(p$3)]:real^3
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 207:
+\begin{verbatim}
+exP i = if i then IMAGE exrho (explate UNION exprongm UNION exprongp)
+else explate UNION exprongm UNION exprongp
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 211:
+\begin{verbatim}
+excc j = if j then vector[&4 / &5; &0] else vector[-- &4 / &5; &0]:real^2
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 214:
+\begin{verbatim}
+exsigma j = if j then -- &1 else &1
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 217:
+\begin{verbatim}
+exg0 (z:real^2) =
+if &3 / &20 <= supnorm(z - excc F) /\ &3 / &20 <= supnorm(z - excc T)
+then emb (&20 % z) (-- &10)
+else let j = supnorm(z - excc T) < &3 / &20 in
+     let r = supnorm(z - excc j) in
+     if &1 / &8 <= r
+     then emb (&20 % (excc j + ((&2 * r - &3 / &20) / r) % (z - excc j)))
+              (-- &10)
+     else let q = &20 % (excc j + inv(&10 * r) % (z - excc j)) in
+          let tau = (&5 - &40 * r) * (-- &1 - exsigma j * q$1) in
+          vector[q$1 + exsigma j * tau; q$2; -- &10 + tau]
+\end{verbatim}
+\subsection*{Definition 5.5}
+\noindent\texttt{s5-example.tex}, line 170:
+\begin{quote}
+Let $u(x)=\clamp(8-\abs x,-10,7)$ for $x\in\R$. The angle $a\colon\Lo\to\T$ is
+\[
+a(x,y,z)=\e\bigl(\tfrac{20-y}{40}\bigr)\ \text{if } x=-20,\qquad a(x,y,z)=1\
+\text{otherwise.}
+\]
+For $q=(q_1,q_2)\in20J$ put
+\[
+\begin{array}{lll}
+t^N(q)=\clamp\bigl(\frac{40-19q_2}{320},0,\frac14\bigr), &
+t^G(q)=\frac{20-q_2}{40} & \text{if } q_1=-20,\\[3pt]
+t^N(q)=\frac14+\clamp\bigl(\frac{40+19q_1}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_2=-20,\\[3pt]
+t^N(q)=\frac12+\clamp\bigl(\frac{40+19q_2}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_1=20,\\[3pt]
+t^N(q)=\frac34+\clamp\bigl(\frac{40-19q_1}{320},0,\frac14\bigr), & t^G(q)=1 &
+\text{if } q_2=20,
+\end{array}
+\]
+and $\omega_\lambda(q)=\e((1-\lambda)t^N(q)+\lambda t^G(q))$ for
+$\lambda\in[0,1]$. The walls $\theta=(\theta^0,\theta^1)\colon\Nb\to\T\times\T$
+are, for $p=(x,y,z)\in\Nb$ and $r=\norm{(x,y)}$:
+\begin{itemize}
+\item if $r\le19$: $\theta^0(p)=\e(\frac{2-y}{4})$ if $\abs y\le2$ and $z\ge
+u(x)$, and $\theta^0(p)=1$ otherwise; $\theta^1(p)=\e(\frac{x+2}{4})$ if $\abs
+x\le2$ and $-z\ge u(y)$, and $\theta^1(p)=1$ otherwise;
+\item if $r\ge19$: $\theta(p)=c\bigl(\omega_{r-19}(\frac{20}{r}(x,y))\bigr)$.
+\end{itemize}
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1104:
+\begin{verbatim}
+exu x = clamp (&8 - abs x) (-- &10) (&7)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 1107:
+\begin{verbatim}
+exa (p:real^3) =
+if p$1 = -- &20 then ee((&20 - p$2) / &40) else Cx(&1)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 1111:
+\begin{verbatim}
+extN (q:real^2) =
+if q$1 = -- &20 then clamp ((&40 - &19 * q$2) / &320) (&0) (&1 / &4)
+else if q$2 = -- &20
+then &1 / &4 + clamp ((&40 + &19 * q$1) / &320) (&0) (&1 / &4)
+else if q$1 = &20
+then &1 / &2 + clamp ((&40 + &19 * q$2) / &320) (&0) (&1 / &4)
+else &3 / &4 + clamp ((&40 - &19 * q$1) / &320) (&0) (&1 / &4)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 1120:
+\begin{verbatim}
+extG (q:real^2) = if q$1 = -- &20 then (&20 - q$2) / &40 else &1
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 1123:
+\begin{verbatim}
+exomega lam q = ee((&1 - lam) * extN q + lam * extG q)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 1126:
+\begin{verbatim}
+extheta i (p:real^3) =
+let r = supnorm(vector[p$1; p$2]) in
+if r <= &19
+then if i then (if abs(p$1) <= &2 /\ --(p$3) >= exu(p$2)
+                then ee((p$1 + &2) / &4) else Cx(&1))
+     else (if abs(p$2) <= &2 /\ p$3 >= exu(p$1)
+           then ee((&2 - p$2) / &4) else Cx(&1))
+else commloop i (exomega (r - &19) ((&20 / r) % vector[p$1; p$2]))
+\end{verbatim}
+\subsection*{Definition 5.9}
+\noindent\texttt{s5-example.tex}, line 330:
+\begin{quote}
+For $q=(q_1,q_2)\in20J$ and $v\in[0,4]$ let
+\[
+k(q,v)=
+\begin{cases}
+(q_1+\tau,\,q_2,\,-10-\tau) \text{ with } \tau=v(30-q_1) & \text{if } 0\le
+v\le1,\\
+(30+\tau,\,q_2,\,q_1-40+\tau) \text{ with } \tau=(v-1)(40-q_1) & \text{if }
+1\le v\le2,\\
+(70-q_1-\tau,\,q_2,\,\tau) \text{ with } \tau=(v-2)(40-q_1) & \text{if } 2\le
+v\le3,\\
+(30-\tau,\,q_2,\,40-q_1-\tau) \text{ with } \tau=(v-3)(30-q_1) & \text{if }
+3\le v\le4.
+\end{cases}
+\]
+Let $g_A\colon A^*\to\R^3$ be $g_A(\zeta,s)=k(20\zeta,2s+2)$ for $\zeta\in J$
+and $s\in I$, and $A=g_A(A^*)$. We write $A_m$ for the set of the $k(q,v)$ with
+$m-1\le v\le m$. Let
+\[
+\Phi=\{(x,z):x>-20,\ x+z>-30,\ x-z<90,\ x+z<90,\ x-z>-30\},
+\]
+the inside of a pentagon. Define $\theta_\emptyset$ on
+$\R^3\setminus(A\cup\intr G)$ and $\gamma$ on $\T$ by
+\[
+\theta_\emptyset(x,y,z)=
+\begin{cases}
+\e(\frac{20-y}{40}) & \text{if } \abs y\le20 \text{ and } (x,z)\notin\Phi,\\
+1 & \text{otherwise,}
+\end{cases}
+\qquad
+\gamma(w)=\frac{35}{\norm w}(w_1,w_2,0).
+\]
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 1996:
+\begin{verbatim}
+exk (q:real^2) v =
+if v <= &1 then let tau = v * (&30 - q$1) in
+                vector[q$1 + tau; q$2; -- &10 - tau]
+else if v <= &2 then let tau = (v - &1) * (&40 - q$1) in
+                     vector[&30 + tau; q$2; q$1 - &40 + tau]
+else if v <= &3 then let tau = (v - &2) * (&40 - q$1) in
+                     vector[&70 - q$1 - tau; q$2; tau]
+else let tau = (v - &3) * (&30 - q$1) in
+     vector[&30 - tau; q$2; &40 - q$1 - tau]:real^3
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2007:
+\begin{verbatim}
+exgA (x:real^3) = exk (&20 % vector[x$1; x$2]) (&2 * x$3 + &2)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2010:
+\begin{verbatim}
+exA = IMAGE exgA stdA
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2013:
+\begin{verbatim}
+exAm m = {exk q v | q IN scaled (&20) sqj /\ &m - &1 <= v /\ v <= &m}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2016:
+\begin{verbatim}
+exPhi = {xz:real^2 | xz$1 > -- &20 /\ xz$1 + xz$2 > -- &30 /\
+xz$1 - xz$2 < &90 /\ xz$1 + xz$2 < &90 /\
+xz$1 - xz$2 > -- &30}
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2021:
+\begin{verbatim}
+extheta0 (p:real^3) =
+if abs(p$2) <= &20 /\ ~(vector[p$1; p$3] IN exPhi)
+then ee((&20 - p$2) / &40) else Cx(&1)
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2026:
+\begin{verbatim}
+exgamma (w:complex) = (&35 / supnorm w) % vector[w$1; w$2; &0]:real^3
+\end{verbatim}
+\subsection*{Theorem 5.12, the sphere}
+\noindent\texttt{s5-example.tex}, line 443:
+\begin{quote}
+Let $\Sigma$ be the sphere of the system of the template of
+Theorem~\ref{thm:extemplate}; that is, with the notation of this section and
+$s_w$ as in Definition~\ref{def:generated},
+\[
+\Sigma=\cl\Bigl(A\cup\bigcup\{s_w(P_0)\cup s_w(P_1):w\in\W\}\Bigr).
+\]
+\end{quote}
+\noindent\texttt{src/s5-example.ml}, line 2898:
+\begin{verbatim}
+horned =
+closure(exA UNION
+        UNIONS {IMAGE (sw exs w) (exP F) UNION IMAGE (sw exs w) (exP T) |
+                w IN (:bool list)})
+\end{verbatim}
+\noindent\texttt{src/s5-example.ml}, line 2904:
+\begin{verbatim}
+horned = sysphere exA (genP exs exP)
+\end{verbatim}
+\end{document}
