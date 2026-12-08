@@ -11,6 +11,8 @@ its complement is not simply connected, so that no homeomorphism of R^3 onto its
 (J. W. Alexander, *An example of a simply connected surface bounding a region which is not simply connected*,
 Proc. Nat. Acad. Sci. USA 10 (1924), 8-10, doi:10.1073/pnas.10.1.8).
 
+<a href="https://hol-light.github.io/benchmark-results/"><img src="https://img.shields.io/badge/hol%20light%20benchmark-8A2BE2" alt="Proofs are continuously checked by HOL Light Benchmarks" /></a>
+
 ## Main theorem
 
 `THEOREM_5_12` in `src/s5-example.ml` is proved with no hypotheses, using only HOL Light's three standard axioms
